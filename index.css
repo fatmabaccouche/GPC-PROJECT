@@ -1,0 +1,93 @@
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background-color: #f5f5f5;
+  display: flex;
+}
+
+.sidebar {
+  width: 230px;
+  background-color: #e0e0e0;
+  height: 100vh;
+  padding-top: 20px;
+}
+
+.sidebar img {
+  display: block;
+  margin: 0 auto;
+  width: 140px;
+}
+
+.sidebar button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 90%;
+  margin: 10px auto;
+  padding: 10px;
+  background-color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.sidebar button.active {
+  background-color: #1c3b72;
+  color: white;
+  font-weight: bold;
+}
+
+.main {
+  flex: 1;
+  padding: 20px;
+}
+
+.header-icons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+  padding: 10px;
+}
+
+.info-panel {
+  background: url('https://via.placeholder.com/800x150') no-repeat center center;
+  background-size: cover;
+  color: white;
+  padding: 20px;
+  border-radius: 20px;
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 20px;
+  background-color: #005baa99;
+}
+
+.info-panel div {
+  font-size: 20px;
+  text-align: center;
+}
+
+.info-panel div span {
+  font-size: 36px;
+  font-weight: bold;
+  display: block;
+}
+
+.cards {
+  display: flex;
+  gap: 20px;
+}
+
+.card {
+  background-color: white;
+  border-radius: 20px;
+  padding: 20px;
+  flex: 1;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.card img, .card svg {
+  width: 50px;
+  margin-bottom: 10px;
+}
