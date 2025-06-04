@@ -7,36 +7,47 @@
   <link rel="stylesheet" href="../css/acceuil.css">
 </head>
 <body>
+
   <!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <title>Page d'accueil</title>
+  <title>Accueil - GPC RH</title>
+
+  <!-- 🔗 Lien vers ton CSS global -->
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- ⬇️ Ici le contenu va être inséré automatiquement -->
+  <!-- 🧱 Ici sera injectée la sidebar -->
   <div id="layout-placeholder"></div>
 
-  <!-- Ton contenu spécifique à cette page -->
-  <div class="page-content">
-    <h1>Bienvenue !</h1>
-    <p>Ceci est la page d’accueil.</p>
+  <!-- 🖥️ Contenu principal de la page -->
+  <div class="main-content">
+    <h1>Bienvenue sur l'outil RH de GPC</h1>
+
+    <!-- Tu peux ajouter ici des sections spécifiques à la page -->
+    <div class="page" id="accueil">
+      <p>Ceci est le contenu d'accueil.</p>
+    </div>
   </div>
 
-  <!-- ⬇️ Script pour charger la sidebar -->
+  <!-- 📜 Script principal contenant initSidebar() -->
+  <script src="script.js"></script>
+
+  <!-- 🔄 Script pour charger la sidebar dynamiquement -->
   <script>
     fetch('sidebar.html')
       .then(res => res.text())
       .then(data => {
         document.getElementById('layout-placeholder').innerHTML = data;
+        initSidebar(); // 🟢 Active les boutons une fois la sidebar chargée
       });
   </script>
 
-</body>
-</html>
 
+
+  
   <div class="grid-container">
     <a href="#" class="card" data-target="catalogue">
       <h2>Catalogue des Formations</h2>

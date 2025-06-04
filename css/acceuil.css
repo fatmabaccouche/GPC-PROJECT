@@ -8,45 +8,6 @@ body {
 
 
 
-/*sidebar*/
-.sidebar {
-  width: 230px;
-  background-color: #e0e0e0;
-  height: 100vh;
-  padding-top: 20px;
-}
-
-.sidebar img {
-  display: block;
-  margin: 0 auto;
-  width: 140px;
-}
-
-.sidebar button {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 90%;
-  margin: 10px auto;
-  padding: 10px;
-  background-color: white;
-  border: none;
-  border-radius: 10px;
-  font-size: 16px;
-  cursor: pointer;
-}
-
-.sidebar button.active {
-  background-color: #1c3b72;
-  color: white;
-  font-weight: bold;
-}
-
-.mmain {
-  flex: 1;
-  padding: 20px;
-}
-
 /*header*/
 .header-icons {
   display: flex;
