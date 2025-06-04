@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Employés - GPC</title>
+  <link rel="stylesheet" href="acceuil.css">
+</head>
+<body>
+  <div class="sidebar">
+ <img src="gpc-removebg-preview.png" alt="GPC Logo">
+    <button>
+      <img src="acceuil.png" alt="Acceuil" style="width: 30px; height: 30px; vertical-align: middle; margin-right: 5px;">
+      Acceuil
+    </button> 
+    <button>
+  <img src="gpc caledar.png" alt="Calendrier" style="width: 30px; height: 30px; vertical-align: middle; margin-right: 5px;">
+  Calendrier
+</button>
+    <button><img src="employee.png" alt="Employés" style="width: 30px; height: 30px; vertical-align: middle; margin-right: 5px;">Employés</button>
+
+<button><img src="formations.png" alt="Formations" style="width: 30px; height: 30px; vertical-align: middle; margin-right: 5px;">Formations</button>
+<button><img src="rapport.png" alt="Rapports" style="width: 30px; height: 30px; vertical-align: middle; margin-right: 5px;">Rapports</button>
+<button><img src="indicateur.png" alt="Indicateur RH" style="width: 30px; height: 30px; vertical-align: middle; margin-right: 5px;">Indicateur RH</button>
+<button><img src="recreutement.png" alt="Recrutement" style="width: 30px; height: 30px; vertical-align: middle; margin-right: 5px;">Recrutement</button>
+  </div>
+  <div class="mmain">
+    <div class="header-icons">
+      <i><img src="email.png" style="width: 25px; height: 25px; ;" alt=""></i>
+      <i><img src="add.png" style="height: 25px;width: 25px;"></i>
+      <i><img src="reglage.png" style="height: 25px;width: 25px;"></i>
+      <i><img src="notification.png" style="height: 25px;width: 25px;"></i>
+      <i><img src="profil.png" style="height: 25px;width: 25px;"></i>
+    </div>
+
+  <div class="main">
+    <h1>Liste des employés</h1>
+    <div class="employee-list">
+      <div class="employee-card">
+        <img src="https://img.icons8.com/ios-filled/100/user-male-circle.png" alt="Employé">
+        <div>
+          <h3>Ali Ben Salah</h3>
+          <p>Développeur</p>
+          <button class="view-btn" onclick="voirPlus('Ali Ben Salah')">Voir plus</button>
+        </div>
+      </div>
+      <div class="employee-card">
+        <img src="https://img.icons8.com/ios-filled/100/user-female-circle.png" alt="Employée">
+        <div>
+          <h3>Syrine Trabelsi</h3>
+          <p>RH Manager</p>
+          <button class="view-btn" onclick="voirPlus('Syrine Trabelsi')">Voir plus</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="acceuil.js"></script>
+</body>
+</html>
