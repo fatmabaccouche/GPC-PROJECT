@@ -83,9 +83,6 @@ document.querySelectorAll('.card').forEach(card => {
 
 
 
-
-
-
 //calendrier
 const calendarContainer = document.getElementById("calendar");
 const monthNames = [
@@ -112,7 +109,8 @@ function saveEvents() {
 
 function openModal(dateStr, dayDiv) {
   activeDate = dateStr;
-  modalDate.textContent = Événement pour le ${dateStr};
+  modalDate.textContent = `Événement pour le ${dateStr}`;
+
   eventText.value = events[dateStr] || "";
   modal.style.display = "block";
 
@@ -179,7 +177,7 @@ function createMonth(year, month) {
   for (let day = 1; day <= daysInMonth; day++) {
     const dayDiv = document.createElement("div");
     dayDiv.textContent = day;
-    const dateStr = ${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')};
+    const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
 
     if (events[dateStr]) {
       dayDiv.classList.add("event-day");
