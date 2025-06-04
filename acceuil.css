@@ -25,7 +25,7 @@ body {
   width: 90%;
   margin: 10px auto;
   padding: 10px;
-  background-color: white;
+  background-color: rgb(255, 255, 255);
   border: none;
   border-radius: 10px;
   font-size: 16px;
@@ -93,20 +93,6 @@ body {
 }
 
 
-
-
-
-
-
-
-
-body {
-  font-family: 'Segoe UI', sans-serif;
-  background-color: #fefcf8;
-  margin: 0;
-  padding: 40px;
-}
-
 .grid-container {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -141,14 +127,7 @@ body {
   font-size: 15px;
   color: #333;
   margin: 0;
-}
- 
 
-body {
-  font-family: 'Segoe UI', sans-serif;
-  margin: 0;
-  padding: 0;
-  background: #f4f6f8;
 }
 
 .container {
@@ -187,12 +166,6 @@ canvas {
   height: auto !important;
 }
 
-body {
-  font-family: 'Segoe UI', sans-serif;
-  margin: 0;
-  padding: 0;
-  background: #f4f6f8;
-}
 
 .container {
   padding: 30px;
