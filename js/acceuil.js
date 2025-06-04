@@ -82,10 +82,6 @@ document.querySelectorAll('.card').forEach(card => {
 });
 
 
-
-
-
-
 //calendrier
 const calendarContainer = document.getElementById("calendar");
 const monthNames = [
