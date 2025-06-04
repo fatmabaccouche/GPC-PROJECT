@@ -237,3 +237,90 @@ canvas {
 }
 
 
+
+/*calendrier*/
+
+/* Style général de la page */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #f4f6f8;
+  margin: 0;
+  padding: 20px;
+}
+
+/* Conteneur du calendrier */
+.calendar-container {
+  max-width: 1000px;
+  margin: auto;
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Titre principal */
+h1 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #333;
+}
+
+/* Grille du calendrier : 4 mois par ligne */
+#calendar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 colonnes pour 4 mois par ligne */
+  gap: 20px;
+}
+
+/* Style de chaque mois */
+.month {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 10px;
+  background: #fafafa;
+}
+
+/* Titre de chaque mois */
+.month h2 {
+  text-align: center;
+  margin: 10px 0;
+  font-size: 16px;
+}
+
+/* En-tête des jours de la semaine et jours */
+.weekdays, .days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr); /* 7 colonnes pour les jours de la semaine */
+  font-size: 12px;
+}
+
+/* Nom des jours de la semaine */
+.weekdays div {
+  text-align: center;
+  font-weight: bold;
+}
+
+/* Jours du mois */
+.days div {
+  text-align: center;
+  padding: 4px;
+  margin: 2px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+/* Hover sur les jours */
+.days div:hover {
+  background: #0077b6;
+  color: white;
+}
+
+/* Jours avec événements */
+.event-day {
+  background: #90e0ef !important;
+  color: #023047;
+  font-weight: bold;
+  border: 1px solid #0077b6;
+}
+
