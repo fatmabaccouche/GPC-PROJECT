@@ -1,4 +1,43 @@
+<<<<<<< HEAD
 
+=======
+const buttons = document.querySelectorAll('.sidebar button');
+const pages = document.querySelectorAll('.main > div[id]'); // Toutes les div avec un id dans .main
+
+buttons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    // Gérer l’état actif du bouton
+    buttons.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    // Masquer toutes les pages
+    pages.forEach(page => page.style.display = 'none');
+
+    // Afficher la page correspondante
+    const targetId = btn.getAttribute('data-target');
+    const targetPage = document.getElementById(targetId);
+    if (targetPage) {
+      targetPage.style.display = 'block';
+    }
+  });
+});
+
+// Initialisation : afficher la page par défaut
+window.addEventListener('DOMContentLoaded', () => {
+  if (pages.length > 0) {
+    pages.forEach(page => page.style.display = "none");
+    const defaultPage = document.getElementById("accueil");
+    if (defaultPage) defaultPage.style.display = "block";
+
+    // Mettre le bouton correspondant en actif
+    buttons.forEach(btn => {
+      if (btn.getAttribute('data-target') === 'accueil') {
+        btn.classList.add('active');
+      }
+    });
+  }
+});
+>>>>>>> 12d19f71939120c57a66cb98e2c32b7ff7990d85
 
 
 /*indicateur*/
