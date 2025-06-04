@@ -29,7 +29,7 @@ body {
   width: 90%;
   margin: 10px auto;
   padding: 10px;
-  background-color: rgb(255, 255, 255);
+  background-color: white;
   border: none;
   border-radius: 10px;
   font-size: 16px;
@@ -42,7 +42,7 @@ body {
   font-weight: bold;
 }
 
-.main {
+.mmain {
   flex: 1;
   padding: 20px;
 }
@@ -96,6 +96,7 @@ body {
   width: 50px;
   margin-bottom: 10px;
 }
+
 /*formation*/
 body {
   font-family: 'Segoe UI', sans-serif;
@@ -138,7 +139,28 @@ body {
   font-size: 15px;
   color: #333;
   margin: 0;
+}
 
+
+
+/*calendrier*/
+
+/* Variables de couleur  */
+:root {
+  --primary: #10266e;
+  --primary-light: #0d9318;
+  --primary-dark: #000000;
+  --background: #f4f6f8;
+  --white: #fff;
+  --danger: #0d9318;
+}
+
+/* Style de la page  */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--background);
+  margin: 0;
+  padding: 20px;
 }
 
 /* Conteneur du calendrier  */
@@ -182,40 +204,7 @@ h1 i {
   transition: transform 0.3s ease;
   cursor: default;
 }
-
-canvas {
-  width: 100% !important;
-  height: auto !important;
-}
-
-
-.container {
-  padding: 30px;
-  max-width: 1200px;
-  margin: auto;
-}
-
-h1 {
-  text-align: center;
-  color: #333;
-  margin-bottom: 40px;
-}
-
-.chart-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 30px;
-}
-
-.chart-box {
-  background: white;
-  padding: 20px;
-  border-radius: 12px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-  transition: transform 0.2s;
-}
-
-.chart-box:hover {
+.month:hover {
   transform: scale(1.02);
 }
 
@@ -377,5 +366,3 @@ h1 {
     grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   }
 }
-
-
