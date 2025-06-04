@@ -146,3 +146,91 @@ window.onload = () => {
   createBarChart('stagiaireChart', 'Stagiaires/an', [5, 6, 7, 8, 7, 6, 5, 6, 7, 8, 9, 10], '#fb8500');
   createLineChart('encadrementChart', 'Taux d\'encadrement (%)', [70, 72, 74, 73, 75, 77, 76, 78, 80, 82, 83, 85], '#6a4c93');
 };
+
+
+//calendrier
+// Récupère l'élément HTML qui contiendra le calendrier
+const calendarContainer = document.getElementById("calendar");
+
+// Noms des mois et des jours en français
+const monthNames = [
+  "Janvier", "Février", "Mars", "Avril",
+  "Mai", "Juin", "Juillet", "Août",
+  "Septembre", "Octobre", "Novembre", "Décembre"
+];
+const weekdays = ["Dim", "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam"];
+
+// Année en cours
+const currentYear = new Date().getFullYear();
+
+// Objet pour stocker les événements
+const events = {
+  // Format : '2025-05-01': 'Fête du travail'
+};
+
+// Fonction pour créer un mois donné
+function createMonth(year, month) {
+  const date = new Date(year, month, 1);
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const firstDay = date.getDay();
+
+  const monthDiv = document.createElement("div");
+  monthDiv.className = "month";
+
+  const title = document.createElement("h2");
+  title.textContent = monthNames[month];
+  monthDiv.appendChild(title);
+
+  const weekdaysDiv = document.createElement("div");
+  weekdaysDiv.className = "weekdays";
+  weekdays.forEach(day => {
+    const dayDiv = document.createElement("div");
+    dayDiv.textContent = day;
+    weekdaysDiv.appendChild(dayDiv);
+  });
+  monthDiv.appendChild(weekdaysDiv);
+
+  const daysDiv = document.createElement("div");
+  daysDiv.className = "days";
+
+  for (let i = 0; i < firstDay; i++) {
+    daysDiv.appendChild(document.createElement("div"));
+  }
+
+  for (let day = 1; day <= daysInMonth; day++) {
+    const dayDiv = document.createElement("div");
+    dayDiv.textContent = day;
+    const dateStr = ${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')};
+
+    if (events[dateStr]) {
+      dayDiv.classList.add("event-day");
+      dayDiv.title = events[dateStr];
+    }
+
+    dayDiv.addEventListener("click", () => {
+      const note = prompt(Ajouter/modifier un événement pour le ${dateStr}:, events[dateStr] || "");
+      if (note !== null) {
+        if (note.trim() !== "") {
+          events[dateStr] = note;
+          dayDiv.classList.add("event-day");
+          dayDiv.title = note;
+        } else {
+          delete events[dateStr];
+          dayDiv.classList.remove("event-day");
+          dayDiv.removeAttribute("title");
+        }
+      }
+    });
+
+    daysDiv.appendChild(dayDiv);
+  }
+
+  monthDiv.appendChild(daysDiv);
+  return monthDiv;
+}
+
+// Génère les 12 mois de l'année
+for (let month = 0; month < 12; month++) {
+  const monthEl = createMonth(currentYear, month);
+  calendarContainer.appendChild(monthEl);
+}
