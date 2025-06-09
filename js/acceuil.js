@@ -1,21 +1,10 @@
+
 const buttons = document.querySelectorAll('.sidebar button');
-const pages = document.querySelectorAll('.main > div[id]'); // Toutes les div avec un id dans .main
 
 buttons.forEach(btn => {
   btn.addEventListener('click', () => {
-    // Gérer l’état actif du bouton
     buttons.forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-
-    // Masquer toutes les pages
-    pages.forEach(page => page.style.display = 'none');
-
-    // Afficher la page correspondante
-    const targetId = btn.getAttribute('data-target');
-    const targetPage = document.getElementById(targetId);
-    if (targetPage) {
-      targetPage.style.display = 'block';
-    }
   });
 });
 
@@ -34,7 +23,6 @@ window.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
-
 
 /*indicateur*/
 document.addEventListener("DOMContentLoaded", function () {
@@ -118,8 +106,6 @@ document.querySelectorAll('.card').forEach(card => {
     }
   });
 });
-
-
 
 //calendrier
 const calendarContainer = document.getElementById("calendar");
@@ -234,3 +220,6 @@ for (let month = 0; month < 12; month++) {
   const monthEl = createMonth(currentYear, month);
   calendarContainer.appendChild(monthEl);
 }
+
+
+
