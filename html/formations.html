@@ -1,16 +1,15 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge"> <!-- Optionnel mais bonne pratique -->
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dashboard RH - GPC</title>
-  <link rel="stylesheet" href="../css/acceuil.css">
+  <title>Accueil - GPC RH</title>
+
+  <!-- 🔗 Lien vers ton CSS global -->
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Sidebar -->
-   <div class="sidebar">
+  <div class="sidebar">
     <img src="../assets/img/gpc-removebg-preview.png" alt="GPC Logo" class="logo">
 
     <button class="active">
@@ -58,35 +57,59 @@
       <i><img src="../assets/img/profil.png" class="icon-small" alt=""></i>
     </div>
 
-    <div class="grid-container">
-      <a href="#" class="card" data-target="catalogue">
-        <h2>Catalogue des Formations</h2>
-        <p>Parcourez toutes les formations disponibles dans le catalogue.</p>
-      </a>
 
-      <a href="#" class="card" data-target="calendrier">
-        <h2>Calendrier des sessions</h2>
-        <p>Consultez les dates de toutes les sessions prévues.</p>
-      </a>
+  <!-- 🧱 Ici sera injectée la sidebar -->
+  <div id="layout-placeholder"></div>
 
-      <a href="#" class="card" data-target="detail">
-        <h2>Détail d’une formation</h2>
-        <p>Visualisez les objectifs, le contenu et la durée d’une formation.</p>
-      </a>
+  <!-- 🖥️ Contenu principal de la page -->
+  <div class="main-content">
+    <h1>Bienvenue sur l'outil RH de GPC</h1>
 
-      <a href="#" class="card" data-target="dashboard">
-        <h2>Tableau de bord global</h2>
-        <p>Suivez l’état global des formations dans l’organisation.</p>
-      </a>
-
-      <a href="#" class="card" data-target="suivi">
-        <h2>Suivi individuel</h2>
-        <p>Accédez au suivi personnalisé de chaque employé.</p>
-      </a>
+    <!-- Tu peux ajouter ici des sections spécifiques à la page -->
+    <div class="page" id="accueil">
+      <p>Ceci est le contenu d'accueil.</p>
     </div>
   </div>
 
-  <!-- Scripts JS -->
+  <!-- 📜 Script principal contenant initSidebar() -->
+  <script src="script.js"></script>
+
+  <!-- 🔄 Script pour charger la sidebar dynamiquement -->
+  <script>
+    fetch('sidebar.html')
+      .then(res => res.text())
+      .then(data => {
+        document.getElementById('layout-placeholder').innerHTML = data;
+        initSidebar(); // 🟢 Active les boutons une fois la sidebar chargée
+      });
+  </script>
+
+
+
+  
+  <div class="grid-container">
+    <a href="#" class="card" data-target="catalogue">
+      <h2>Catalogue des Formations</h2>
+      <p>Parcourez toutes les formations disponibles dans le catalogue.</p>
+    </a>
+    <a href="#" class="card" data-target="calendrier">
+      <h2>Calendrier des sessions</h2>
+      <p>Consultez les dates de toutes les sessions prévues.</p>
+    </a>
+    <a href="#" class="card" data-target="detail">
+      <h2>Détail d’une formation</h2>
+      <p>Visualisez les objectifs, le contenu et la durée d’une formation.</p>
+    </a>
+    <a href="#" class="card" data-target="dashboard">
+      <h2>Tableau de bord global</h2>
+      <p>Suivez l’état global des formations dans l’organisation.</p>
+    </a>
+    <a href="#" class="card" data-target="suivi">
+      <h2>Suivi individuel</h2>
+      <p>Accédez au suivi personnalisé de chaque employé.</p>
+    </a>
+  </div>
+
   <script src="../js/acceuil.js"></script>
 </body>
 </html>

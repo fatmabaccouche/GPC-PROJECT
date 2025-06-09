@@ -1,3 +1,4 @@
+
 const buttons = document.querySelectorAll('.sidebar button');
 
 buttons.forEach(btn => {
@@ -22,7 +23,6 @@ window.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
-
 
 /*indicateur*/
 document.addEventListener("DOMContentLoaded", function () {
@@ -106,8 +106,6 @@ document.querySelectorAll('.card').forEach(card => {
     }
   });
 });
-
-
 
 //calendrier
 const calendarContainer = document.getElementById("calendar");
