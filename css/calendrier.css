@@ -13,11 +13,25 @@ body {
   margin: 0;
   padding: 20px;
 }
+
 .layout {
   display: flex;
   min-height: 100vh;
 }
-/*icons a droite*/ 
+
+/* Sidebar */
+.sidebar {
+  width: 220px;
+  background-color: #f0f0f0;
+}
+
+/* Contenu principal */
+.main {
+  flex: 1;
+  padding: 20px;
+}
+
+/* Icônes à droite dans le header */
 .header-icons {
   display: flex;
   justify-content: flex-end;
@@ -31,9 +45,10 @@ body {
   cursor: pointer;
 }
 
+/* Conteneur du calendrier centré */
 .calendar-container {
   width: 1000px;
-  margin: auto;
+  margin: 0 auto; /* Centre horizontalement */
   background: var(--white);
   padding: 30px;
   border-radius: 12px;
@@ -120,6 +135,7 @@ h1 i {
   background-color: #e0f7fa;
 }
 
+/* Modal */
 .modal {
   display: none;
   position: fixed;
@@ -198,6 +214,7 @@ h1 i {
   background-color: #b22a33;
 }
 
+/* Responsive */
 @media (max-width: 600px) {
   .modal-content {
     width: 95%;
@@ -214,5 +231,10 @@ h1 i {
 
   #calendar {
     grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+
+  .calendar-container {
+    width: 100%;
+    padding: 15px;
   }
 }

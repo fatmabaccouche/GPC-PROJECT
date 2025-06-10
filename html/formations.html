@@ -2,66 +2,48 @@
 <html>
 <head>
   <title>Formation</title>
-  <link rel="stylesheet" href="../css/acceuil.css">
+  <link rel="stylesheet" href="../css/acceuil.css" />
+  <link rel="stylesheet" href="../css/sidebar.css" />
 </head>
+ 
 
-<body>
+
+<body style="display: flex;margin: 0; font-family: sans-serif; height: 100vh;">
+  <!-- Sidebar -->
   <div class="sidebar">
-    <img src="../assets/img/gpc-removebg-preview.png" alt="GPC Logo" class="logo">
-
-    <button class="active">
-      <img src="../assets/img/acceuil.png" alt="Accueil" class="icon">
-      <span>Accueil</span>
-    </button>
-
-    <button>
-      <img src="../assets/img/gpc caledar.png" alt="Calendrier" class="icon">
-      <span>Calendrier</span>
-    </button>
-
-    <button>
-      <img src="../assets/img/employee.png" alt="Employés" class="icon">
-      <span>Employés</span>
-    </button>
-
-    <button>
-      <img src="../assets/img/formations.png" alt="Formations" class="icon">
-      <span>Formations</span>
-    </button>
-
-    <button>
-      <img src="../assets/img/rapport.png" alt="Rapports" class="icon">
-      <span>Rapports</span>
-    </button>
-
-    <button>
-      <img src="../assets/img/indicateur.png" alt="Indicateur RH" class="icon">
-      <span>Indicateur RH</span>
-    </button>
-
-    <button>
-      <img src="../assets/img/recreutement.png" alt="Recrutement" class="icon">
-      <span>Recrutement</span>
-    </button>
+    <div id="sidebarContainer"></div>
   </div>
 
- <!-- Ici, la fonction -->
-<div class="main">
-  
-  <!-- Ici, on charge dynamiquement les icônes via header.html -->
-  <div id="headerContainer"></div>
+  <!-- Contenu principal -->
+  <div class="main">
+    <!-- Header -->
+    <div id="headerContainer"></div>
 
+
+
+
+
+ <!-- Injection header -->
+  <script>
+    fetch("../component/header-icons.html")
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById("headerContainer").innerHTML = data;
+      });
+  </script>
+
+  <!-- Injection sidebar -->
+  <script>
+    fetch("../component/sidebar-button.html")
+      .then(res => res.text())
+      .then(html => {
+        document.getElementById("sidebarContainer").innerHTML = html;
+      });
+  </script>
+
+  <!-- Scripts -->
   <script src="../js/acceuil.js"></script>
-
-
-
-<script>
-  fetch("../html/header-icons.html")
-    .then(response => response.text())
-    .then(data => {
-      document.getElementById("headerContainer").innerHTML = data;
-    });
-</script>
+  <script src="../js/sidebar.js"></script>
 
 </body>
 </html>

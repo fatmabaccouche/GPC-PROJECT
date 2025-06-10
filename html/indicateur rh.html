@@ -1,112 +1,48 @@
 <!DOCTYPE html>
 <html>
 <head>
- 
   <title>Indicateurs RH</title>
   <link rel="stylesheet" href="../css/acceuil.css">
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="../css/sidebar.css">
 </head>
-<body>
-
-   <div class="sidebar">
-    <img src="../assets/img/gpc-removebg-preview.png" alt="GPC Logo" class="logo">
-
-    <button class="active">
-      <img src="../assets/img/acceuil.png" alt="Accueil" class="icon">
-      <span>Accueil</span>
-    </button>
-
-    <button>
-      <img src="../assets/img/gpc caledar.png" alt="Calendrier" class="icon">
-      <span>Calendrier</span>
-    </button>
-
-    <button>
-      <img src="../assets/img/employee.png" alt="Employés" class="icon">
-      <span>Employés</span>
-    </button>
-
-    <button>
-      <img src="../assets/img/formations.png" alt="Formations" class="icon">
-      <span>Formations</span>
-    </button>
-
-    <button>
-      <img src="../assets/img/rapport.png" alt="Rapports" class="icon">
-      <span>Rapports</span>
-    </button>
-
-    <button>
-      <img src="../assets/img/indicateur.png" alt="Indicateur RH" class="icon">
-      <span>Indicateur RH</span>
-    </button>
-
-    <button>
-      <img src="../assets/img/recreutement.png" alt="Recrutement" class="icon">
-      <span>Recrutement</span>
-    </button>
+<body style="display: flex;margin: 0; font-family: sans-serif; height: 100vh;">
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div id="sidebarContainer"></div>
   </div>
 
- <!-- Ici, la fonction -->
-<div class="main">
-  
-  <!-- Ici, on charge dynamiquement les icônes via header.html -->
-  <div id="headerContainer"></div>
+  <!-- Contenu principal -->
+  <div class="main">
+    <!-- Header -->
+    <div id="headerContainer"></div>
 
 
-  <div class="container">
 
-    <h1>Indicateurs RH</h1>
 
-    <div class="chart-grid">
-      <div class="chart-box">
-        <h2>Taux de Turnover</h2>
-        <canvas id="turnoverChart"></canvas>
-      </div>
 
-      <div class="chart-box">
-        <h2>Moyenne d'âge</h2>
-        <canvas id="ageChart"></canvas>
-      </div>
+ <!-- Injection header -->
+  <script>
+    fetch("../component/header-icons.html")
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById("headerContainer").innerHTML = data;
+      });
+  </script>
 
-      <div class="chart-box">
-        <h2>Suivi Masse Salariale</h2>
-        <canvas id="salaireChart"></canvas>
-      </div>
-
-      <div class="chart-box">
-        <h2>Délai Moyen de Recrutement</h2>
-        <canvas id="delaiChart"></canvas>
-      </div>
-
-      <div class="chart-box">
-        <h2>Effectif Moyen</h2>
-        <canvas id="effectifChart"></canvas>
-      </div>
-
-      <div class="chart-box">
-        <h2>Stagiaires par An</h2>
-        <canvas id="stagiaireChart"></canvas>
-      </div>
-
-      <div class="chart-box">
-        <h2>Taux d'encadrement</h2>
-        <canvas id="encadrementChart"></canvas>
-      </div>
-    </div>
-  </div>
+  <!-- Injection sidebar -->
+  <script>
+    fetch("../component/sidebar-button.html")
+      .then(res => res.text())
+      .then(html => {
+        document.getElementById("sidebarContainer").innerHTML = html;
+      });
+  </script>
 
   <script src="../js/acceuil.js"></script>
+  <script src="../js/sidebar.js"></script>
+
+
 
   
-<script>
-  fetch("../html/header-icons.html")
-    .then(response => response.text())
-    .then(data => {
-      document.getElementById("headerContainer").innerHTML = data;
-    });
-</script>
-  
-
 </body>
 </html>
