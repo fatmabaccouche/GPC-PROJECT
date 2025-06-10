@@ -1,69 +1,138 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <title>Employés - GPC</title>
-  <link rel="stylesheet" href="acceuil.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Liste des employés avec photos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/employee.css" />
+  <link rel="stylesheet" href="../css/sidebar.css">
 </head>
 <body>
-  
-  
-  
-  <div class="sidebar">
- <img src="gpc-removebg-preview.png" alt="GPC Logo">
-    <button>
-      <img src="acceuil.png" alt="Acceuil" style="width: 30px; height: 30px; vertical-align: middle; margin-right: 5px;">
-      Acceuil
-    </button> 
-    <button>
-  <img src="gpc caledar.png" alt="Calendrier" style="width: 30px; height: 30px; vertical-align: middle; margin-right: 5px;">
-  Calendrier
-</button>
-    <button><img src="employee.png" alt="Employés" style="width: 30px; height: 30px; vertical-align: middle; margin-right: 5px;">Employés</button>
+    <!-- Sidebar -->
+  <div class="appcontainer">
+    <div class="sidebar">
+      <div id="sidebarContainer"></div>
+    </div>
 
-<button><img src="formations.png" alt="Formations" style="width: 30px; height: 30px; vertical-align: middle; margin-right: 5px;">Formations</button>
-<button><img src="rapport.png" alt="Rapports" style="width: 30px; height: 30px; vertical-align: middle; margin-right: 5px;">Rapports</button>
-<button><img src="indicateur.png" alt="Indicateur RH" style="width: 30px; height: 30px; vertical-align: middle; margin-right: 5px;">Indicateur RH</button>
-<button><img src="recreutement.png" alt="Recrutement" style="width: 30px; height: 30px; vertical-align: middle; margin-right: 5px;">Recrutement</button>
+
+  <!-- Contenu principal -->
+   <div class="main">
+    <!-- Header -->
+      <div id="headerContainer"></div>
   </div>
-   <!-- Ici, la fonction -->
-<div class="main">
-  
-  <!-- Ici, on charge dynamiquement les icônes via header.html -->
-  <div id="headerContainer"></div>
+  </div>
 
-  <div class="main">
-    <h1>Liste des employés</h1>
-    <div class="employee-list">
-      <div class="employee-card">
-        <img src="https://img.icons8.com/ios-filled/100/user-male-circle.png" alt="Employé">
-        <div>
-          <h3>Ali Ben Salah</h3>
-          <p>Développeur</p>
-          <button class="view-btn" onclick="voirPlus('Ali Ben Salah')">Voir plus</button>
-        </div>
+
+  <main class="app-container">
+    <header class="app-header">
+      <h1>Employés</h1>
+      <div class="actions">
+        <input type="search" id="filterInput" placeholder="Rechercher un employé…" aria-label="Recherche" />
+        <button id="addEmployeeBtn" class="btn-primary">Ajouter</button>
       </div>
-      <div class="employee-card">
-        <img src="https://img.icons8.com/ios-filled/100/user-female-circle.png" alt="Employée">
-        <div>
-          <h3>Syrine Trabelsi</h3>
-          <p>RH Manager</p>
-          <button class="view-btn" onclick="voirPlus('Syrine Trabelsi')">Voir plus</button>
+    </header>
+
+    <section class="table-wrapper">
+      <table id="employeesTable" class="styled-table">
+        <thead>
+          <tr>
+            <th>Photo</th>
+            <th>ID</th>
+            <th>Nom</th>
+            <th>Poste</th>
+            <th>Département</th>
+            <th>Email</th>
+            <th>Téléphone</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><img class="avatar" src="https://randomuser.me/api/portraits/men/32.jpg" alt="Photo Jean Dupont" /></td>
+            <td>1</td>
+            <td>Jean Dupont</td>
+            <td>Développeur</td>
+            <td>IT</td>
+            <td>jean.dupont@example.com</td>
+            <td>+33 6 12 34 56 78</td>
+          </tr>
+          <tr>
+            <td><img class="avatar" src="https://randomuser.me/api/portraits/women/44.jpg" alt="Photo Marie Curie" /></td>
+            <td>2</td>
+            <td>Marie Curie</td>
+            <td>Chef de projet</td>
+            <td>Gestion</td>
+            <td>marie.curie@example.com</td>
+            <td>+33 7 98 76 54 32</td>
+          </tr>
+          <tr>
+            <td><img class="avatar" src="https://randomuser.me/api/portraits/men/76.jpg" alt="Photo Paul Martin" /></td>
+            <td>3</td>
+            <td>Paul Martin</td>
+            <td>Designer</td>
+            <td>Marketing</td>
+            <td>paul.martin@example.com</td>
+            <td>+33 6 55 44 33 22</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div id="modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-content" role="document">
+      <h2 id="modalTitle">Ajouter un employé</h2>
+      <form id="employeeForm" novalidate>
+        <label for="photoUrl">URL photo (optionnel)</label>
+        <input type="url" id="photoUrl" name="photoUrl" placeholder="https://exemple.com/photo.jpg" autocomplete="off" />
+
+        <label for="name">Nom</label>
+        <input type="text" id="name" name="name" required autocomplete="off" />
+
+        <label for="position">Poste</label>
+        <input type="text" id="position" name="position" required autocomplete="off" />
+
+        <label for="department">Département</label>
+        <input type="text" id="department" name="department" required autocomplete="off" />
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required autocomplete="off" />
+
+        <label for="phone">Téléphone</label>
+        <input type="tel" id="phone" name="phone" placeholder="+33 6 12 34 56 78" pattern="^\+?\d{0,15}$" required autocomplete="off" />
+
+        <div class="modal-actions">
+          <button type="submit" class="btn-primary">Ajouter</button>
+          <button type="button" id="cancelBtn" class="btn-secondary">Annuler</button>
         </div>
-      </div>
+      </form>
     </div>
   </div>
+    <!-- Injections JS -->
+  <script>
+    fetch("../component/header-icons.html")
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById("headerContainer").innerHTML = data;
+      });
 
-  <script src="acceuil.js"></script>
+    fetch("../component/sidebar-button.html")
+      .then(res => res.text())
+      .then(html => {
+        document.getElementById("sidebarContainer").innerHTML = html;
 
+        const buttons = document.querySelectorAll('.sidebar button');
+        buttons.forEach(btn => {
+          btn.addEventListener('click', () => {
+            buttons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+          });
+        });
+      });
+  </script>
 
-<!-- Ici, la fonction -->
-<script>
-  fetch("../html/header-icons.html")
-    .then(response => response.text())
-    .then(data => {
-      document.getElementById("headerContainer").innerHTML = data;
-    });
-</script>
+  <script src="../js/employee.js"></script>
+  <script src="../js/sidebar.js"></script>
 </body>
 </html>
