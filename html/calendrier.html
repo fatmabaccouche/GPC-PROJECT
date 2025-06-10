@@ -1,83 +1,77 @@
-<!DOCTYPE html> 
+<!DOCTYPE html>
 <html>
 <head>
-  <title>RH - GPC</title>
-  <link rel="stylesheet" href="../css/acceuil.css">
+  <title>Calendrier - RH GPC</title>
+  <link rel="stylesheet" href="../css/sidebar.css">
+  <link rel="stylesheet" href="../css/calendrier.css">
+  
 </head>
-
 <body>
 
-<div class="sidebar">
-    <img src="../assets/img/gpc-removebg-preview.png" alt="GPC Logo" class="logo">
-
-    <button class="active">
-      <img src="../assets/img/acceuil.png" alt="Accueil" class="icon">
-      <span>Accueil</span>
-    </button>
-
-    <button>
-      <img src="../assets/img/gpc caledar.png" alt="Calendrier" class="icon">
-      <span>Calendrier</span>
-    </button>
-
-    <button>
-      <img src="../assets/img/employee.png" alt="Employés" class="icon">
-      <span>Employés</span>
-    </button>
-
-    <button>
-      <img src="../assets/img/formations.png" alt="Formations" class="icon">
-      <span>Formations</span>
-    </button>
-
-    <button>
-      <img src="../assets/img/rapport.png" alt="Rapports" class="icon">
-      <span>Rapports</span>
-    </button>
-
-    <button>
-      <img src="../assets/img/indicateur.png" alt="Indicateur RH" class="icon">
-      <span>Indicateur RH</span>
-    </button>
-
-    <button>
-      <img src="../assets/img/recreutement.png" alt="Recrutement" class="icon">
-      <span>Recrutement</span>
-    </button>
-  </div>
-
-  <div class="main">
-    <div class="header-icons"> 
-      <i><img src="../assets/img/email.png" class="icon-small" alt=""></i>
-      <i><img src="../assets/img/add.png" class="icon-small" alt=""></i>
-      <i><img src="../assets/img/reglage.png" class="icon-small" alt=""></i>
-      <i><img src="../assets/img/notification.png" class="icon-small" alt=""></i>
-      <i><img src="../assets/img/profil.png" class="icon-small" alt=""></i>
+  <!-- Conteneur FLEX principal -->
+  <div class="layout">
+    
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div id="sidebarContainer"></div>
     </div>
 
+    <!-- Contenu principal -->
+    <div class="main">
+      <!-- Header -->
+      <div id="headerContainer"></div>
 
-  
-  <div class="calendar-container">
-    <h1><i class="fa-solid fa-calendar-days"></i> Calendrier Annuel RH</h1>
-    <div id="calendar"></div>
+      <!-- Calendrier -->
+      <div class="calendar-container">
+        <h1><i class="fa fa-calendar"></i> Calendrier RH</h1>
+        <div id="calendar"></div>
+      </div>
+    </div>
   </div>
 
-  <!--  ajouter/modifier un événement -->
+  <!-- Modal pour événements -->
   <div id="eventModal" class="modal">
     <div class="modal-content">
-      <span class="close" title="Fermer">&times;</span>
-      <h2 id="modalDate"></h2>
-      <textarea
-        id="eventText"
-        rows="4"
-        placeholder="Décrivez l'événement..."
-      ></textarea>
+      <span class="close">&times;</span>
+      <h3 id="modalDate"></h3>
+      <textarea id="eventText" rows="4" placeholder="Écrire un événement..."></textarea>
       <div class="modal-buttons">
         <button id="saveEvent">Enregistrer</button>
         <button id="deleteEvent">Supprimer</button>
       </div>
     </div>
   </div>
-  <script src="../js/acceuil.js"></script>
+
+  <!-- Injections dynamiques -->
+  <script>
+    // Header
+    fetch("../component/header-icons.html")
+      .then(res => res.text())
+      .then(html => {
+        document.getElementById("headerContainer").innerHTML = html;
+      });
+
+    // Sidebar
+    fetch("../component/sidebar-button.html")
+      .then(res => res.text())
+      .then(html => {
+        document.getElementById("sidebarContainer").innerHTML = html;
+
+        // Activation du bouton actif
+        const buttons = document.querySelectorAll('.sidebar button');
+        buttons.forEach(btn => {
+          btn.addEventListener('click', () => {
+            buttons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+          });
+        });
+      });
+  </script>
+
+  <!-- Script calendrier -->
+  <script src="../js/calendrier.js"></script>
+   <script src="../js/sidebar.js"></script>
+
+
 </body>
 </html>
