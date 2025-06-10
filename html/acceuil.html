@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
+  
   <title>RH - GPC</title>
-  <link rel="stylesheet" href="../css/acceuil.css">
-  <link rel="stylesheet" href="../css/sidebar.css">
+  <link rel="stylesheet" href="../css/acceuil.css" />
+  <link rel="stylesheet" href="../css/sidebar.css" />
 </head>
 <body style="display: flex; margin: 0; font-family: sans-serif;">
 
@@ -40,21 +40,24 @@
         <div>Priorités RH du jour</div>
       </div>
     </div>
-  </div> <!-- Fin du conteneur .main -->
+  </div>
 
-  <!-- Injections JS -->
+   <!-- Injections dynamiques -->
   <script>
+    // Header
     fetch("../component/header-icons.html")
-      .then(response => response.text())
-      .then(data => {
-        document.getElementById("headerContainer").innerHTML = data;
+      .then(res => res.text())
+      .then(html => {
+        document.getElementById("headerContainer").innerHTML = html;
       });
 
+    // Sidebar
     fetch("../component/sidebar-button.html")
       .then(res => res.text())
       .then(html => {
         document.getElementById("sidebarContainer").innerHTML = html;
 
+        // Activation du bouton actif
         const buttons = document.querySelectorAll('.sidebar button');
         buttons.forEach(btn => {
           btn.addEventListener('click', () => {
@@ -65,7 +68,6 @@
       });
   </script>
 
-  <!-- JS spécifiques -->
   <script src="../js/acceuil.js"></script>
   <script src="../js/sidebar.js"></script>
 </body>

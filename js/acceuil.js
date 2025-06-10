@@ -121,3 +121,14 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
+const buttons = document.querySelectorAll('.sidebar button');
+buttons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    buttons.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const url = btn.getAttribute('data-url');
+    if(url) {
+      window.location.href = url;
+    }
+  });
+});

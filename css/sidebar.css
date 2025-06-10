@@ -1,46 +1,51 @@
-/* Sidebar */
 .sidebar {
   width: 230px;
   background-color: #e0e0e0;
-  height: 100vh; /* toute la hauteur */
+  height: 100vh;
   padding-top: 20px;
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
+#sidebarContainer {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;}
+
 .sidebar .logo {
   width: 140px;
   margin-bottom: 20px;
 }
 
-.sidebar button {
+.sidebar a.sidebar-btn {
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  gap: 10px;
+  gap: 8px; /* réduit l'espacement entre icône et texte */
   width: 90%;
-  margin: 10px auto;
-  padding: 10px 15px;
+  margin: 6px auto; /* réduit l'espacement vertical */
+  padding: 6px 10px; /* réduit la hauteur et largeur intérieure */
   background-color: white;
-  border: none;
-  border-radius: 10px;
-  font-size: 16px;
-  cursor: pointer;
+  border-radius: 8px;
+  font-size: 14px; /* réduit la taille du texte */
+  text-decoration: none;
+  color: #000;
   transition: background-color 0.3s ease;
+  box-sizing: border-box;
 }
 
-.sidebar button:hover {
+.sidebar a.sidebar-btn:hover {
   background-color: #d0d0d0;
 }
 
-.sidebar button.active {
+.sidebar a.sidebar-btn.active {
   background-color: #1c3b72;
   color: white;
   font-weight: bold;
 }
-
 .sidebar .icon {
-  width: 30px;
-  height: 30px;
+  width: 22px;
+  height: 22px;
 }
