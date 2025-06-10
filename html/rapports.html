@@ -46,15 +46,22 @@
     </button>
   </div>
 
-  <div class="main">
-    <div class="header-icons"> 
-      <i><img src="../assets/img/email.png" class="icon-small" alt=""></i>
-      <i><img src="../assets/img/add.png" class="icon-small" alt=""></i>
-      <i><img src="../assets/img/reglage.png" class="icon-small" alt=""></i>
-      <i><img src="../assets/img/notification.png" class="icon-small" alt=""></i>
-      <i><img src="../assets/img/profil.png" class="icon-small" alt=""></i>
-    </div>
+
+  <!-- Ici, la fonction -->
+<div class="main">
+  
+  <!-- Ici, on charge dynamiquement les icônes via header.html -->
+  <div id="headerContainer"></div>
 
     <script src="../js/acceuil.js"></script>
+
+    
+<script>
+  fetch("../html/header-icons.html")
+    .then(response => response.text())
+    .then(data => {
+      document.getElementById("headerContainer").innerHTML = data;
+    });
+</script>
 </body>
 </html>

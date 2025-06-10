@@ -1,14 +1,11 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html>
 <head>
-  <meta charset="UTF-8">
-  <title>Accueil - GPC RH</title>
-
-  <!-- 🔗 Lien vers ton CSS global -->
-  <link rel="stylesheet" href="style.css">
+  <title>Formation</title>
+  <link rel="stylesheet" href="../css/acceuil.css">
 </head>
-<body>
 
+<body>
   <div class="sidebar">
     <img src="../assets/img/gpc-removebg-preview.png" alt="GPC Logo" class="logo">
 
@@ -48,68 +45,24 @@
     </button>
   </div>
 
-  <div class="main">
-    <div class="header-icons"> 
-      <i><img src="../assets/img/email.png" class="icon-small" alt=""></i>
-      <i><img src="../assets/img/add.png" class="icon-small" alt=""></i>
-      <i><img src="../assets/img/reglage.png" class="icon-small" alt=""></i>
-      <i><img src="../assets/img/notification.png" class="icon-small" alt=""></i>
-      <i><img src="../assets/img/profil.png" class="icon-small" alt=""></i>
-    </div>
-
-
-  <!-- 🧱 Ici sera injectée la sidebar -->
-  <div id="layout-placeholder"></div>
-
-  <!-- 🖥️ Contenu principal de la page -->
-  <div class="main-content">
-    <h1>Bienvenue sur l'outil RH de GPC</h1>
-
-    <!-- Tu peux ajouter ici des sections spécifiques à la page -->
-    <div class="page" id="accueil">
-      <p>Ceci est le contenu d'accueil.</p>
-    </div>
-  </div>
-
-  <!-- 📜 Script principal contenant initSidebar() -->
-  <script src="script.js"></script>
-
-  <!-- 🔄 Script pour charger la sidebar dynamiquement -->
-  <script>
-    fetch('sidebar.html')
-      .then(res => res.text())
-      .then(data => {
-        document.getElementById('layout-placeholder').innerHTML = data;
-        initSidebar(); // 🟢 Active les boutons une fois la sidebar chargée
-      });
-  </script>
-
-
-
+ <!-- Ici, la fonction -->
+<div class="main">
   
-  <div class="grid-container">
-    <a href="#" class="card" data-target="catalogue">
-      <h2>Catalogue des Formations</h2>
-      <p>Parcourez toutes les formations disponibles dans le catalogue.</p>
-    </a>
-    <a href="#" class="card" data-target="calendrier">
-      <h2>Calendrier des sessions</h2>
-      <p>Consultez les dates de toutes les sessions prévues.</p>
-    </a>
-    <a href="#" class="card" data-target="detail">
-      <h2>Détail d’une formation</h2>
-      <p>Visualisez les objectifs, le contenu et la durée d’une formation.</p>
-    </a>
-    <a href="#" class="card" data-target="dashboard">
-      <h2>Tableau de bord global</h2>
-      <p>Suivez l’état global des formations dans l’organisation.</p>
-    </a>
-    <a href="#" class="card" data-target="suivi">
-      <h2>Suivi individuel</h2>
-      <p>Accédez au suivi personnalisé de chaque employé.</p>
-    </a>
-  </div>
+  <!-- Ici, on charge dynamiquement les icônes via header.html -->
+  <div id="headerContainer"></div>
 
   <script src="../js/acceuil.js"></script>
+
+
+
+<script>
+  fetch("../html/header-icons.html")
+    .then(response => response.text())
+    .then(data => {
+      document.getElementById("headerContainer").innerHTML = data;
+    });
+</script>
+
 </body>
 </html>
+

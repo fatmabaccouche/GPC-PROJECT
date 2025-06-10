@@ -1,66 +1,31 @@
-<!DOCTYPE html> 
-<html>
+<!DOCTYPE html>
+<html lang="fr">
 <head>
+  <meta charset="UTF-8">
   <title>RH - GPC</title>
   <link rel="stylesheet" href="../css/acceuil.css">
+  <link rel="stylesheet" href="../css/sidebar.css">
 </head>
+<body style="display: flex; margin: 0; font-family: sans-serif;">
 
-<body>
-
+  <!-- Sidebar -->
   <div class="sidebar">
-    <img src="../assets/img/gpc-removebg-preview.png" alt="GPC Logo" class="logo">
-
-    <button class="active">
-      <img src="../assets/img/acceuil.png" alt="Accueil" class="icon">
-      <span>Accueil</span>
-    </button>
-
-    <button>
-      <img src="../assets/img/gpc caledar.png" alt="Calendrier" class="icon">
-      <span>Calendrier</span>
-    </button>
-
-    <button>
-      <img src="../assets/img/employee.png" alt="Employés" class="icon">
-      <span>Employés</span>
-    </button>
-
-    <button>
-      <img src="../assets/img/formations.png" alt="Formations" class="icon">
-      <span>Formations</span>
-    </button>
-
-    <button>
-      <img src="../assets/img/rapport.png" alt="Rapports" class="icon">
-      <span>Rapports</span>
-    </button>
-
-    <button>
-      <img src="../assets/img/indicateur.png" alt="Indicateur RH" class="icon">
-      <span>Indicateur RH</span>
-    </button>
-
-    <button>
-      <img src="../assets/img/recreutement.png" alt="Recrutement" class="icon">
-      <span>Recrutement</span>
-    </button>
+    <div id="sidebarContainer"></div>
   </div>
 
+  <!-- Contenu principal -->
   <div class="main">
-    <div class="header-icons"> 
-      <i><img src="../assets/img/email.png" class="icon-small" alt=""></i>
-      <i><img src="../assets/img/add.png" class="icon-small" alt=""></i>
-      <i><img src="../assets/img/reglage.png" class="icon-small" alt=""></i>
-      <i><img src="../assets/img/notification.png" class="icon-small" alt=""></i>
-      <i><img src="../assets/img/profil.png" class="icon-small" alt=""></i>
-    </div>
+    <!-- Header -->
+    <div id="headerContainer"></div>
 
+    <!-- Panneau d'informations -->
     <div class="info-panel">
       <div><span>+75</span> Employés</div>
       <div><span>+40</span> Feedbacks</div>
       <div><span>+12</span> Nouveaux recrutements</div>
     </div>
 
+    <!-- Cartes RH -->
     <div class="cards">
       <div class="card">
         <img src="https://img.icons8.com/ios/50/line-chart--v1.png" alt="Dashboard" />
@@ -75,10 +40,33 @@
         <div>Priorités RH du jour</div>
       </div>
     </div>
-  </div>
+  </div> <!-- Fin du conteneur .main -->
 
-  
+  <!-- Injections JS -->
+  <script>
+    fetch("../component/header-icons.html")
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById("headerContainer").innerHTML = data;
+      });
 
+    fetch("../component/sidebar-button.html")
+      .then(res => res.text())
+      .then(html => {
+        document.getElementById("sidebarContainer").innerHTML = html;
+
+        const buttons = document.querySelectorAll('.sidebar button');
+        buttons.forEach(btn => {
+          btn.addEventListener('click', () => {
+            buttons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+          });
+        });
+      });
+  </script>
+
+  <!-- JS spécifiques -->
   <script src="../js/acceuil.js"></script>
+  <script src="../js/sidebar.js"></script>
 </body>
 </html>
