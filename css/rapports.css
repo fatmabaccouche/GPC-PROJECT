@@ -27,9 +27,14 @@ body {
 }
 
 .container {
-  max-width: 900px;
-  margin: 30px auto;
-  padding: 0 15px;
+    position: relative;
+    left: 40%;
+  width: 80%;
+  margin: 0 auto; /* Centre horizontalement */
+  background: var(--white);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 }
 
 h1 {

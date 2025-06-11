@@ -5,15 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Rapports RH</title>
   <link rel="stylesheet" href="../css/rapports.css" />
+  <link rel="stylesheet" href="../css/sidebar.css" />
 </head>
 <body>
+  <body style="display: flex; margin: 0; font-family: sans-serif;">
 
-  <nav class="navbar">
-    <a href="acceuil.html">Accueil</a>
-    <a href="recrutement.html">Recrutement</a>
-    <a href="indicateur-rh.html">Indicateurs RH</a>
-    <a href="rapports.html" class="active">Rapports</a>
-  </nav>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div id="sidebarContainer"></div>
+  </div>
+
+  <!-- Contenu principal -->
+  <div class="main">
+    <!-- Header -->
+    <div id="headerContainer"></div>
+
+  
+
 
   <main class="container">
     <h1>Rapports RH</h1>
@@ -31,12 +39,42 @@
     <button id="exportPdfBtn" class="btn-export">Exporter les rapports en PDF</button>
   </main>
 
+
   <!-- Librairies JS -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
+    <!-- Injections dynamiques -->
+  <script>
+    // Header
+    fetch("../component/header-icons.html")
+      .then(res => res.text())
+      .then(html => {
+        document.getElementById("headerContainer").innerHTML = html;
+      });
+
+    // Sidebar
+    fetch("../component/sidebar-button.html")
+      .then(res => res.text())
+      .then(html => {
+        document.getElementById("sidebarContainer").innerHTML = html;
+
+        // Activation du bouton actif
+        const buttons = document.querySelectorAll('.sidebar button');
+        buttons.forEach(btn => {
+          btn.addEventListener('click', () => {
+            buttons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+          });
+        });
+      });
+  </script>
+
+ 
   <!-- Ton script JS -->
   <script src="../js/rapports.js"></script>
+  
+  <script src="../js/sidebar.js"></script>
 </body>
 </html>
