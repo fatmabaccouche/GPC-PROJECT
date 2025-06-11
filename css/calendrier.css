@@ -6,6 +6,10 @@
   --white: #fff;
   --danger: #0d9318;
 }
+.main {
+  flex: 1;
+  padding: 20px;
+}
 
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -19,17 +23,6 @@ body {
   min-height: 100vh;
 }
 
-/* Sidebar */
-.sidebar {
-  width: 220px;
-  background-color: #f0f0f0;
-}
-
-/* Contenu principal */
-.main {
-  flex: 1;
-  padding: 20px;
-}
 
 /* Icônes à droite dans le header */
 .header-icons {
