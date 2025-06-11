@@ -106,7 +106,7 @@ body {
 }
 
 .styled-table thead tr {
-  background: linear-gradient(90deg, #1b3b6f, #13306f);
+  background: linear-gradient(90deg, #1b3b6f, #0e2659);
   color: white;
   text-align: left;
   font-weight: 700;

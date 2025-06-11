@@ -1,12 +1,15 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Indicateurs RH</title>
-  <link rel="stylesheet" href="../css/acceuil.css">
-  <link rel="stylesheet" href="../css/sidebar.css">
+  <link rel="stylesheet" href="../css/indicateurrh.css" />
+  <link rel="stylesheet" href="../css/sidebar.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
-<body style="display: flex;margin: 0; font-family: sans-serif; height: 100vh;">
-  <!-- Sidebar -->
+<body>
+   <!-- Sidebar -->
   <div class="sidebar">
     <div id="sidebarContainer"></div>
   </div>
@@ -15,34 +18,62 @@
   <div class="main">
     <!-- Header -->
     <div id="headerContainer"></div>
+  <div class="container">
+    <h1>Indicateurs RH</h1>
+    
+    <form id="indicateurForm">
+      <div class="form-group">
+        <label for="mois">Mois</label>
+        <input type="month" id="mois" required>
+      </div>
+      <div class="form-group">
+        <label for="recrutements">Recrutements</label>
+        <input type="number" id="recrutements" min="0" required>
+      </div>
+      <div class="form-group">
+        <label for="depart">Départs</label>
+        <input type="number" id="depart" min="0" required>
+      </div>
+      <div class="form-group">
+        <label for="formations">Formations</label>
+        <input type="number" id="formations" min="0" required>
+      </div>
+      <button type="submit">Ajouter</button>
+    </form>
 
+    <div class="charts">
+      <canvas id="chartRecrutement"></canvas>
+      <canvas id="chartTurnover"></canvas>
+      <canvas id="chartFormation"></canvas>
+    </div>
+  </div>
 
-
-
-
- <!-- Injection header -->
-  <script>
+    <script>
+    // Header
     fetch("../component/header-icons.html")
-      .then(response => response.text())
-      .then(data => {
-        document.getElementById("headerContainer").innerHTML = data;
+      .then(res => res.text())
+      .then(html => {
+        document.getElementById("headerContainer").innerHTML = html;
       });
-  </script>
 
-  <!-- Injection sidebar -->
-  <script>
+    // Sidebar
     fetch("../component/sidebar-button.html")
       .then(res => res.text())
       .then(html => {
         document.getElementById("sidebarContainer").innerHTML = html;
+
+        // Activation du bouton actif
+        const buttons = document.querySelectorAll('.sidebar button');
+        buttons.forEach(btn => {
+          btn.addEventListener('click', () => {
+            buttons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+          });
+        });
       });
   </script>
 
-  <script src="../js/acceuil.js"></script>
+  <script src="../js/indicateurrh.js"></script>
   <script src="../js/sidebar.js"></script>
-
-
-
-  
 </body>
 </html>
