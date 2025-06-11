@@ -117,3 +117,9 @@ form.addEventListener('submit', e => {
 
 // Affichage initial
 renderTable(candidates);
+// Lorsqu'un candidat est ajouté
+ajouterNotification(
+  "Nouvelle candidature",
+  "Sami Ben Ali a postulé au poste de Développeur Front-end."
+);
+

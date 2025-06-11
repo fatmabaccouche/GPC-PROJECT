@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Paramètres RH</title>
+  <link rel="stylesheet" href="../css/settings.css" />
+  <script src="../js/settings.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+  <div class="settings-container">
+    <h2>Paramètres RH</h2>
+
+    <section>
+      <h3><i class="fas fa-user-cog"></i> Profil RH</h3>
+      <div class="form-group">
+        <label>Nom</label>
+        <input type="text" id="name" placeholder="Nom complet" />
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="email" placeholder="Email professionnel" />
+      </div>
+      <div class="form-group">
+        <label>Mot de passe</label>
+        <input type="password" id="password" placeholder="Mot de passe sécurisé" />
+      </div>
+      <button onclick="updateProfile()">Mettre à jour</button>
+    </section>
+
+    <section>
+      <h3><i class="fas fa-paint-brush"></i> Thème</h3>
+      <div class="form-group">
+        <label>Choisir le thème</label>
+        <select id="theme" onchange="applyTheme(this.value)">
+          <option value="light">🌞 Clair</option>
+          <option value="dark">🌙 Sombre</option>
+        </select>
+      </div>
+    </section>
+
+    <section>
+      <h3><i class="fas fa-bell"></i> Notifications</h3>
+      <label><input type="checkbox" id="notifEmail"> Par email</label><br>
+      <label><input type="checkbox" id="notifSystem"> Notifications système</label>
+    </section>
+
+    <div class="actions">
+      <button onclick="savePreferences()"><i class="fas fa-save"></i> Enregistrer</button>
+    </div>
+  </div>
+</body>
+</html>

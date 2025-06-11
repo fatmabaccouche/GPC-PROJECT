@@ -93,3 +93,8 @@ document.getElementById('exportPdfBtn').addEventListener('click', async () => {
 
   pdf.save('Rapports_RH.pdf');
 });
+ajouterNotification(
+  "Nouveau rapport généré",
+  "Le rapport mensuel des effectifs est disponible."
+);
+
