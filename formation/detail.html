@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Détails Formation</title>
+    <link rel="stylesheet" href="formation.css">
+    
+</head>
+<body>
+   <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 2rem;
+      background-color: #f9f9f9;
+      color: #183b6b;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .details-container {
+      background-color: white;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 700px;
+      margin: 0 auto 2rem auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .detail-item {
+      margin-bottom: 1rem;
+    }
+
+    .detail-item strong {
+      display: inline-block;
+      width: 180px;
+      color: #126024;
+      vertical-align: top;
+    }
+
+    /* Style des boutons identique au catalogue */
+    .btn {
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1rem;
+      display: inline-block;
+      margin-right: 10px;
+      border: none;
+      text-decoration: none;
+      color: white;
+      text-align: center;
+      user-select: none;
+    }
+
+    .edit-btn {
+      background-color: #121d83;
+    }
+
+    .edit-btn:hover {
+      background-color: #0f1766;
+    }
+
+    .back-btn {
+      background-color: #121d83;
+    }
+
+    .back-btn:hover {
+      background-color: #0f1766;
+    }
+
+    .buttons-container {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    input[type="text"], input[type="date"], textarea, select {
+      font-size: 1rem;
+      padding: 5px;
+      width: calc(100% - 190px);
+      max-width: 500px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      vertical-align: top;
+    }
+
+    textarea {
+      height: 80px;
+      resize: vertical;
+    }
+
+  </style>
+</head>
+<body>
+
+  <h1>Détails de la Formation</h1>
+
+  <div class="details-container" id="detailsContainer">
+    <!-- Les détails seront injectés ici -->
+  </div>
+
+  <div class="buttons-container" id="buttonsContainer">
+    <!-- Boutons "Modifier" et "Retour" générés en JS -->
+  </div>
+
+  <script>
+    function getParam(param) {
+      const urlParams = new URLSearchParams(window.location.search);
+      return urlParams.get(param);
+    }
+
+    const index = getParam("index");
+    const detailsContainer = document.getElementById("detailsContainer");
+    const buttonsContainer = document.getElementById("buttonsContainer");
+
+    if (index === null) {
+      detailsContainer.innerHTML = '<p class="error-message">Aucune formation sélectionnée.</p>';
+    } else {
+      let formations = JSON.parse(localStorage.getItem("formations") || "[]");
+      let formation = formations[index];
+
+      if (!formation) {
+        detailsContainer.innerHTML = '<p class="error-message">Formation introuvable.</p>';
+      } else {
+
+        function calculerDuree(debut, fin) {
+          const d1 = new Date(debut);
+          const d2 = new Date(fin);
+          const diffTime = d2 - d1;
+          if(diffTime < 0) return "Dates invalides";
+          const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24)) + 1;
+          return diffDays;
+        }
+
+        const dureeJours = calculerDuree(formation.dateDebut, formation.dateFin);
+        const dureeHeures = (typeof dureeJours === "number") ? dureeJours * 7 : "N/A"; // 7h/jour
+
+        const categorie = formation.categorie || "Non définie";
+        const publicCible = formation.publicCible || "Non défini";
+
+        // Fonction pour afficher les détails en mode lecture seule
+        function afficherDetails(data) {
+          detailsContainer.innerHTML = `
+            <div class="detail-item"><strong>Titre :</strong> <span id="detail-titre">${data.titre}</span></div>
+            <div class="detail-item"><strong>Formateur :</strong> <span id="detail-formateur">${data.formateur}</span></div>
+            <div class="detail-item"><strong>Date de début :</strong> <span id="detail-dateDebut">${data.dateDebut}</span></div>
+            <div class="detail-item"><strong>Date de fin :</strong> <span id="detail-dateFin">${data.dateFin}</span></div>
+            <div class="detail-item"><strong>Durée :</strong> <span id="detail-duree">${calculerDuree(data.dateDebut, data.dateFin)} jour(s) (~${(calculerDuree(data.dateDebut, data.dateFin) * 7) || 'N/A'} heures)</span></div>
+            <div class="detail-item"><strong>Description :</strong> <span id="detail-description">${data.description || "Aucune description fournie."}</span></div>
+            <div class="detail-item"><strong>Statut :</strong> <span id="detail-statut">${data.statut}</span></div>
+            <div class="detail-item"><strong>Catégorie :</strong> <span id="detail-categorie">${data.categorie || "Non définie"}</span></div>
+            <div class="detail-item"><strong>Public cible :</strong> <span id="detail-publicCible">${data.publicCible || "Non défini"}</span></div>
+          `;
+        }
+
+        // Fonction pour afficher les champs en mode édition
+        function afficherEdition(data) {
+          detailsContainer.innerHTML = `
+            <div class="detail-item"><strong>Titre :</strong> <input type="text" id="edit-titre" value="${data.titre}" /></div>
+            <div class="detail-item"><strong>Formateur :</strong> <input type="text" id="edit-formateur" value="${data.formateur}" /></div>
+            <div class="detail-item"><strong>Date de début :</strong> <input type="date" id="edit-dateDebut" value="${data.dateDebut}" /></div>
+            <div class="detail-item"><strong>Date de fin :</strong> <input type="date" id="edit-dateFin" value="${data.dateFin}" /></div>
+            <div class="detail-item"><strong>Description :</strong> <textarea id="edit-description">${data.description || ""}</textarea></div>
+            <div class="detail-item"><strong>Statut :</strong>
+              <select id="edit-statut">
+                <option value="Disponible" ${data.statut === "Disponible" ? "selected" : ""}>Disponible</option>
+                <option value="Complète" ${data.statut === "Complète" ? "selected" : ""}>Complète</option>
+                <option value="En cours" ${data.statut === "En cours" ? "selected" : ""}>En cours</option>
+              </select>
+            </div>
+            <div class="detail-item"><strong>Catégorie :</strong> <input type="text" id="edit-categorie" value="${data.categorie || ""}" /></div>
+            <div class="detail-item"><strong>Public cible :</strong> <input type="text" id="edit-publicCible" value="${data.publicCible || ""}" /></div>
+          `;
+        }
+
+        // Initial affichage en mode lecture seule
+        afficherDetails(formation);
+
+        // Création des boutons Modifier et Retour
+        buttonsContainer.innerHTML = "";
+
+        const btnModifier = document.createElement("button");
+        btnModifier.textContent = "Modifier";
+        btnModifier.className = "btn edit-btn";
+
+        const btnRetour = document.createElement("button");
+        btnRetour.textContent = "Retour";
+        btnRetour.className = "btn back-btn";
+        btnRetour.onclick = () => {
+          window.location.href = "catalogue.html";
+        };
+
+        buttonsContainer.appendChild(btnModifier);
+        buttonsContainer.appendChild(btnRetour);
+
+        let enEdition = false;
+
+        btnModifier.onclick = () => {
+          if (!enEdition) {
+            // Passer en mode édition
+            enEdition = true;
+            btnModifier.textContent = "Enregistrer";
+            afficherEdition(formation);
+          } else {
+            // Enregistrer les modifications
+
+            // Récupérer les valeurs modifiées
+            const titre = document.getElementById("edit-titre").value.trim();
+            const formateur = document.getElementById("edit-formateur").value.trim();
+            const dateDebut = document.getElementById("edit-dateDebut").value;
+            const dateFin = document.getElementById("edit-dateFin").value;
+            const description = document.getElementById("edit-description").value.trim();
+            const statut = document.getElementById("edit-statut").value;
+            const categorie = document.getElementById("edit-categorie").value.trim();
+            const publicCible = document.getElementById("edit-publicCible").value.trim();
+
+            // Validation simple
+            if (!titre || !formateur || !dateDebut || !dateFin) {
+              alert("Veuillez remplir tous les champs obligatoires (titre, formateur, dates).");
+              return;
+            }
+            if (new Date(dateFin) < new Date(dateDebut)) {
+              alert("La date de fin doit être postérieure ou égale à la date de début.");
+              return;
+            }
+
+            // Mettre à jour l'objet formation
+            formation.titre = titre;
+            formation.formateur = formateur;
+            formation.dateDebut = dateDebut;
+            formation.dateFin = dateFin;
+            formation.description = description;
+            formation.statut = statut;
+            formation.categorie = categorie;
+            formation.publicCible = publicCible;
+
+            // Sauvegarder dans localStorage
+            formations[index] = formation;
+            localStorage.setItem("formations", JSON.stringify(formations));
+
+            // Revenir en mode affichage
+            enEdition = false;
+            btnModifier.textContent = "Modifier";
+            afficherDetails(formation);
+
+            alert("Formation mise à jour avec succès !");
+          }
+        };
+
+      }
+    }
+  </script>
+  <script src="formations.js"></script>
+</body>
+</html>
