@@ -28,7 +28,7 @@
   display: flex;
   justify-content: space-around;
   margin-bottom: 20px;
-  background-color: #005baa99;
+  background-color: #005baae6;
 }
 
 .info-panel div {
@@ -222,7 +222,42 @@
   outline: none;
 }
 
+@media (max-width: 768px) {
+  body {
+    flex-direction: column;
+  }
 
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+  }
 
+  .main {
+    padding: 15px;
+  }
+
+  .info-panel {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 15px;
+    padding: 30px 10px;
+  }
+
+  .cards {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .card {
+    width: 100%;
+  }
+
+  .header-icons {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
 
   

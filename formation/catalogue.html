@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Catalogue des Formations</title>
+  <link rel="stylesheet" href="formation.css" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 2rem;
+      background-color: #f9f9f9;
+    }
+    h1 {
+      text-align: center;
+      color: #183b6b;
+    }
+    .form-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .form-container input,
+    .form-container textarea,
+    .form-container select {
+      flex: 1;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    .form-container button {
+      padding: 10px 20px;
+      background-color: #183b6b;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .form-container button:hover {
+      background-color: #145;
+    }
+    .search-box {
+      margin: 1rem 0;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: white;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 1rem;
+      border-bottom: 1px solid #ddd;
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      background-color: #183b6b;
+      color: white;
+    }
+    .btn {
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      display: inline-block;
+      color: white;
+      border: none;
+      margin-right: 5px;
+      user-select: none;
+    }
+    .edit-btn {
+      background-color: #121d83;
+    }
+    .edit-btn:hover {
+      background-color: #0f1766;
+    }
+    .delete-btn {
+      background-color: #126024;
+    }
+    .delete-btn:hover {
+      background-color: #0f4a19;
+    }
+    .detail-btn {
+      background-color: #287bde;
+    }
+    .detail-btn:hover {
+      background-color: #1e5faf;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Catalogue des Formations</h1>
+
+  <div class="form-container">
+    <input type="text" id="titre" placeholder="Titre de la formation" />
+    <input type="text" id="formateur" placeholder="Nom du formateur" />
+    <input type="date" id="dateDebut" placeholder="Date de début" />
+    <input type="date" id="dateFin" placeholder="Date de fin" />
+    <textarea id="description" placeholder="Description courte..."></textarea>
+    <select id="statut">
+      <option value="Disponible">Disponible</option>
+      <option value="Complète">Complète</option>
+      <option value="En cours">En cours</option>
+    </select>
+    <button onclick="ajouterFormation()">Ajouter / Modifier</button>
+  </div>
+
+  <div class="search-box">
+    <input type="text" id="recherche" placeholder="Rechercher une formation..." oninput="rechercherFormation()" />
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Titre</th>
+        <th>Formateur</th>
+        <th>Période</th>
+        <th>Description</th>
+        <th>Statut</th>
+        <th>Options</th>
+      </tr>
+    </thead>
+    <tbody id="catalogueBody">
+      <!-- Généré dynamiquement -->
+    </tbody>
+  </table>
+
+  <script>
+    let formations = JSON.parse(localStorage.getItem("formations") || "[]");
+
+    if (formations.length === 0) {
+      formations.push({
+        titre: "Installation des panneaux solaires",
+        formateur: "Ahmed Ben Salah",
+        dateDebut: "2025-06-20",
+        dateFin: "2025-06-23",
+        description: "Formation pratique sur l'installation et le câblage des systèmes photovoltaïques.",
+        statut: "Disponible"
+      });
+      localStorage.setItem("formations", JSON.stringify(formations));
+    }
+
+    let indexEnEdition = null;
+
+    function afficherFormations() {
+      const tbody = document.getElementById("catalogueBody");
+      tbody.innerHTML = "";
+      formations.forEach((f, index) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${f.titre}</td>
+          <td>${f.formateur}</td>
+          <td>${f.dateDebut} ➝ ${f.dateFin}</td>
+          <td>${f.description}</td>
+          <td>${f.statut}</td>
+          <td>
+            <button class="btn edit-btn" onclick="modifierFormation(${index})">Modifier</button>
+            <button class="btn delete-btn" onclick="supprimerFormation(${index})">Supprimer</button>
+            <button class="btn detail-btn" onclick="afficherDetail(${index})">Afficher détail</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function ajouterFormation() {
+      const titre = document.getElementById("titre").value.trim();
+      const formateur = document.getElementById("formateur").value.trim();
+      const dateDebut = document.getElementById("dateDebut").value;
+      const dateFin = document.getElementById("dateFin").value;
+      const description = document.getElementById("description").value.trim();
+      const statut = document.getElementById("statut").value;
+
+      if (!titre || !formateur || !dateDebut || !dateFin) {
+        alert("Veuillez remplir tous les champs requis.");
+        return;
+      }
+
+      if (new Date(dateFin) < new Date(dateDebut)) {
+        alert("La date de fin doit être postérieure à la date de début.");
+        return;
+      }
+
+      const formation = { titre, formateur, dateDebut, dateFin, description, statut };
+
+      if (indexEnEdition === null) {
+        formations.push(formation);
+      } else {
+        formations[indexEnEdition] = formation;
+        indexEnEdition = null;
+      }
+
+      localStorage.setItem("formations", JSON.stringify(formations));
+      mettreAJourCalendrier(formation);
+      afficherFormations();
+      clearForm();
+    }
+
+    function modifierFormation(index) {
+      const f = formations[index];
+      document.getElementById("titre").value = f.titre;
+      document.getElementById("formateur").value = f.formateur;
+      document.getElementById("dateDebut").value = f.dateDebut;
+      document.getElementById("dateFin").value = f.dateFin;
+      document.getElementById("description").value = f.description;
+      document.getElementById("statut").value = f.statut;
+      indexEnEdition = index;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function supprimerFormation(index) {
+      if (confirm("Supprimer cette formation ?")) {
+        // Supprimer aussi dans calendrier
+        const formationASupprimer = formations[index];
+        supprimerDuCalendrier(formationASupprimer);
+        formations.splice(index, 1);
+        localStorage.setItem("formations", JSON.stringify(formations));
+        afficherFormations();
+      }
+    }
+
+    function rechercherFormation() {
+      const terme = document.getElementById("recherche").value.toLowerCase();
+      const lignes = document.querySelectorAll("#catalogueBody tr");
+      lignes.forEach(ligne => {
+        const texte = ligne.textContent.toLowerCase();
+        ligne.style.display = texte.includes(terme) ? "" : "none";
+      });
+    }
+
+    function afficherDetail(index) {
+      window.location.href = `detail.html?index=${index}`;
+    }
+
+    function clearForm() {
+      document.querySelectorAll("input, textarea").forEach(e => e.value = "");
+      document.getElementById("statut").value = "Disponible";
+      indexEnEdition = null;
+    }
+
+    // Met à jour les événements dans localStorage pour le calendrier
+    function mettreAJourCalendrier(formation) {
+      let calendarEvents = JSON.parse(localStorage.getItem("calendarEvents") || "{}");
+
+      // On supprime d'abord les éventuelles anciennes dates de cette formation
+      // On recherche les clés associées à ce titre + formateur (clé unique)
+      Object.keys(calendarEvents).forEach(date => {
+        if (calendarEvents[date].includes(formation.titre) && calendarEvents[date].includes(formation.formateur)) {
+          delete calendarEvents[date];
+        }
+      });
+
+      // Ajout des nouvelles dates de la formation
+      let currentDate = new Date(formation.dateDebut);
+      const endDate = new Date(formation.dateFin);
+      while (currentDate <= endDate) {
+        const dateStr = currentDate.toISOString().split("T")[0];
+        calendarEvents[dateStr] = `${formation.titre} (${formation.formateur})`;
+        currentDate.setDate(currentDate.getDate() + 1);
+      }
+
+      localStorage.setItem("calendarEvents", JSON.stringify(calendarEvents));
+    }
+
+    // Supprime la formation du calendrier (calendarEvents)
+    function supprimerDuCalendrier(formation) {
+      let calendarEvents = JSON.parse(localStorage.getItem("calendarEvents") || "{}");
+      Object.keys(calendarEvents).forEach(date => {
+        if (calendarEvents[date].includes(formation.titre) && calendarEvents[date].includes(formation.formateur)) {
+          delete calendarEvents[date];
+        }
+      });
+      localStorage.setItem("calendarEvents", JSON.stringify(calendarEvents));
+    }
+
+    // Initialisation
+    afficherFormations();
+
+    // Sync initial formations dans calendarEvents
+    formations.forEach(f => mettreAJourCalendrier(f));
+  </script>
+
+</body>
+</html>

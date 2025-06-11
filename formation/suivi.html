@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Suivi des Stagiaires</title>
+    <link rel="stylesheet" href="formation.css">
+    <script src="formations.js"></script>
+</head>
+<body>
+    <div class="header">
+        <h1>Suivi des Stagiaires</h1>
+        <p>Participants inscrits à chaque formation</p>
+    </div>
+
+    <div class="container">
+        <div class="modal-section" id="suivi-stagiaires">
+            <!-- contenu injecté par JS -->
+        </div>
+
+        <button class="btn-primary" onclick="window.location.href='formation.html'">Retour</button>
+    </div>
+
+    <script>
+        const formation = formations.find(f => f.id === 1); // ID statique
+
+        const suiviContainer = document.getElementById("suivi-stagiaires");
+        suiviContainer.innerHTML = `<h3>Formation : ${formation.titre}</h3><ul>` +
+            formation.participants.map(p => 
+                `<li>👤 ${p.nom} - ${p.presence ? "Présent" : "Absent"}</li>`
+            ).join("") +
+            `</ul>`;
+    </script>
+</body>
+</html>
