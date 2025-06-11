@@ -18,14 +18,7 @@ body {
 }
 
 /* Header avec icônes alignées à droite */
-#headerContainer {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  padding-bottom: 20px;
-  border-bottom: 1px solid #ddd;
-  margin-bottom: 20px;
-}
+
 
 /* Style des icônes header, alignement à droite */
 .header-icons {

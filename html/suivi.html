@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Suivi des Stagiaires</title>
+  <link rel="stylesheet" href="../css/suivi.css">
+</head>
+<body>
+  <div class="card-container">
+    <h2>Suivi des Stagiaires</h2>
+
+    <div class="formulaire-stagiaire">
+      <input type="text" id="nom" placeholder="Nom complet">
+      <input type="text" id="poste" placeholder="Poste">
+      <input type="email" id="email" placeholder="Email">
+      <input type="text" id="telephone" placeholder="Téléphone">
+      <input type="text" id="departement" placeholder="Département">
+      <input type="text" id="encadrant" placeholder="Encadrant">
+      <button id="ajouterBtn">Ajouter Stagiaire</button>
+    </div>
+
+    <div class="recherche-container">
+      <input type="text" id="recherche" placeholder="Rechercher un stagiaire...">
+    </div>
+
+    <table class="tableau-stagiaires">
+      <thead>
+        <tr>
+          <th>Nom</th>
+          <th>Poste</th>
+          <th>Email</th>
+          <th>Téléphone</th>
+          <th>Département</th>
+          <th>Encadrant</th>
+          <th>Statut</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="listeStagiaires">
+        <!-- Stagiaires ajoutés ici dynamiquement -->
+      </tbody>
+    </table>
+  </div>
+
+  <script src="../js/suivi.js"></script>
+</body>
+</html>

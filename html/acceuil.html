@@ -2,62 +2,73 @@
 <html lang="fr">
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RH - GPC</title>
+  <title>Accueil RH - GPC</title>
   <link rel="stylesheet" href="../css/acceuil.css" />
   <link rel="stylesheet" href="../css/sidebar.css" />
 </head>
-<body style="display: flex; margin: 0; font-family: sans-serif;">
+<body>
 
   <!-- Sidebar -->
-  <div class="sidebar">
+  <aside class="sidebar">
     <div id="sidebarContainer"></div>
-  </div>
+  </aside>
 
   <!-- Contenu principal -->
-  <div class="main">
+  <main class="main">
     <!-- Header -->
-    <div id="headerContainer"></div>
+    <header id="headerContainer"></header>
 
-    <!-- Panneau d'informations -->
-    <div class="info-panel">
-      <div><span>+75</span> Employés</div>
-      <div><span>+40</span> Feedbacks</div>
-      <div><span>+12</span> Nouveaux recrutements</div>
-    </div>
+    <!-- Informations RH -->
+    <section class="info-panel">
+      <div class="info-card">
+        <h2>+75</h2>
+        <p>Employés</p>
+      </div>
+      <div class="info-card">
+        <h2>+40</h2>
+        <p>Feedbacks</p>
+      </div>
+      <div class="info-card">
+        <h2>+12</h2>
+        <p>Nouveaux recrutements</p>
+      </div>
+    </section>
 
     <!-- Cartes RH -->
-    <div class="cards">
+    <section class="cards">
       <div class="card">
-        <img src="https://img.icons8.com/ios/50/line-chart--v1.png" alt="Dashboard" />
-        <div>Tableau de bord instantané</div>
+        <img src="https://img.icons8.com/ios-filled/50/4a90e2/combo-chart.png" alt="Dashboard" />
+        <h3>Tableau de bord</h3>
+        <p>Suivez les KPIs RH en temps réel</p>
       </div>
       <div class="card">
-        <img src="https://img.icons8.com/ios/50/key.png" alt="Chiffres RH" />
-        <div>Chiffres RH essentiels</div>
+        <img src="https://img.icons8.com/ios-filled/50/4a90e2/key.png" alt="Chiffres RH" />
+        <h3>Chiffres RH</h3>
+        <p>Analyse des données clés du personnel</p>
       </div>
       <div class="card">
-        <img src="https://img.icons8.com/ios/50/todo-list.png" alt="Priorités RH" />
-        <div>Priorités RH du jour</div>
+        <img src="https://img.icons8.com/ios-filled/50/4a90e2/todo-list.png" alt="Priorités RH" />
+        <h3>Priorités du jour</h3>
+        <p>Tâches urgentes et suivi quotidien</p>
       </div>
-    </div>
-  </div>
+    </section>
+  </main>
 
-   <!-- Injections dynamiques -->
+  <!-- Injections dynamiques -->
   <script>
-    // Header
+    // Injecte le header
     fetch("../component/header-icons.html")
       .then(res => res.text())
       .then(html => {
         document.getElementById("headerContainer").innerHTML = html;
       });
 
-    // Sidebar
+    // Injecte la sidebar
     fetch("../component/sidebar-button.html")
       .then(res => res.text())
       .then(html => {
         document.getElementById("sidebarContainer").innerHTML = html;
 
-        // Activation du bouton actif
         const buttons = document.querySelectorAll('.sidebar button');
         buttons.forEach(btn => {
           btn.addEventListener('click', () => {
