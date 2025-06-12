@@ -1,10 +1,10 @@
 :root {
-  --primary: #10266e;
-  --primary-light: #0d9318;
-  --primary-dark: #000000;
+  --primary: #0461c4;
+  --primary-light: #dbfb0898;
+  --primary-dark: #05305f;
   --background: #f4f6f8;
   --white: #fff;
-  --danger: #0d9318;
+  --danger: #c6e30db7;
 }
 .main {
   flex: 1;
