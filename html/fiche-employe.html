@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html >
+<head>
+  <title>Fiche d'Employé</title>
+  <link rel="stylesheet" href="../css/sidebar.css" />
+  <link rel="stylesheet" href="../css/fiche-employe.css" />
+</head>
+
+
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div id="sidebarContainer"></div>
+  </aside>
+
+  
+  <main class="main">
+    <!-- Header -->
+    <header id="headerContainer"></header>
+  <div class="employee-card">
+    <div class="left-section">
+      <div class="profile-section">
+        <label for="profileUpload" class="profile-image" id="profileImage">CB</label>
+        <input type="file" id="profileUpload" accept="image/*" style="display:none">
+        <div class="employee-name">Chris Brown</div>
+        <div class="employee-title">Responsable des ventes</div>
+      </div>
+
+      <div class="section-title">Informations personnelles :</div>
+      <div class="info-item"><div class="info-icon"></div><span class="info-label">Sexe :</span><span class="info-value">Masculin</span></div>
+      <div class="info-item"><div class="info-icon"></div><span class="info-label">CIN / Passport :</span><span class="info-value">11141814</span></div>
+      <div class="info-item"><div class="info-icon"></div><span class="info-label">Nationalité :</span><span class="info-value">Tunisien</span></div>
+      <div class="info-item"><div class="info-icon"></div><span class="info-label">Ville de naissance :</span><span class="info-value">Sfax</span></div>
+      <div class="info-item"><div class="info-icon"></div><span class="info-label">Téléphone :</span><span class="info-value">54625987</span></div>
+      <div class="info-item"><div class="info-icon"></div><span class="info-label">Email :</span><span class="info-value">chris@gmail.com</span></div>
+    </div>
+
+    <div class="right-section">
+      <div class="section-title">Informations professionnelles :</div>
+      <ul>
+        <li><strong>Poste :</strong> <span class="info-value">Responsable des ventes</span></li>
+        <li><strong>Département :</strong> <span class="info-value">Ventes</span></li>
+        <li><strong>Date de recrutement :</strong> <span class="info-value">01/01/2023</span></li>
+        <li><strong>Type de contrat :</strong> <span class="info-value">CDI</span></li>
+        <li><strong>Historique des postes :</strong> <span class="info-value">Commercial junior (2020-2022)</span></li>
+      </ul>
+
+    
+      <div class="btn-group">
+        <button class="btn" onclick="window.print()">Imprimer</button>
+        <button class="btn" id="editBtn">Modifier</button>
+        <button class="btn btn-danger" onclick="alert('Employé supprimé')">Supprimer</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/fiche-employe.js"></script>
+  <!-- Injections dynamiques -->
+  <script>
+    // Injecte le header
+    fetch("../component/header-icons.html")
+      .then(res => res.text())
+      .then(html => {
+        document.getElementById("headerContainer").innerHTML = html;
+      });
+
+    // Injecte la sidebar
+    fetch("../component/sidebar-button.html")
+      .then(res => res.text())
+      .then(html => {
+        document.getElementById("sidebarContainer").innerHTML = html;
+
+        const buttons = document.querySelectorAll('.sidebar button');
+        buttons.forEach(btn => {
+          btn.addEventListener('click', () => {
+            buttons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+          });
+        });
+      });
+  </script>
+
+
+</body>
+</html>
