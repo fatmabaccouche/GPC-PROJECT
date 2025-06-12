@@ -12,12 +12,16 @@ document.addEventListener("DOMContentLoaded", () => {
       card.style.transform = "scale(1)";
     });
 
-    // Ajout d'un clic pour rediriger ou afficher une alerte temporaire
+    // Ajout d'un clic spécifique pour la carte priorités
     card.addEventListener("click", () => {
       const title = card.querySelector("h3")?.textContent || "Carte";
-      alert(`Ouverture de : ${title}`);
-      // Redirection possible si tu veux
-      // window.location.href = "chemin/vers/la/page.html";
+
+      if (card.id === "prioritesCard") {
+        // Redirige vers propriete.html pour la carte priorités
+        window.location.href = "propriete.html";
+      } else {
+        alert(`Ouverture de : ${title}`);
+      }
     });
   });
 
@@ -43,3 +47,4 @@ document.addEventListener("DOMContentLoaded", () => {
 
   animateCounters();
 });
+ 

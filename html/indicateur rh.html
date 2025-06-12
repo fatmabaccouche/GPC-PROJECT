@@ -1,22 +1,19 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  
   <title>Indicateurs RH</title>
-  
   <link rel="stylesheet" href="../css/indicateurrh.css" />
   <link rel="stylesheet" href="../css/sidebar.css" />
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
+
 <body>
    <!-- Sidebar -->
   <div class="sidebar">
     <div id="sidebarContainer"></div>
   </div>
 
-  <!-- Contenu principal -->
+ <!-- Header -->
   <div class="main">
-    <!-- Header -->
     <div id="headerContainer"></div>
   <div class="container">
     <h1>Indicateurs RH</h1>
@@ -48,7 +45,7 @@
     </div>
   </div>
 
-    <script>
+  <script>
     // Header
     fetch("../component/header-icons.html")
       .then(res => res.text())
@@ -62,7 +59,7 @@
       .then(html => {
         document.getElementById("sidebarContainer").innerHTML = html;
 
-        // Activation du bouton actif
+    // Activation du bouton actif
         const buttons = document.querySelectorAll('.sidebar button');
         buttons.forEach(btn => {
           btn.addEventListener('click', () => {

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html >
+<head>
+  <title>Priorité du jour</title>
+  <link rel="stylesheet" href="../css/priorite.css" />
+  <link rel="stylesheet" href="../css/sidebar.css" />
+</head>
+
+
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div id="sidebarContainer"></div>
+  </aside>
+
+  <!-- Contenu principal -->
+  <main class="main">
+  <!-- Header -->
+    <header id="headerContainer"></header>
+  <main class="container">
+    <h1>Priorité du jour</h1>
+    <section class="card">
+      <ul id="task-list" class="task-list">
+        <!-- Tâches insérées dynamiquement -->
+      </ul>
+      <div class="button-group">
+        <button id="addTaskBtn"> Ajouter une tâche</button>
+        <button onclick="window.location.href='acceuil.html'">Retour au menu</button>
+        <button id="markAllDoneBtn"> Tout marquer comme fait</button>
+      </div>
+    </section>
+  </main>
+
+
+  <!-- Injections dynamiques -->
+  <script>
+    // Injecte le header
+    fetch("../component/header-icons.html")
+      .then(res => res.text())
+      .then(html => {
+        document.getElementById("headerContainer").innerHTML = html;
+      });
+
+    // Injecte la sidebar
+    fetch("../component/sidebar-button.html")
+      .then(res => res.text())
+      .then(html => {
+        document.getElementById("sidebarContainer").innerHTML = html;
+
+        const buttons = document.querySelectorAll('.sidebar button');
+        buttons.forEach(btn => {
+          btn.addEventListener('click', () => {
+            buttons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+          });
+        });
+      });
+  </script>
+
+  <script src="../js/priorite.js"></script>
+  <script src="../js/sidebar.js"></script>
+  
+</body>
+</html>
