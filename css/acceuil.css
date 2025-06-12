@@ -33,12 +33,12 @@ body {
 .info-card {
   flex: 1;
   width: 30%;
-  background: linear-gradient(135deg, #007bff, #00c6ff);
+  background: linear-gradient(135deg,  #0a3869,  #0a3869);
   color: white;
   border-radius: 15px;
   padding: 20px;
   text-align: center;
-  box-shadow: 0 5px 15px rgba(0, 123, 255, 0.2);
+  box-shadow: 0 5px 15px rgba(0, 88, 181, 0.553);
   transition: transform 0.2s ease-in-out;
 }
 
@@ -73,6 +73,7 @@ body {
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
   text-align: center;
   transition: transform 0.2s ease;
+  cursor: pointer;
 }
 
 .card:hover {
