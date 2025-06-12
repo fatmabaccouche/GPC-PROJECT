@@ -1,95 +1,89 @@
 body {
-  font-family: Arial, sans-serif;
-  background-color: #f4f6fa;
+  font-family: 'Segoe UI', sans-serif;
   margin: 0;
-  padding: 20px;
+  background-color: #f1f5f9;
 }
 
-.card-container {
-  background-color: #ffffff;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  padding: 25px;
-  max-width: 95%;
-  margin: auto;
-  margin-top: 30px;
+.main {
+  flex: 1;
+  padding: 2rem;
 }
 
-.card-container h2 {
-  font-size: 22px;
-  margin-bottom: 20px;
-  color: #12345b;
-  font-weight: bold;
+h1 {
   text-align: center;
+  color: #183b6b;
+  margin-bottom: 2rem;
 }
 
-.formulaire-stagiaire {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 15px;
-  margin-bottom: 20px;
+.form-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 1.5rem;
+  justify-content: center;
 }
 
-.formulaire-stagiaire input,
-.formulaire-stagiaire select {
+.form-container input,
+.form-container select {
   padding: 10px;
-  border: 1px solid #ccc;
   border-radius: 8px;
-  font-size: 14px;
-  width: 100%;
+  border: 1px solid #ccc;
+  flex: 1 1 150px;
 }
 
-#ajouterBtn {
-  background-color: #12345b;
-  color: #fff;
+.form-container button {
+  padding: 10px 20px;
+  background-color: #183b6b;
+  color: white;
   border: none;
-  padding: 12px 20px;
   border-radius: 8px;
   cursor: pointer;
-  font-weight: bold;
 }
 
-#ajouterBtn:hover {
-  background-color: #0e2f4f;
+.form-container button:hover {
+  background-color: #145;
 }
 
-.recherche-container {
-  margin-bottom: 20px;
-  text-align: center;
+.search-box {
+  display: flex;
+  justify-content: center;
+  margin: 1.5rem 0;
 }
 
-.recherche-container input {
+.search-box input {
   width: 60%;
-  padding: 10px;
+  padding: 12px;
   border-radius: 8px;
   border: 1px solid #ccc;
 }
 
-.tableau-stagiaires {
+table {
   width: 100%;
   border-collapse: collapse;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
 }
 
-.tableau-stagiaires th, .tableau-stagiaires td {
-  border: 1px solid #ddd;
-  padding: 10px;
-  text-align: center;
+th, td {
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 1px solid #eee;
 }
 
-.tableau-stagiaires th {
-  background-color: #12345b;
+th {
+  background-color: #183b6b;
   color: white;
 }
 
-.btn-supprimer {
-  background-color: #e74c3c;
-  color: white;
-  padding: 5px 10px;
-  border: none;
+select {
+  padding: 6px 10px;
   border-radius: 6px;
-  cursor: pointer;
+  border: 1px solid #ccc;
 }
 
-.btn-supprimer:hover {
-  background-color: #c0392b;
+.statut-select,
+.action-select {
+  width: 100%;
 }
