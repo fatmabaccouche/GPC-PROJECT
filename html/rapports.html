@@ -1,80 +1,35 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="UTF-8">
   <title>Rapports RH</title>
-  <link rel="stylesheet" href="../css/rapports.css" />
-  <link rel="stylesheet" href="../css/sidebar.css" />
+  <link rel="stylesheet" href="../css/rapports.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 </head>
 <body>
-  <body style="display: flex; margin: 0; font-family: sans-serif;">
+  <div class="container" id="rapport-section">
+    <h1>Rapports - Indicateurs RH</h1>
 
-  <!-- Sidebar -->
-  <div class="sidebar">
-    <div id="sidebarContainer"></div>
+    <div class="kpi-container">
+      <div class="kpi">Turnover : <span>12%</span></div>
+      <div class="kpi">Moyenne d'âge : <span>35 ans</span></div>
+      <div class="kpi">Masse salariale : <span>1.2M €</span></div>
+      <div class="kpi">Délai recrutement : <span>25 jours</span></div>
+      <div class="kpi">Effectif moyen : <span>150</span></div>
+      <div class="kpi">Stagiaires/an : <span>18</span></div>
+      <div class="kpi">Taux d'encadrement : <span>85%</span></div>
+    </div>
+
+    <div class="charts">
+      <canvas id="turnoverChart"></canvas>
+      <canvas id="ageChart"></canvas>
+      <canvas id="recruitmentChart"></canvas>
+    </div>
+
+    <button onclick="exportPDF()">📄 Exporter en PDF</button>
   </div>
 
-  <!-- Contenu principal -->
-  <div class="main">
-    <!-- Header -->
-    <div id="headerContainer"></div>
-
-  
-
-
-  <main class="container">
-    <h1>Rapports RH</h1>
-
-    <section class="chart-section">
-      <h2>Répartition des employés par département</h2>
-      <canvas id="deptChart" width="600" height="400"></canvas>
-    </section>
-
-    <section class="chart-section">
-      <h2>Taux d'absentéisme mensuel</h2>
-      <canvas id="absChart" width="600" height="400"></canvas>
-    </section>
-
-    <button id="exportPdfBtn" class="btn-export">Exporter les rapports en PDF</button>
-  </main>
-
-
-  <!-- Librairies JS -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-
-    <!-- Injections dynamiques -->
-  <script>
-    // Header
-    fetch("../component/header-icons.html")
-      .then(res => res.text())
-      .then(html => {
-        document.getElementById("headerContainer").innerHTML = html;
-      });
-
-    // Sidebar
-    fetch("../component/sidebar-button.html")
-      .then(res => res.text())
-      .then(html => {
-        document.getElementById("sidebarContainer").innerHTML = html;
-
-        // Activation du bouton actif
-        const buttons = document.querySelectorAll('.sidebar button');
-        buttons.forEach(btn => {
-          btn.addEventListener('click', () => {
-            buttons.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-          });
-        });
-      });
-  </script>
-
- 
-  <!-- Ton script JS -->
   <script src="../js/rapports.js"></script>
-  
-  <script src="../js/sidebar.js"></script>
 </body>
 </html>
