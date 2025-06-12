@@ -1,100 +1,69 @@
-// Création des graphiques avec Chart.js
-
-const ctxDept = document.getElementById('deptChart').getContext('2d');
-const deptChart = new Chart(ctxDept, {
-  type: 'doughnut',
+// === Initialisation des graphiques ===
+const turnoverChart = new Chart(document.getElementById('turnoverChart'), {
+  type: 'line',
   data: {
-    labels: ['RH', 'Marketing', 'IT', 'Finance', 'Production'],
+    labels: ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin'],
     datasets: [{
-      label: 'Nombre d\'employés',
-      data: [12, 19, 7, 15, 10],
-      backgroundColor: [
-        '#007bff',
-        '#28a745',
-        '#ffc107',
-        '#dc3545',
-        '#6f42c1'
-      ]
+      label: 'Taux de Turnover (%)',
+      data: [10, 12, 8, 11, 9, 12],
+      borderColor: '#007bff',
+      backgroundColor: 'rgba(0,123,255,0.2)',
+      fill: true
     }]
   },
   options: {
     responsive: true,
     plugins: {
-      legend: {
-        position: 'right'
-      }
+      title: { display: true, text: 'Évolution du Turnover' }
     }
   }
 });
 
-const ctxAbs = document.getElementById('absChart').getContext('2d');
-const absChart = new Chart(ctxAbs, {
-  type: 'line',
+const ageChart = new Chart(document.getElementById('ageChart'), {
+  type: 'bar',
   data: {
-    labels: ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin'],
+    labels: ['<25', '25-30', '30-40', '40-50', '>50'],
     datasets: [{
-      label: 'Taux d\'absentéisme (%)',
-      data: [4, 3.5, 5, 4.2, 3.8, 4.1],
-      borderColor: '#dc3545',
-      backgroundColor: 'rgba(220, 53, 69, 0.2)',
-      fill: true,
-      tension: 0.3,
-      pointRadius: 5
+      label: 'Répartition par tranches d’âge',
+      data: [10, 30, 45, 20, 5],
+      backgroundColor: '#007bff'
     }]
   },
   options: {
     responsive: true,
-    scales: {
-      y: {
-        beginAtZero: true,
-        max: 10
-      }
+    plugins: {
+      title: { display: true, text: 'Répartition des âges' }
     }
   }
 });
 
-
-// Export PDF avec html2canvas + jsPDF
-const { jsPDF } = window.jspdf;
-
-document.getElementById('exportPdfBtn').addEventListener('click', async () => {
-  const pdf = new jsPDF('p', 'pt', 'a4');
-  const margin = 20;
-  let yOffset = margin;
-
-  // Sélectionner tous les canvas
-  const charts = document.querySelectorAll('canvas');
-
-  for (let i = 0; i < charts.length; i++) {
-    const canvas = charts[i];
-    const imgData = canvas.toDataURL('image/png', 1.0);
-
-    // Largeur et hauteur dans PDF
-    const pdfWidth = pdf.internal.pageSize.getWidth() - margin * 2;
-    const pdfHeight = (canvas.height / canvas.width) * pdfWidth;
-
-    // Nouvelle page si dépassement
-    if (yOffset + pdfHeight > pdf.internal.pageSize.getHeight() - margin) {
-      pdf.addPage();
-      yOffset = margin;
+const recruitmentChart = new Chart(document.getElementById('recruitmentChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin'],
+    datasets: [{
+      label: 'Délai Moyen de Recrutement (jours)',
+      data: [30, 28, 25, 22, 26, 24],
+      backgroundColor: '#007bff'
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      title: { display: true, text: 'Délai de Recrutement par Mois' }
     }
-
-    // Titre du graphique (h2 avant canvas)
-    const title = canvas.previousElementSibling?.textContent || `Graphique ${i + 1}`;
-    pdf.setFontSize(14);
-    pdf.setTextColor(40, 40, 40);
-    pdf.text(title, margin, yOffset + 15);
-
-    // Ajouter image
-    pdf.addImage(imgData, 'PNG', margin, yOffset + 25, pdfWidth, pdfHeight);
-
-    yOffset += pdfHeight + 50;
   }
-
-  pdf.save('Rapports_RH.pdf');
 });
-ajouterNotification(
-  "Nouveau rapport généré",
-  "Le rapport mensuel des effectifs est disponible."
-);
 
+// === Export en PDF ===
+function exportPDF() {
+  const element = document.getElementById('rapport-section');
+  const options = {
+    margin: 0.5,
+    filename: 'Rapports_RH.pdf',
+    image: { type: 'jpeg', quality: 0.98 },
+    html2canvas: { scale: 2 },
+    jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+  };
+  html2pdf().from(element).set(options).save();
+}
