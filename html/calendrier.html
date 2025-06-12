@@ -4,10 +4,9 @@
   <title>Calendrier - RH GPC</title>
   <link rel="stylesheet" href="../css/sidebar.css">
   <link rel="stylesheet" href="../css/calendrier.css">
-  
 </head>
-<body>
 
+<body>
   <!-- Conteneur FLEX principal -->
   <div class="layout">
     
@@ -16,20 +15,18 @@
       <div id="sidebarContainer"></div>
     </div>
 
-    <!-- Contenu principal -->
+    <!-- Header -->
     <div class="main">
-      <!-- Header -->
       <div id="headerContainer"></div>
 
-      <!-- Calendrier -->
-      <div class="calendar-container">
+    <!-- Calendrier -->
+     <div class="calendar-container">
         <h1><i class="fa fa-calendar"></i> Calendrier RH</h1>
         <div id="calendar"></div>
       </div>
     </div>
   </div>
 
-  
   <!-- Modal pour événements -->
   <div id="eventModal" class="modal">
     <div class="modal-content">
@@ -58,7 +55,7 @@
       .then(html => {
         document.getElementById("sidebarContainer").innerHTML = html;
 
-        // Activation du bouton actif
+    // Activation du bouton actif
         const buttons = document.querySelectorAll('.sidebar button');
         buttons.forEach(btn => {
           btn.addEventListener('click', () => {
