@@ -43,3 +43,30 @@ document.addEventListener("DOMContentLoaded", () => {
 
   animateCounters();
 });
+document.addEventListener("DOMContentLoaded", () => {
+  // ... ton code existant ...
+
+  // Simulation d'une extraction depuis le calendrier
+  const upcoming = [
+    "Réunion RH - 14 juin",
+    "Formation leadership - 18 juin",
+  ];
+  const recent = [
+    "Intégration des nouveaux stagiaires",
+    "Formation \"Excel avancé\"",
+  ];
+
+  const updateList = (id, items) => {
+    const ul = document.getElementById(id);
+    if (!ul) return;
+    ul.innerHTML = "";
+    items.forEach(item => {
+      const li = document.createElement("li");
+      li.textContent = item;
+      ul.appendChild(li);
+    });
+  };
+
+  updateList("upcoming-events", upcoming);
+  updateList("recent-activities", recent);
+});

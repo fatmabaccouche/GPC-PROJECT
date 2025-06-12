@@ -1,60 +1,132 @@
-document.getElementById('ajouterBtn').addEventListener('click', function () {
-  const nom = document.getElementById('nom').value.trim();
-  const poste = document.getElementById('poste').value.trim();
-  const email = document.getElementById('email').value.trim();
-  const telephone = document.getElementById('telephone').value.trim();
-  const departement = document.getElementById('departement').value.trim();
-  const encadrant = document.getElementById('encadrant').value.trim();
+let stagiaires = JSON.parse(localStorage.getItem('stagiaires')) || [];
+const form = document.getElementById('addInternForm');
+const tbody = document.getElementById('listeStagiaires');
+const searchInput = document.getElementById('searchInput');
+let indexEdition = null;
 
-  if (!nom || !poste || !email || !telephone || !departement || !encadrant) {
-    alert("Veuillez remplir tous les champs.");
-    return;
+function afficherStagiaires(data = stagiaires) {
+  tbody.innerHTML = "";
+
+  data.forEach((stagiaire, index) => {
+    const tr = document.createElement('tr');
+
+    tr.innerHTML = `
+      <td>${stagiaire.nom}</td>
+      <td>${stagiaire.poste}</td>
+      <td>${stagiaire.email}</td>
+      <td>${stagiaire.telephone}</td>
+      <td>${stagiaire.departement}</td>
+      <td>${stagiaire.encadrant}</td>
+      <td>
+        <select data-index="${index}" class="statut-select">
+          <option value="En cours" ${stagiaire.statut === "En cours" ? "selected" : ""}>En cours</option>
+          <option value="Terminé" ${stagiaire.statut === "Terminé" ? "selected" : ""}>Terminé</option>
+          <option value="Interrompu" ${stagiaire.statut === "Interrompu" ? "selected" : ""}>Interrompu</option>
+        </select>
+      </td>
+      <td>
+        <select data-index="${index}" class="action-select">
+          <option value="">Actions</option>
+          <option value="modifier">Modifier</option>
+          <option value="supprimer">Supprimer</option>
+          <option value="detail">Afficher détail</option>
+        </select>
+      </td>
+    `;
+
+    tbody.appendChild(tr);
+  });
+
+  document.querySelectorAll('.statut-select').forEach(select => {
+    select.addEventListener('change', e => {
+      const index = e.target.dataset.index;
+      stagiaires[index].statut = e.target.value;
+      enregistrer();
+    });
+  });
+
+  document.querySelectorAll('.action-select').forEach(select => {
+    select.addEventListener('change', e => {
+      const index = e.target.dataset.index;
+      const action = e.target.value;
+
+      if (action === "modifier") modifierStagiaire(index);
+      else if (action === "supprimer") supprimerStagiaire(index);
+      else if (action === "detail") afficherDetail(index);
+
+      e.target.value = "";
+    });
+  });
+}
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+
+  const nouveau = {
+    nom: form.nom.value.trim(),
+    poste: form.poste.value.trim(),
+    email: form.email.value.trim(),
+    telephone: form.telephone.value.trim(),
+    departement: form.departement.value.trim(),
+    encadrant: form.encadrant.value.trim(),
+    statut: "En cours"
+  };
+
+  if (indexEdition === null) {
+    stagiaires.push(nouveau);
+  } else {
+    stagiaires[indexEdition] = nouveau;
+    indexEdition = null;
   }
 
-  const tableau = document.getElementById('listeStagiaires');
-
-  const ligne = document.createElement('tr');
-
-  ligne.innerHTML = `
-    <td>${nom}</td>
-    <td>${poste}</td>
-    <td><a href="mailto:${email}">${email}</a></td>
-    <td>${telephone}</td>
-    <td>${departement}</td>
-    <td>${encadrant}</td>
-    <td>
-      <select>
-        <option>En cours</option>
-        <option>Terminé</option>
-        <option>Interrompu</option>
-      </select>
-    </td>
-    <td><button class="btn-supprimer">Supprimer</button></td>
-  `;
-
-  tableau.appendChild(ligne);
-
-  // Réinitialiser les champs
-  document.getElementById('nom').value = '';
-  document.getElementById('poste').value = '';
-  document.getElementById('email').value = '';
-  document.getElementById('telephone').value = '';
-  document.getElementById('departement').value = '';
-  document.getElementById('encadrant').value = '';
-
-  // Bouton de suppression
-  ligne.querySelector('.btn-supprimer').addEventListener('click', () => {
-    ligne.remove();
-  });
+  enregistrer();
+  form.reset();
 });
 
-// Fonction de recherche
-document.getElementById('recherche').addEventListener('input', function () {
-  const filtre = this.value.toLowerCase();
-  const lignes = document.querySelectorAll('#listeStagiaires tr');
-
-  lignes.forEach(ligne => {
-    const texte = ligne.textContent.toLowerCase();
-    ligne.style.display = texte.includes(filtre) ? '' : 'none';
-  });
+searchInput.addEventListener('input', () => {
+  const q = searchInput.value.toLowerCase();
+  const resultats = stagiaires.filter(s =>
+    Object.values(s).some(val => val.toLowerCase().includes(q))
+  );
+  afficherStagiaires(resultats);
 });
+
+function modifierStagiaire(index) {
+  const s = stagiaires[index];
+  form.nom.value = s.nom;
+  form.poste.value = s.poste;
+  form.email.value = s.email;
+  form.telephone.value = s.telephone;
+  form.departement.value = s.departement;
+  form.encadrant.value = s.encadrant;
+  indexEdition = index;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function supprimerStagiaire(index) {
+  if (confirm("Supprimer ce stagiaire ?")) {
+    stagiaires.splice(index, 1);
+    enregistrer();
+  }
+}
+
+function afficherDetail(index) {
+  const s = stagiaires[index];
+  alert(`
+    Détails du stagiaire :
+    Nom : ${s.nom}
+    Poste : ${s.poste}
+    Email : ${s.email}
+    Téléphone : ${s.telephone}
+    Département : ${s.departement}
+    Encadrant : ${s.encadrant}
+    Statut : ${s.statut}
+  `);
+}
+
+function enregistrer() {
+  localStorage.setItem('stagiaires', JSON.stringify(stagiaires));
+  afficherStagiaires();
+}
+
+afficherStagiaires();

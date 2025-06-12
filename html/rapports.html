@@ -4,10 +4,20 @@
   <meta charset="UTF-8">
   <title>Rapports RH</title>
   <link rel="stylesheet" href="../css/rapports.css">
+  <link rel="stylesheet" href="../css/sidebar.css" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 </head>
 <body>
+   <!-- Sidebar -->
+  <aside class="sidebar">
+    <div id="sidebarContainer"></div>
+  </aside>
+
+  <!-- Contenu principal -->
+  <main class="main">
+    <!-- Header -->
+    <header id="headerContainer"></header>
   <div class="container" id="rapport-section">
     <h1>Rapports - Indicateurs RH</h1>
 
@@ -29,7 +39,31 @@
 
     <button onclick="exportPDF()">📄 Exporter en PDF</button>
   </div>
+  <script>
+    // Injecte le header
+    fetch("../component/header-icons.html")
+      .then(res => res.text())
+      .then(html => {
+        document.getElementById("headerContainer").innerHTML = html;
+      });
 
+    // Injecte la sidebar
+    fetch("../component/sidebar-button.html")
+      .then(res => res.text())
+      .then(html => {
+        document.getElementById("sidebarContainer").innerHTML = html;
+
+        const buttons = document.querySelectorAll('.sidebar button');
+        buttons.forEach(btn => {
+          btn.addEventListener('click', () => {
+            buttons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+          });
+        });
+      });
+  </script>
+
+  <script src="../js/sidebar.js"></script>
   <script src="../js/rapports.js"></script>
 </body>
 </html>
