@@ -1,29 +1,43 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="UTF-8" />
   <title>Suivi des Stagiaires</title>
-  <link rel="stylesheet" href="../css/suivi.css">
+  <link rel="stylesheet" href="../css/sidebar.css" />
+  <link rel="stylesheet" href="../css/suivi.css" />
 </head>
-<body>
-  <div class="card-container">
-    <h2>Suivi des Stagiaires</h2>
+<body style="display: flex;">
 
-    <div class="formulaire-stagiaire">
-      <input type="text" id="nom" placeholder="Nom complet">
-      <input type="text" id="poste" placeholder="Poste">
-      <input type="email" id="email" placeholder="Email">
-      <input type="text" id="telephone" placeholder="Téléphone">
-      <input type="text" id="departement" placeholder="Département">
-      <input type="text" id="encadrant" placeholder="Encadrant">
-      <button id="ajouterBtn">Ajouter Stagiaire</button>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div id="sidebarContainer"></div>
+  </div>
+
+  <!-- Contenu principal -->
+  <div class="main">
+    <!-- Header -->
+    <div id="headerContainer"></div>
+
+    <h1>Suivi des Stagiaires</h1>
+
+    <!-- Formulaire d'ajout -->
+    <form id="addInternForm" class="form-container">
+      <input type="text" id="nom" placeholder="Nom" required />
+      <input type="text" id="poste" placeholder="Poste" required />
+      <input type="email" id="email" placeholder="Email" required />
+      <input type="tel" id="telephone" placeholder="Téléphone" required />
+      <input type="text" id="departement" placeholder="Département" required />
+      <input type="text" id="encadrant" placeholder="Encadrant" required />
+      <button type="submit">Ajouter / Modifier</button>
+    </form>
+
+    <!-- Recherche -->
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Rechercher un stagiaire..." />
     </div>
 
-    <div class="recherche-container">
-      <input type="text" id="recherche" placeholder="Rechercher un stagiaire...">
-    </div>
-
-    <table class="tableau-stagiaires">
+    <!-- Tableau -->
+    <table>
       <thead>
         <tr>
           <th>Nom</th>
@@ -36,12 +50,32 @@
           <th>Actions</th>
         </tr>
       </thead>
-      <tbody id="listeStagiaires">
-        <!-- Stagiaires ajoutés ici dynamiquement -->
-      </tbody>
+      <tbody id="listeStagiaires"></tbody>
     </table>
   </div>
 
+  <!-- Scripts -->
   <script src="../js/suivi.js"></script>
+  <script>
+    fetch("../component/header-icons.html")
+      .then(res => res.text())
+      .then(html => {
+        document.getElementById("headerContainer").innerHTML = html;
+      });
+
+    fetch("../component/sidebar-button.html")
+      .then(res => res.text())
+      .then(html => {
+        document.getElementById("sidebarContainer").innerHTML = html;
+
+        const buttons = document.querySelectorAll('.sidebar button');
+        buttons.forEach(btn => {
+          btn.addEventListener('click', () => {
+            buttons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+          });
+        });
+      });
+  </script>
 </body>
 </html>

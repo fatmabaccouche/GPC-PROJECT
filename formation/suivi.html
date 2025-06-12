@@ -4,105 +4,9 @@
   <meta charset="UTF-8" />
   <title>Suivi des Stagiaires</title>
   <link rel="stylesheet" href="../css/sidebar.css" />
- 
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 2rem;
-      background-color: #f9f9f9;
-    }
-    h1 {
-      text-align: center;
-      color: #183b6b;
-    }
-    .form-container {
-        position: relative;
-        left: 20% ;
-        width: 40 %;
-        margin: 0 auto ;
-        background:var (--white) ;
-        padding: 30px;
-        border-radius: 12px;
-        box-shadow : 0 2px 10px rgba(0, 0, 0, 0.1);
-    }
-    .form-container input
-    .form-container select {
-      flex: 1;
-      padding: 30zpx;
-      border-radius: 8px;
-      border: 1px solid #ccc;
-    }
-    .form-container button {
-      padding: 10px 20px;
-      background-color: #183b6b;
-      color: white;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-    .form-container button:hover {
-      background-color: #145;
-    }
-    .search-box input {
-        
-        position: relative;
-        left: 20% ;
-        width:80%;
-        margin: 0 auto ;
-        background:var (--white) ;
-        padding: 20px ;
-        border-radius: 12px;
-        box-shadow : 0 2px 10px rgba(0, 0, 0, 0.1);
-    }
-    table {
-        position: relative;
-        left: 20% ;
-        width: 40 %;
-        margin: 0 auto ;
-        background:var (--white) ;
-        padding: 30px;
-        border-radius: 12px;
-        box-shadow : 0 2px 10px rgba(0, 0, 0, 0.1);
-    }
-    th, td {
-      padding: 1rem;
-      border-bottom: 1px solid #ddd;
-      text-align: left;
-    }
-    th {
-      background-color: #183b6b;
-      color: white;
-    }
-    .btn {
-      padding: 6px 12px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 0.9rem;
-      color: white;
-      border: none;
-      margin-right: 5px;
-    }
-    .edit-btn {
-      background-color: #121d83;
-    }
-    .edit-btn:hover {
-      background-color: #0f1766;
-    }
-    .delete-btn {
-      background-color: #126024;
-    }
-    .delete-btn:hover {
-      background-color: #0f4a19;
-    }
-    .detail-btn {
-      background-color: #287bde;
-    }
-    .detail-btn:hover {
-      background-color: #1e5faf;
-    }
-  </style>
+  <link rel="stylesheet" href="../css/suivi.css" />
 </head>
-<body style="display: flex; margin: 0; font-family: sans-serif;">
+<body style="display: flex;">
 
   <!-- Sidebar -->
   <div class="sidebar">
@@ -114,157 +18,56 @@
     <!-- Header -->
     <div id="headerContainer"></div>
 
-    <!-- Panneau d'informations -->
-    <div class="info-panel">
-      <div><span>+75</span> Employés</div>
-      <div><span>+40</span> Feedbacks</div>
-      <div><span>+12</span> Nouveaux recrutements</div>
+    <h1>Suivi des Stagiaires</h1>
+
+    <!-- Formulaire d'ajout -->
+    <form id="addInternForm" class="form-container">
+      <input type="text" id="nom" placeholder="Nom" required />
+      <input type="text" id="poste" placeholder="Poste" required />
+      <input type="email" id="email" placeholder="Email" required />
+      <input type="tel" id="telephone" placeholder="Téléphone" required />
+      <input type="text" id="departement" placeholder="Département" required />
+      <input type="text" id="encadrant" placeholder="Encadrant" required />
+      <button type="submit">Ajouter / Modifier</button>
+    </form>
+
+    <!-- Recherche -->
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Rechercher un stagiaire..." />
     </div>
 
+    <!-- Tableau -->
+    <table>
+      <thead>
+        <tr>
+          <th>Nom</th>
+          <th>Poste</th>
+          <th>Email</th>
+          <th>Téléphone</th>
+          <th>Département</th>
+          <th>Encadrant</th>
+          <th>Statut</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="listeStagiaires"></tbody>
+    </table>
+  </div>
 
-<h1>Suivi des Stagiaires</h1>
-
-<div class="form-container">
-  <input type="text" id="nom" placeholder="Nom du stagiaire" />
-  <input type="text" id="prenom" placeholder="Prénom" />
-  <input type="text" id="departement" placeholder="Département" />
-  <input type="text" id="encadrant" placeholder="Encadrant" />
-  <input type="date" id="debut" placeholder="Date de début" />
-  <input type="date" id="fin" placeholder="Date de fin" />
-  <select id="statut">
-    <option value="En cours">En cours</option>
-    <option value="Terminé">Terminé</option>
-    <option value="Annulé">Annulé</option>
-  </select>
-  <button onclick="ajouterStagiaire()">Ajouter / Modifier</button>
-</div>
-
-<div class="search-box">
-  <input type="text" id="recherche" placeholder="Rechercher un stagiaire..." oninput="rechercherStagiaire()" />
-</div>
-
-<table>
-  <thead>
-    <tr>
-      <th>Nom</th>
-      <th>Prénom</th>
-      <th>Département</th>
-      <th>Encadrant</th>
-      <th>Durée</th>
-      <th>Statut</th>
-      <th>Actions</th>
-    </tr>
-  </thead>
-  <tbody id="stagiaireBody"></tbody>
-</table>
-
-<script>
-  let stagiaires = JSON.parse(localStorage.getItem("stagiaires") || "[]");
-  let indexEdition = null;
-
-  function afficherStagiaires() {
-    const tbody = document.getElementById("stagiaireBody");
-    tbody.innerHTML = "";
-    stagiaires.forEach((s, index) => {
-      const tr = document.createElement("tr");
-      tr.innerHTML = `
-        <td>${s.nom}</td>
-        <td>${s.prenom}</td>
-        <td>${s.departement}</td>
-        <td>${s.encadrant}</td>
-        <td>${s.debut} ➝ ${s.fin}</td>
-        <td>${s.statut}</td>
-        <td>
-          <button class="btn edit-btn" onclick="modifierStagiaire(${index})">Modifier</button>
-          <button class="btn delete-btn" onclick="supprimerStagiaire(${index})">Supprimer</button>
-          <button class="btn detail-btn" onclick="afficherDetail(${index})">Afficher détail</button>
-        </td>
-      `;
-      tbody.appendChild(tr);
-    });
-  }
-
-  function ajouterStagiaire() {
-    const nom = document.getElementById("nom").value.trim();
-    const prenom = document.getElementById("prenom").value.trim();
-    const departement = document.getElementById("departement").value.trim();
-    const encadrant = document.getElementById("encadrant").value.trim();
-    const debut = document.getElementById("debut").value;
-    const fin = document.getElementById("fin").value;
-    const statut = document.getElementById("statut").value;
-
-    if (!nom || !prenom || !departement || !encadrant || !debut || !fin) {
-      alert("Veuillez remplir tous les champs.");
-      return;
-    }
-
-    const stagiaire = { nom, prenom, departement, encadrant, debut, fin, statut };
-
-    if (indexEdition === null) {
-      stagiaires.push(stagiaire);
-    } else {
-      stagiaires[indexEdition] = stagiaire;
-      indexEdition = null;
-    }
-
-    localStorage.setItem("stagiaires", JSON.stringify(stagiaires));
-    afficherStagiaires();
-    document.querySelectorAll("input").forEach(e => e.value = "");
-    document.getElementById("statut").value = "En cours";
-  }
-
-  function modifierStagiaire(index) {
-    const s = stagiaires[index];
-    document.getElementById("nom").value = s.nom;
-    document.getElementById("prenom").value = s.prenom;
-    document.getElementById("departement").value = s.departement;
-    document.getElementById("encadrant").value = s.encadrant;
-    document.getElementById("debut").value = s.debut;
-    document.getElementById("fin").value = s.fin;
-    document.getElementById("statut").value = s.statut;
-    indexEdition = index;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  function supprimerStagiaire(index) {
-    if (confirm("Supprimer ce stagiaire ?")) {
-      stagiaires.splice(index, 1);
-      localStorage.setItem("stagiaires", JSON.stringify(stagiaires));
-      afficherStagiaires();
-    }
-  }
-
-  function rechercherStagiaire() {
-    const terme = document.getElementById("recherche").value.toLowerCase();
-    const lignes = document.querySelectorAll("#stagiaireBody tr");
-    lignes.forEach(ligne => {
-      const texte = ligne.textContent.toLowerCase();
-      ligne.style.display = texte.includes(terme) ? "" : "none";
-    });
-  }
-
-  function afficherDetail(index) {
-    window.location.href = `detail-stagiaire.html?index=${index}`;
-  }
-
-  afficherStagiaires();
-</script>
-<!-- Injections dynamiques -->
+  <!-- Scripts -->
+  <script src="../js/suivi.js"></script>
   <script>
-    // Header
     fetch("../component/header-icons.html")
       .then(res => res.text())
       .then(html => {
         document.getElementById("headerContainer").innerHTML = html;
       });
 
-    // Sidebar
     fetch("../component/sidebar-button.html")
       .then(res => res.text())
       .then(html => {
         document.getElementById("sidebarContainer").innerHTML = html;
 
-        // Activation du bouton actif
         const buttons = document.querySelectorAll('.sidebar button');
         buttons.forEach(btn => {
           btn.addEventListener('click', () => {
@@ -274,10 +77,5 @@
         });
       });
   </script>
-
- 
-  <script src="../js/sidebar.js"></script>
-</body>
-
 </body>
 </html>
