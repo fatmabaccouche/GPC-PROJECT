@@ -48,17 +48,23 @@
         <h3>Documents & Procédures RH</h3>
         <p>Accès rapide aux documents et procédures internes RH</p>
       </div>
+
       <div class="card" id="prioritesCard" style="cursor:pointer;">
+
         <img src="https://cdn-icons-png.flaticon.com/128/13132/13132480.png" alt="Priorités RH" />
         <h3>Priorités du jour</h3>
         <p>Tâches urgentes et suivi quotidien</p>
       </div>
       <div class="card">
         <img src="https://cdn-icons-png.flaticon.com/128/566/566958.png" alt="">
+
         <h3>Objectifs de la Semaine</h3>
         <p>Suivi stratégique des priorités hebdomadaires</p>
       </div>
+
+
   <!-- Événements à Venir & Activités Récentes -->
+
       <div class="card">
         <img src="https://cdn-icons-png.flaticon.com/128/8772/8772221.png" alt="">
         <h3>Événements à Venir</h3>
@@ -67,6 +73,9 @@
 
       <div class="card">
         <img src="https://cdn-icons-png.flaticon.com/128/5738/5738543.png" alt="">
+      <div class="card" id="ActiviteCard" style="cursor:pointer;">
+        <img src="https://cdn-icons-png.flaticon.com/128/6754/6754579.png" alt="">
+
         <h3>Activités Récentes</h3>
         <p>Récapitulatif des dernières actions RH et initiatives internes.</p>
       </div>
@@ -74,7 +83,7 @@
 
   </main>
 
-  
+
   <!-- Injections dynamiques -->
   <script>
     // Injecte le header
@@ -114,6 +123,51 @@
       }
     });
   </script>
+
+<script>
+// objectifs de la semaine
+  document.addEventListener("DOMContentLoaded", () => {
+    const objectifCard = document.getElementById("objectifCard");
+    if (objectifCard) {
+      objectifCard.addEventListener("click", () => {
+        // Redirige vers objectif.html
+        window.location.href = "../html/objectif.html";
+      });
+    }
+  });
+</script>
+
+<script>
+// Evenement a venir
+  document.addEventListener("DOMContentLoaded", () => {
+    const objectifCard = document.getElementById("EvenementCard");
+    if (objectifCard) {
+      objectifCard.addEventListener("click", () => {
+        // Redirige vers objectif.html
+        window.location.href = "../html/evenement.html";
+      });
+    }
+  });
+</script>
+<script>
+  
+//Activites recentes 
+  document.addEventListener("DOMContentLoaded", () => {
+    const objectifCard = document.getElementById("ActiviteCard");
+    if (objectifCard) {
+      objectifCard.addEventListener("click", () => {
+        // Redirige vers objectif.html
+        window.location.href = "../html/activite.html";
+      });
+    }
+  });
+</script>
+
+
+
+
+
+  
 
   <script src="../js/acceuil.js"></script>
   <script src="../js/sidebar.js"></script>

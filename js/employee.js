@@ -68,3 +68,13 @@ filterInput.addEventListener('input', () => {
     }
   });
 });
+
+// Redirige vers fiche-employe.html au clic sur une ligne
+tbody.querySelectorAll("tr").forEach(row => {
+  row.style.cursor = "pointer";
+
+  row.addEventListener("click", () => {
+    const id = row.cells[1].textContent.trim(); // récupère l'ID
+    window.location.href = `../html/fiche-employe.html?id=${id}`;
+  });
+});
