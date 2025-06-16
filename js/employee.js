@@ -1,80 +1,52 @@
-const addEmployeeBtn = document.getElementById('addEmployeeBtn');
-const modal = document.getElementById('modal');
-const cancelBtn = document.getElementById('cancelBtn');
-const employeeForm = document.getElementById('employeeForm');
-const tbody = document.querySelector('#employeesTable tbody');
-const filterInput = document.getElementById('filterInput');
+console.log('tes222t');
+document.addEventListener("DOMContentLoaded", () => {
+ console.log("test0");
+  const modal = document.getElementById("modal");
+  const addBtn = document.getElementById("addEmployeeBtn");
+  const cancelBtn = document.getElementById("cancelBtn");
+  const form = document.getElementById("employeeForm");
 
-// Ouvre le modal
-addEmployeeBtn.addEventListener('click', () => {
-  modal.classList.remove('hidden');
-  employeeForm.reset();
-  employeeForm.name.focus();
-});
+  addBtn.addEventListener("click", () =>
+    {
 
-// Ferme le modal
-cancelBtn.addEventListener('click', () => {
-  modal.classList.add('hidden');
-});
+      console.log("test");
+      modal.classList.remove("hidden")
 
-// Ajoute un employé au tableau
-employeeForm.addEventListener('submit', (e) => {
-  e.preventDefault();
-
-  const photoUrl = employeeForm.photoUrl.value.trim();
-  const name = employeeForm.name.value.trim();
-  const position = employeeForm.position.value.trim();
-  const department = employeeForm.department.value.trim();
-  const email = employeeForm.email.value.trim();
-  const phone = employeeForm.phone.value.trim();
-
-  if (!name || !position || !department || !email || !phone) {
-    alert('Veuillez remplir tous les champs obligatoires.');
-    return;
-  }
-
-  // Calculer ID auto-incrémenté
-  const ids = Array.from(tbody.querySelectorAll('tr td:nth-child(2)')).map(td => Number(td.textContent));
-  const newId = ids.length ? Math.max(...ids) + 1 : 1;
-
-  const defaultAvatar = 'https://www.gravatar.com/avatar/?d=mp&f=y';
-
-  const newRow = document.createElement('tr');
-  newRow.innerHTML = `
-    <td><img class="avatar" src="${photoUrl || defaultAvatar}" alt="Photo de ${name}" /></td>
-    <td>${newId}</td>
-    <td>${name}</td>
-    <td>${position}</td>
-    <td>${department}</td>
-    <td>${email}</td>
-    <td>${phone}</td>
-  `;
-
-  tbody.appendChild(newRow);
-  modal.classList.add('hidden');
-});
-
-// Filtre en temps réel
-filterInput.addEventListener('input', () => {
-  const filterText = filterInput.value.toLowerCase();
-  const rows = tbody.querySelectorAll('tr');
-
-  rows.forEach(row => {
-    const cellsText = Array.from(row.cells).map(cell => cell.textContent.toLowerCase());
-    if (cellsText.some(text => text.includes(filterText))) {
-      row.style.display = '';
-    } else {
-      row.style.display = 'none';
-    }
+    } );
+  cancelBtn.addEventListener("click", () => {
+    modal.classList.add("hidden");
+    form.reset();
   });
-});
 
-// Redirige vers fiche-employe.html au clic sur une ligne
-tbody.querySelectorAll("tr").forEach(row => {
-  row.style.cursor = "pointer";
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const data = {
+      photo: form.photoUrl.value.trim(),
+      name: form.name.value.trim(),
+      position: form.position.value.trim(),
+      department: form.department.value.trim(),
+      email: form.email.value.trim(),
+      phone: form.phone.value.trim(),
+    };
 
-  row.addEventListener("click", () => {
-    const id = row.cells[1].textContent.trim(); // récupère l'ID
-    window.location.href = `../html/fiche-employe.html?id=${id}`;
+    console.log(data);
+    fetch("../php/ajouteremployee.php", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    })
+    .then(res => res.json())
+    .then(res => {
+      if (res.success) {
+        alert("Employé ajouté !");
+        location.reload();
+      } else {
+        alert("Erreur : " + res.message);
+      }
+    })
+    .catch(err => {
+      console.error("Erreur : ", err);
+      alert("Erreur réseau");
+    });
   });
 });
