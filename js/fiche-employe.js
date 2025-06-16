@@ -17,7 +17,6 @@ document.addEventListener("DOMContentLoaded", () => {
     editBtn.textContent = isEditable ? "Modifier" : "Annuler";
   });
 
-  // Avatar image update
   document.getElementById("profileUpload").addEventListener("change", function (e) {
     const file = e.target.files[0];
     const reader = new FileReader();
