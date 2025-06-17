@@ -126,3 +126,119 @@ select.status-select:focus {
   border-color: #1b3b6f;
   box-shadow: 0 0 6px rgba(27,59,111,0.4);
 }
+
+/* Styles pour le bouton d'ajout */
+.add-btn {
+  background: #1b3b6f;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 20px;
+  transition: background-color 0.3s ease;
+  display: block;
+  width: 200px;
+}
+
+.add-btn:hover {
+  background: #16325a;
+}
+
+/* Formulaire caché */
+.hidden {
+  display: none;
+}
+
+/* Boutons du formulaire */
+.form-buttons {
+  display: flex;
+  gap: 10px;
+  grid-column: span 2;
+}
+
+.form-buttons button {
+  flex: 1;
+}
+
+#cancelBtn {
+  background: #6c757d;
+}
+
+#cancelBtn:hover {
+  background: #5a6268;
+}
+
+/* Modal styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  width: 500px;
+  max-width: 90%;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.modal-content h2 {
+  margin-top: 0;
+  color: #1b3b6f;
+  margin-bottom: 20px;
+}
+
+.modal-content form {
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-content label {
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #333;
+}
+
+.modal-content input {
+  margin-bottom: 15px;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.btn-primary {
+  background: #1b3b6f;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.btn-secondary {
+  background: #6c757d;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+}
