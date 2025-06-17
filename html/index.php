@@ -38,7 +38,7 @@ try {
   <title>Accueil RH - GPC</title>
   <link rel="stylesheet" href="../css/acceuil.css" />
   <link rel="stylesheet" href="../css/sidebar.css" />
-</head>
+</h <link rel="stylesheet" href="../css/sidebar.css" />ead>
 
 <body>
 
