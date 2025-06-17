@@ -1,3 +1,4 @@
+/* === Base === */
 body {
   font-family: 'Inter', sans-serif;
   margin: 0;
@@ -7,6 +8,7 @@ body {
   box-sizing: border-box;
 }
 
+/* === Carte employé === */
 .employee-card {
   position: relative;
   left: 18%;
@@ -22,6 +24,7 @@ body {
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
 }
 
+/* === Sections gauche / droite === */
 .left-section,
 .right-section {
   width: 48%;
@@ -31,6 +34,7 @@ body {
   box-shadow: 0 4px 12px rgba(0,0,0,0.05);
 }
 
+/* === Profil === */
 .profile-section {
   text-align: center;
   margin-bottom: 30px;
@@ -63,6 +67,7 @@ body {
   margin-bottom: 20px;
 }
 
+/* === Titres de sections === */
 .section-title {
   font-size: 18px;
   font-weight: bold;
@@ -72,21 +77,23 @@ body {
   margin-bottom: 20px;
 }
 
+/* === Infos employé (présentation rapprochée) === */
 .info-item {
   display: flex;
-  justify-content: space-between;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .info-label {
   font-weight: 600;
   color: #444;
+  margin-right: 10px; /* espace rapproché */
 }
 
 .info-value {
   color: #000;
 }
 
+/* === Champs éditables (quand activés) === */
 .info-value[contenteditable="true"] {
   border: 1px solid #ccc;
   background-color: #fff;
@@ -94,6 +101,7 @@ body {
   border-radius: 4px;
 }
 
+/* === Groupe de boutons === */
 .btn-group {
   margin-top: 25px;
   display: flex;
@@ -125,6 +133,7 @@ body {
   background-color: #8B0000;
 }
 
+/* === Responsive === */
 @media (max-width: 768px) {
   .employee-card {
     flex-direction: column;
@@ -138,8 +147,40 @@ body {
   }
 }
 
+/* === Impression === */
 @media print {
   .btn-group {
     display: none;
   }
+}
+
+/* Pour afficher la photo en cercle dans fiche employé */
+.profile-image {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background-color: #013699;
+  background-size: cover;
+  background-position: center;
+  cursor: pointer;
+  margin: 0 auto 15px auto;
+  display: inline-block;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  transition: transform 0.2s ease;
+  font-size: 42px;
+  color: white;
+  font-weight: bold;
+  line-height: 120px;
+  text-align: center;
+  user-select: none;
+}
+
+.profile-image:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 15px rgba(1,54,153,0.7);
+}
+
+/* Masquer l'input file mais laisser label cliquable */
+#profileUpload {
+  display: none;
 }
