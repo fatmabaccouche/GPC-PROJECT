@@ -1,21 +1,27 @@
 console.log('tes222t');
 document.addEventListener("DOMContentLoaded", () => {
- console.log("test0");
   const modal = document.getElementById("modal");
   const addBtn = document.getElementById("addEmployeeBtn");
   const cancelBtn = document.getElementById("cancelBtn");
   const form = document.getElementById("employeeForm");
 
-  addBtn.addEventListener("click", () =>
-    {
+  // Ouvrir le modal quand on clique sur le bouton Ajouter
+  addBtn.addEventListener("click", () => {
+    modal.classList.remove("hidden");
+  });
 
-      console.log("test");
-      modal.classList.remove("hidden")
-
-    } );
+  // Fermer le modal quand on clique sur Annuler
   cancelBtn.addEventListener("click", () => {
     modal.classList.add("hidden");
     form.reset();
+  });
+
+  // Fermer le modal si on clique en dehors du contenu
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) {
+      modal.classList.add("hidden");
+      form.reset();
+    }
   });
 
   form.addEventListener("submit", (e) => {
