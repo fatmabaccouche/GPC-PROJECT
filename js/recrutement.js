@@ -1,133 +1,79 @@
-// Sélection des éléments DOM
-const openFormBtn = document.getElementById('openFormBtn');
-const modal = document.getElementById('modal');
-const form = document.getElementById('addCandidateForm');
-const cancelBtn = document.getElementById('cancelBtn');
-const searchInput = document.getElementById('searchInput');
 const tableBody = document.getElementById('candidatesTableBody');
+const form = document.getElementById('addCandidateForm');
 
-// Ouvrir le modal
-openFormBtn.addEventListener('click', function() {
-  modal.classList.remove('hidden');
-});
-
-// Fermer le modal
-cancelBtn.addEventListener('click', function() {
-  modal.classList.add('hidden');
-  form.reset();
-});
-
-// Charger les candidats
-function loadCandidates() {
-  fetch('../php/get-candidats.php')
-    .then(response => response.json())
-    .then(data => {
-      renderCandidates(data);
-    })
-    .catch(error => {
-      console.error('Erreur:', error);
-    });
+// Afficher les candidats
+async function fetchCandidates() {
+  const res = await fetch('../php/get-candidats.php');
+  const data = await res.json();
+  return data;
 }
 
-// Afficher les candidats dans le tableau
-function renderCandidates(candidates) {
+async function renderTable() {
+  const candidats = await fetchCandidates();
   tableBody.innerHTML = '';
-  
-  candidates.forEach(candidate => {
-    const tr = createCandidateRow(candidate);
+
+  if (candidats.length === 0) {
+    tableBody.innerHTML = '<tr><td colspan="6" style="text-align:center;">Aucun candidat trouvé</td></tr>';
+    return;
+  }
+
+  candidats.forEach(c => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${c.nom}</td>
+      <td>${c.poste}</td>
+      <td>${c.telephone}</td>
+      <td><a href="${c.cv}" target="_blank">Voir CV</a></td>
+      <td>${c.statut}</td>
+      <td>${c.entretien ?? ''}</td>
+    `;
     tableBody.appendChild(tr);
   });
 }
 
-// Créer une ligne pour un candidat
-function createCandidateRow(candidate) {
-  const tr = document.createElement('tr');
-  
-  tr.innerHTML = `
-    <td>${candidate.nom}</td>
-    <td>${candidate.poste}</td>
-    <td>${candidate.email}</td>
-    <td>${candidate.telephone}</td>
-    <td><a href="${candidate.cv_url}" target="_blank" class="view-cv">Voir CV</a></td>
-    <td>
-      <select class="status-select">
-        <option value="En attente" ${candidate.statut === 'En attente' ? 'selected' : ''}>En attente</option>
-        <option value="Entretien" ${candidate.statut === 'Entretien' ? 'selected' : ''}>Entretien</option>
-        <option value="Accepté" ${candidate.statut === 'Accepté' ? 'selected' : ''}>Accepté</option>
-        <option value="Refusé" ${candidate.statut === 'Refusé' ? 'selected' : ''}>Refusé</option>
-      </select>
-    </td>
-    <td>
-      <button class="delete-btn">Supprimer</button>
-    </td>
-  `;
+// Gestion du modal
+document.getElementById('openFormBtn').onclick = () => {
+  document.getElementById('modal').classList.remove('hidden');
+};
 
-  // Voir CV
-  tr.querySelector('.view-cv').addEventListener('click', () => {
-    window.open(candidate.cv_url, '_blank');
-  });
+document.getElementById('cancelBtn').onclick = () => {
+  document.getElementById('modal').classList.add('hidden');
+  form.reset();
+};
 
-  // Changement de statut
-  tr.querySelector('.status-select').addEventListener('change', e => {
-    const newStatus = e.target.value;
-    fetch('../php/update-statut.php', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id: candidate.id, statut: newStatus })
-    });
-  });
+document.getElementById('modal').onclick = (e) => {
+  if (e.target === document.getElementById('modal')) {
+    document.getElementById('modal').classList.add('hidden');
+    form.reset();
+  }
+};
 
-  // Supprimer
-  tr.querySelector('.delete-btn').addEventListener('click', () => {
-    if (confirm(`Supprimer la candidature de ${candidate.nom} ?`)) {
-      fetch('../php/delete-candidat.php', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id: candidate.id })
-      }).then(() => loadCandidates());
-    }
-  });
-
-  return tr;
-}
-
-// Soumission du formulaire
-form.addEventListener('submit', e => {
+// Soumission formulaire
+form.addEventListener('submit', async e => {
   e.preventDefault();
   const formData = {
-    nom: form.name.value,
-    poste: form.position.value,
-    email: form.email.value,
-    telephone: form.phone.value,
-    cv_url: form.cvUrl.value
+    nom: form.nom.value,
+    poste: form.poste.value,
+    telephone: form.telephone.value,
+    cv: form.cv.value,
+    statut: form.statut.value,
+    entretien: form.entretien.value || null
   };
 
-  fetch('../php/add-candidat.php', {
+  const res = await fetch('../php/ajouter-candidat.php', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: {'Content-Type': 'application/json'},
     body: JSON.stringify(formData)
-  }).then(() => {
-    form.reset();
-    modal.classList.add('hidden');
-    loadCandidates();
   });
+
+  const result = await res.json();
+  if (result.success) {
+    document.getElementById('modal').classList.add('hidden');
+    form.reset();
+    renderTable();
+  } else {
+    alert("Erreur : " + result.message);
+  }
 });
 
-// Recherche
-searchInput.addEventListener('input', function() {
-  const searchTerm = this.value.toLowerCase();
-  
-  fetch('../php/get-candidats.php')
-    .then(response => response.json())
-    .then(data => {
-      const filteredCandidates = data.filter(candidate => 
-        candidate.nom.toLowerCase().includes(searchTerm) ||
-        candidate.poste.toLowerCase().includes(searchTerm) ||
-        candidate.email.toLowerCase().includes(searchTerm)
-      );
-      renderCandidates(filteredCandidates);
-    });
-});
-
-// Initialisation
-loadCandidates();
+renderTable(); // chargement initial
