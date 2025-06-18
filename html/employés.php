@@ -1,11 +1,23 @@
 <?php
-require '../php/db.php';
+// Connexion à la base de données avec PDO
+$host = 'localhost';
+$user = 'root';
+$password = '';
+$dbname = 'rhgpc';
 
 try {
-  $stmt = $pdo->query("SELECT * FROM employees");
-  $employees = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    $pdo = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8mb4", $user, $password);
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 } catch (PDOException $e) {
-  $employees = [];
+    die("Connexion échouée : " . $e->getMessage());
+}
+
+// Récupérer les employés
+try {
+    $stmt = $pdo->query("SELECT * FROM employees");
+    $employees = $stmt->fetchAll(PDO::FETCH_ASSOC);
+} catch (PDOException $e) {
+    $employees = [];
 }
 ?>
 
@@ -13,10 +25,20 @@ try {
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <title>Liste des employés</title>
+  <title>Liste des employés avec photos</title>
   <link rel="stylesheet" href="../css/employee.css" />
+  <link rel="stylesheet" href="../css/sidebar.css">
 </head>
-<body>
+<body> 
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div id="sidebarContainer"></div>
+  </aside>
+
+  
+  <main class="main">
+    <!-- Header -->
+    <header id="headerContainer"></header>
 
 <main class="app-container">
   <header class="app-header">
@@ -41,17 +63,14 @@ try {
       </thead>
       <tbody>
         <?php foreach ($employees as $emp): ?>
-          <tr>
+          <tr class="employee-row" data-id="<?= $emp['id'] ?>">
             <td>
-              <a href="../html/fiche-employe.php?id=<?= $emp['id'] ?>">
-                <img 
-                  class="avatar" 
-                  src="<?= htmlspecialchars($emp['photo'] ?: '../img/default.jpg') ?>" 
-                  alt="Photo de <?= htmlspecialchars($emp['nom']) ?>" 
-                  loading="lazy"
-                  style="cursor: pointer;"
-                >
-              </a>
+              <img 
+                class="avatar" 
+                src="<?= htmlspecialchars($emp['photo'] ?: '../img/default.jpg') ?>" 
+                alt="Photo de <?= htmlspecialchars($emp['nom']) ?>" 
+                loading="lazy"
+              >
             </td>
             <td><?= $emp['id'] ?></td>
             <td><?= htmlspecialchars($emp['nom']) ?></td>
@@ -61,36 +80,64 @@ try {
             <td><?= htmlspecialchars($emp['telephone']) ?></td>
           </tr>
         <?php endforeach; ?>
-      </tbody>
+      </tbody> 
     </table>
   </section>
 </main>
 
 <!-- Modal -->
-  <div id="modal" class="modal-overlay hidden">
-    <div class="modal-content">
-      <h2>Ajouter un employé</h2>
-      <form id="employeeForm">
-        <label>URL photo</label>
-        <input type="url" id="photoUrl" name="photoUrl" />
-        <label>Nom</label>
-        <input type="text" id="name" name="name" required />
-        <label>Poste</label>
-        <input type="text" id="position" name="position" required />
-        <label>Département</label>
-        <input type="text" id="department" name="department" required />
-        <label>Email</label>
-        <input type="email" id="email" name="email" required />
-        <label>Téléphone</label>
-        <input type="tel" id="phone" name="phone" required />
-        <div class="modal-actions">
-          <button type="submit" class="btn-primary">Ajouter</button>
-          <button type="button" id="cancelBtn" class="btn-secondary">Annuler</button>
-        </div>
-      </form>
-    </div>
+<div id="modal" class="modal-overlay hidden">
+  <div class="modal-content">
+    <h2>Ajouter un employé</h2>
+    <form id="employeeForm">
+      <label>URL photo</label>
+      <input type="url" id="photoUrl" name="photoUrl" />
+      <label>Nom</label>
+      <input type="text" id="name" name="name" required />
+      <label>Poste</label>
+      <input type="text" id="position" name="position" required />
+      <label>Département</label>
+      <input type="text" id="department" name="department" required />
+      <label>Email</label>
+      <input type="email" id="email" name="email" required />
+      <label>Téléphone</label>
+      <input type="tel" id="phone" name="phone" required />
+      <div class="modal-actions">
+        <button type="submit" class="btn-primary">Ajouter</button>
+        <button type="button" id="cancelBtn" class="btn-secondary">Annuler</button>
+      </div>
+    </form>
   </div>
+</div>
+<!-- Injections dynamiques -->
+  <script>
+    // Injecte le header
+    fetch("../component/header-icons.html")
+      .then(res => res.text())
+      .then(html => {
+        document.getElementById("headerContainer").innerHTML = html;
+      });
 
+    // Injecte la sidebar
+    fetch("../component/sidebar-button.html")
+      .then(res => res.text())
+      .then(html => {
+        document.getElementById("sidebarContainer").innerHTML = html;
+
+        const buttons = document.querySelectorAll('.sidebar button');
+        buttons.forEach(btn => {
+          btn.addEventListener('click', () => {
+            buttons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+          });
+        });
+      });
+  </script>
+
+
+
+
+<script src="../js/sidebar.js"></script>
 <script src="../js/employee.js"></script>
 </body>
 </html>
