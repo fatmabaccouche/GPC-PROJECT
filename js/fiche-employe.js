@@ -3,12 +3,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const saveBtn = document.getElementById("saveBtn");
   const profileImage = document.getElementById("profileImage");
   const photoInput = document.getElementById("photoInput");
+  const form = document.getElementById("editForm");
 
   editBtn.addEventListener("click", () => {
     const isEditing = editBtn.textContent === "Annuler";
-    const contentFields = document.querySelectorAll(".info-value, .employee-name, .employee-title");
+    const fields = document.querySelectorAll(".info-value, .employee-name, .employee-title");
 
-    contentFields.forEach(el => {
+    fields.forEach(el => {
       el.setAttribute("contenteditable", !isEditing);
       el.classList.toggle("editable", !isEditing);
     });
@@ -34,5 +35,20 @@ document.addEventListener("DOMContentLoaded", () => {
       };
       reader.readAsDataURL(file);
     }
+  });
+
+  // Enregistrer les valeurs éditées dans les champs hidden
+  saveBtn.addEventListener("click", () => {
+    const editedSpans = document.querySelectorAll(".info-value, .employee-name, .employee-title");
+
+    editedSpans.forEach(span => {
+      const fieldName = span.getAttribute("data-name");
+      const hiddenInput = form.querySelector(`input[name="${fieldName}"]`);
+      if (hiddenInput) {
+        hiddenInput.value = span.textContent.trim();
+      }
+    });
+
+    form.submit();
   });
 });
