@@ -7,14 +7,24 @@ body {
   box-sizing: border-box;
 }
 
+/* === Conteneur principal === */
+.app-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: calc(100vh - 80px);
+  padding: 20px;
+}
+
 /* === Carte employé === */
 .employee-card {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 30px;
+  max-width: 1000px;
   width: 90%;
-  margin: 30px auto;
+  margin: 50px auto;
   padding: 30px;
   background: var(--white, #fff);
   border-radius: 12px;
