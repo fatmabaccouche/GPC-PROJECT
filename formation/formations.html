@@ -1,74 +1,124 @@
+<?php
+$host = 'localhost';
+$user = 'root';
+$password = '';
+$dbname = 'rhgpc';
+
+try {
+  $pdo = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8mb4", $user, $password);
+  $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+} catch (PDOException $e) {
+  die("Connexion échouée : " . $e->getMessage());
+}
+
+try {
+  $stmt = $pdo->query("SELECT * FROM stagiaires");
+  $stagiaires = $stmt->fetchAll(PDO::FETCH_ASSOC);
+} catch (PDOException $e) {
+  $stagiaires = [];
+}
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Formation - Portail RH</title>
-
-    <link rel="stylesheet" href="../css/sidebar.css" />
-    <link rel="stylesheet" href="../css/formation.css" />
+  <meta charset="UTF-8">
+  <title>Suivi des stagiaires</title>
+  <link rel="stylesheet" href="../css/suivi.css" />
+  <link rel="stylesheet" href="../css/sidebar.css" />
 </head>
 <body>
 
-  <!-- Sidebar -->
-  <div class="sidebar">
-    <div id="sidebarContainer"></div>
+<aside class="sidebar">
+  <div id="sidebarContainer"></div>
+</aside>
+
+<main class="main">
+  <header id="headerContainer"></header>
+
+  <main class="app-container">
+    <header class="app-header">
+      <h1>Stagiaires</h1>
+      <div class="actions">
+        <button id="addStagiaireBtn" class="btn-primary">Ajouter un stagiaire</button>
+      </div>
+    </header>
+
+    <section class="table-wrapper">
+      <table id="stagiairesTable" class="styled-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nom</th>
+            <th>Email</th>
+            <th>Département</th>
+            <th>Encadrant</th>
+            <th>Date Début</th>
+            <th>Date Fin</th>
+          </tr>
+        </thead>
+        <tbody>
+          <?php foreach ($stagiaires as $stagiaire): ?>
+            <tr class="stagiaire-row">
+              <td data-label="ID"><?= $stagiaire['id'] ?></td>
+              <td data-label="Nom"><?= htmlspecialchars($stagiaire['nom']) ?></td>
+              <td data-label="Email"><?= htmlspecialchars($stagiaire['email']) ?></td>
+              <td data-label="Département"><?= htmlspecialchars($stagiaire['departement']) ?></td>
+              <td data-label="Encadrant"><?= htmlspecialchars($stagiaire['encadrant']) ?></td>
+              <td data-label="Date Début"><?= htmlspecialchars($stagiaire['date_debut']) ?></td>
+              <td data-label="Date Fin"><?= htmlspecialchars($stagiaire['date_fin']) ?></td>
+            </tr>
+          <?php endforeach; ?>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</main>
+
+<!-- Modal pour ajout -->
+<div id="stagiaireModal" class="modal-overlay hidden">
+  <div class="modal-content">
+    <h2>Ajouter un stagiaire</h2>
+    <form id="stagiaireForm">
+      <label>Nom</label>
+      <input type="text" name="nom" required />
+      <label>Email</label>
+      <input type="email" name="email" required />
+      <label>Département</label>
+      <input type="text" name="departement" required />
+      <label>Encadrant</label>
+      <input type="text" name="encadrant" required />
+      <label>Date début</label>
+      <input type="date" name="date_debut" required />
+      <label>Date fin</label>
+      <input type="date" name="date_fin" required />
+      <div class="modal-actions">
+        <button type="submit" class="btn-primary">Ajouter</button>
+        <button type="button" id="cancelStagiaireBtn" class="btn-secondary">Annuler</button>
+      </div>
+    </form>
   </div>
+</div>
 
-  <!-- Contenu principal -->
-  <div class="main-content">
-    <!-- Header -->
-    <div id="headerContainer"></div>
+<script>
+  fetch("../component/header-icons.html")
+    .then(res => res.text())
+    .then(html => document.getElementById("headerContainer").innerHTML = html);
 
-    <div class="header">
-        <h1>Bienvenue sur l'espace Formation</h1>
-        <p>Gérez, consultez et suivez les formations de vos collaborateurs</p>
-    </div>
-
-    <div class="container">
-        <div class="grid">
-            
-            <div class="card" onclick="window.location.href='catalogue.html'">
-                <div class="card-icon"><img src="../assets/img/catalogue.png" alt="Catalogue" /></div>
-                <h3>Catalogue</h3>
-                <div class="card-description">Découvrez les thématiques disponibles</div>
-            </div>
-
-            <div class="card" onclick="window.location.href='suivi.html'">
-                <div class="card-icon"><img src="../assets/img/suivi.png" alt="Suivi" /></div>
-                <h3>Suivi des Stagiaires</h3>
-                <div class="card-description">Suivi des participants par session</div>
-            </div>
-
-            
-
-            <div class="card" onclick="window.location.href='tableau.html'">
-                <div class="card-icon"><img src="../assets/img/statistiques.png" alt="Statistiques" /></div>
-                <h3>Statistiques & Tableau de Bord</h3>
-                <div class="card-description">Analysez les indicateurs RH</div>
-            </div>
-        </div>
-    </div>
-
-  <!-- Injections dynamiques -->
-  <script>
-    // Header
-    fetch("../component/header-icons.html")
-      .then(res => res.text())
-      .then(html => {
-        document.getElementById("headerContainer").innerHTML = html;
+  fetch("../component/sidebar-button.html")
+    .then(res => res.text())
+    .then(html => {
+      document.getElementById("sidebarContainer").innerHTML = html;
+      const buttons = document.querySelectorAll('.sidebar button');
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          buttons.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+        });
       });
+    });
+</script>
 
-    // Sidebar
-    fetch("../component/sidebar-button.html")
-      .then(res => res.text())
-      .then(html => {
-        document.getElementById("sidebarContainer").innerHTML = html;
-      });
-  </script>
-
-  <script src="../js/sidebar.js"></script>
-  <script src="../js/formation.js"></script>
-
+<script src="../js/sidebar.js"></script>
+<script src="../js/suivi.js"></script>
 </body>
-</html> 
+</html>
