@@ -54,7 +54,12 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".employee-row").forEach(row => {
     row.addEventListener("click", () => {
       const id = row.dataset.id;
+
       window.location.href =  `../html/fiche-employe.php?id=${id} ` ;
+    });
+  });
+});
+      window.location.href = `../html/fiche-employe.php?id=${id}`;
     });
   });
 });

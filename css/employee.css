@@ -70,6 +70,7 @@ body {
   border: 1.5px solid #ccc;
   width: 220px;
   transition: border-color 0.3s ease;
+
 }
 
 #filterInput:focus {
@@ -303,6 +304,7 @@ body {
     width: 35px;
     height: 35px;
   }
+
 }
 
 /* Hover effect pour les lignes */
@@ -314,3 +316,5 @@ body {
 .employee-row:hover {
   background-color: #f0f8ff; /* Couleur légère au survol */
 }
+=======
+}};

@@ -31,7 +31,6 @@ try {
   <link rel="stylesheet" href="../css/acceuil.css" />
   <link rel="stylesheet" href="../css/sidebar.css" />
 </head>
-
 <body>
 
   <!-- Sidebar -->
