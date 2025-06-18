@@ -1,29 +1,22 @@
-console.log('tes222t');
 document.addEventListener("DOMContentLoaded", () => {
+  console.log("JS chargé");
+
   const modal = document.getElementById("modal");
   const addBtn = document.getElementById("addEmployeeBtn");
   const cancelBtn = document.getElementById("cancelBtn");
   const form = document.getElementById("employeeForm");
 
-  // Ouvrir le modal quand on clique sur le bouton Ajouter
+  // Affichage du formulaire
   addBtn.addEventListener("click", () => {
     modal.classList.remove("hidden");
   });
 
-  // Fermer le modal quand on clique sur Annuler
   cancelBtn.addEventListener("click", () => {
     modal.classList.add("hidden");
     form.reset();
   });
 
-  // Fermer le modal si on clique en dehors du contenu
-  modal.addEventListener("click", (e) => {
-    if (e.target === modal) {
-      modal.classList.add("hidden");
-      form.reset();
-    }
-  });
-
+  // Envoi du formulaire via fetch
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const data = {
@@ -35,7 +28,8 @@ document.addEventListener("DOMContentLoaded", () => {
       phone: form.phone.value.trim(),
     };
 
-    console.log(data);
+    console.log("Données envoyées :", data);
+
     fetch("../php/ajouteremployee.php", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -51,8 +45,16 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     })
     .catch(err => {
-      console.error("Erreur : ", err);
+      console.error("Erreur réseau :", err);
       alert("Erreur réseau");
+    });
+  });
+
+  // ➕ Ligne cliquable vers la fiche employé
+  document.querySelectorAll(".employee-row").forEach(row => {
+    row.addEventListener("click", () => {
+      const id = row.dataset.id;
+      window.location.href = `../html/fiche-employe.php?id=${id}`;
     });
   });
 });
