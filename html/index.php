@@ -11,7 +11,7 @@ try {
     $totalStagiaires = $stmtStag->fetchColumn();
 
     // Nombre nouveaux recrutements (exemple : recrutement cette année)
-    $stmtRec = $pdo->query("SELECT COUNT(*) FROM employees WHERE YEAR(date) = YEAR(CURDATE())");
+    $stmtRec = $pdo->query("SELECT COUNT(*) FROM candidatures");
     $totalRecrutements = $stmtRec->fetchColumn();
 
 } catch (PDOException $e) {

@@ -30,7 +30,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (file && file.type.startsWith("image/")) {
       const reader = new FileReader();
       reader.onload = function (e) {
+
         profileImage.style.backgroundImage = `url('${e.target.result}')`;
+
         profileImage.textContent = '';
       };
       reader.readAsDataURL(file);
