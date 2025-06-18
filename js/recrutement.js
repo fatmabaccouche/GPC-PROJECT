@@ -4,9 +4,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const searchInput = document.getElementById('searchInput');
   let candidates = [];
 
-  // Charger les candidats depuis la base de données
+  // Charger tous les candidats
   function loadCandidates() {
-    fetch('../php/get-candidats.php')
+    fetch('../php/recrutement_api.php?action=list')
       .then(res => res.json())
       .then(data => {
         candidates = data;
@@ -14,6 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
   }
 
+  // Affichage du tableau
   function renderTable(data) {
     tableBody.innerHTML = '';
     if (data.length === 0) {
@@ -25,7 +26,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     data.forEach(candidate => {
       const tr = document.createElement('tr');
-
       tr.innerHTML = `
         <td>${candidate.nom}</td>
         <td>${candidate.poste}</td>
@@ -44,19 +44,33 @@ document.addEventListener('DOMContentLoaded', () => {
         </td>
       `;
 
-      // Actions
+      // Voir le CV
       tr.querySelector('.view-cv').addEventListener('click', () => {
         window.open(candidate.cv, '_blank');
       });
 
+      // Modifier statut
       tr.querySelector('.status-select').addEventListener('change', (e) => {
-        candidate.statut = e.target.value;
-        // Tu peux ajouter ici une requête AJAX pour sauvegarder le nouveau statut
+        const newStatut = e.target.value;
+        fetch('../php/recrutement_api.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'updateStatut', id: candidate.id, statut: newStatut })
+        });
       });
 
+      // Supprimer candidat
       tr.querySelector('.delete-btn').addEventListener('click', () => {
         if (confirm(`Supprimer la candidature de ${candidate.nom} ?`)) {
-          // Tu peux créer un delete-candidat.php ici
+          fetch('../php/recrutement_api.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'delete', id: candidate.id })
+          })
+          .then(res => res.json())
+          .then(result => {
+            if (result.success) loadCandidates();
+          });
         }
       });
 
@@ -68,10 +82,13 @@ document.addEventListener('DOMContentLoaded', () => {
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const formData = new FormData(form);
+    const data = Object.fromEntries(formData.entries());
+    data.action = 'add';
 
-    fetch('../php/ajouter-candidat.php', {
+    fetch('../php/recrutement_api.php', {
       method: 'POST',
-      body: formData
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
     })
     .then(res => res.json())
     .then(result => {
@@ -81,20 +98,61 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
+    // Modal
+  const modal = document.getElementById('addModal');
+  const openModalBtn = document.getElementById('openModalBtn');
+  const closeModalBtn = document.querySelector('.close');
 
-  // Filtrer
+  openModalBtn.addEventListener('click', () => {
+    modal.style.display = 'block';
+  });
+
+  closeModalBtn.addEventListener('click', () => {
+    modal.style.display = 'none';
+  });
+
+  window.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      modal.style.display = 'none';
+    }
+  });
+
+  // Après ajout, fermer la modale
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData.entries());
+    data.action = 'add';
+
+    fetch('../php/recrutement_api.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    })
+    .then(res => res.json())
+    .then(result => {
+      if (result.success) {
+        form.reset();
+        modal.style.display = 'none';
+        loadCandidates();
+      }
+    });
+  });
+
+
+  // Recherche instantanée
   searchInput.addEventListener('input', () => {
-    const query = searchInput.value.toLowerCase();
+    const q = searchInput.value.toLowerCase();
     const filtered = candidates.filter(c =>
-      c.nom.toLowerCase().includes(query) ||
-      c.poste.toLowerCase().includes(query) ||
-      c.telephone.toLowerCase().includes(query) ||
-      c.cv.toLowerCase().includes(query) ||
-      c.statut.toLowerCase().includes(query)
+      c.nom.toLowerCase().includes(q) ||
+      c.poste.toLowerCase().includes(q) ||
+      c.telephone.toLowerCase().includes(q) ||
+      c.cv.toLowerCase().includes(q) ||
+      c.statut.toLowerCase().includes(q)
     );
     renderTable(filtered);
   });
 
-  // Charger les données au chargement de la page
+  // Initialisation
   loadCandidates();
 });
