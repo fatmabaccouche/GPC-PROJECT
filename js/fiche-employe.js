@@ -1,32 +1,37 @@
 document.addEventListener("DOMContentLoaded", () => {
   const editBtn = document.getElementById("editBtn");
+  const saveBtn = document.getElementById("saveBtn");
+  const profileImage = document.getElementById("profileImage");
+  const photoInput = document.getElementById("photoInput");
 
   editBtn.addEventListener("click", () => {
-    const elements = document.querySelectorAll(".info-value, .employee-name, .employee-title");
-    const isEditable = editBtn.textContent === "Annuler";
+    const isEditing = editBtn.textContent === "Annuler";
+    const contentFields = document.querySelectorAll(".info-value, .employee-name, .employee-title");
 
-    elements.forEach(el => {
-      el.setAttribute("contenteditable", !isEditable);
-      if (!isEditable) {
-        el.classList.add("editable");
-      } else {
-        el.classList.remove("editable");
-      }
+    contentFields.forEach(el => {
+      el.setAttribute("contenteditable", !isEditing);
+      el.classList.toggle("editable", !isEditing);
     });
 
-    editBtn.textContent = isEditable ? "Modifier" : "Annuler";
+    profileImage.style.pointerEvents = !isEditing ? "auto" : "none";
+    saveBtn.style.display = !isEditing ? "inline-block" : "none";
+    editBtn.textContent = isEditing ? "Modifier" : "Annuler";
   });
 
-  
-  document.getElementById("profileUpload").addEventListener("change", function (e) {
-    const file = e.target.files[0];
-    const reader = new FileReader();
-    reader.onload = function () {
-      const img = document.getElementById("profileImage");
-      img.style.backgroundImage = `url(${reader.result})`;
-      img.textContent = "";
-    };
-    if (file) {
+  profileImage.addEventListener("click", () => {
+    if (profileImage.style.pointerEvents !== "none") {
+      photoInput.click();
+    }
+  });
+
+  photoInput.addEventListener("change", function () {
+    const file = this.files[0];
+    if (file && file.type.startsWith("image/")) {
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        profileImage.style.backgroundImage = `url('${e.target.result}')`;
+        profileImage.textContent = '';
+      };
       reader.readAsDataURL(file);
     }
   });

@@ -1,14 +1,7 @@
 <?php
-// Connexion à la base de données
-$host = "localhost";
-$dbname = "rhgpc"; // nom de ta base
-$username = "root"; // adapte selon ta config
-$password = "";     // adapte selon ta config
+require_once '../php/db.php'; // ajuste le chemin selon l'emplacement réel
 
 try {
-    $pdo = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8", $username, $password);
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-
     // Nombre total employés
     $stmtEmp = $pdo->query("SELECT COUNT(*) FROM employees");
     $totalEmployes = $stmtEmp->fetchColumn();
@@ -22,13 +15,12 @@ try {
     $totalRecrutements = $stmtRec->fetchColumn();
 
 } catch (PDOException $e) {
-    // En cas d'erreur, valeurs par défaut
     $totalEmployes = 0;
     $totalStagiaires = 0;
     $totalRecrutements = 0;
-    // Optionnel : log ou afficher erreur en mode dev
 }
 ?>
+
 
 
 <!DOCTYPE html>
@@ -38,8 +30,7 @@ try {
   <title>Accueil RH - GPC</title>
   <link rel="stylesheet" href="../css/acceuil.css" />
   <link rel="stylesheet" href="../css/sidebar.css" />
-</h <link rel="stylesheet" href="../css/sidebar.css" />ead>
-
+</head>
 <body>
 
   <!-- Sidebar -->
