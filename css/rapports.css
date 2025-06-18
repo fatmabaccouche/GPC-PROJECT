@@ -2,16 +2,24 @@ body {
   font-family: 'Segoe UI', sans-serif;
   background-color: #f4f6f8;
   margin: 0;
+  padding: 0;
+  display: flex;
+}
+
+.main {
+  margin-left: 15%; /* Correspond à la largeur de la sidebar */
+  flex: 1;
   padding: 20px;
 }
 
 .container {
-  max-width: 1100px;
-  margin: auto;
-  background: #fff;
-  padding: 30px;
-  border-radius: 12px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    position: relative;
+    max-width: 1100px;
+    margin: auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
 
 h1 {
@@ -77,5 +85,8 @@ button:hover {
 @media (max-width: 768px) {
   .kpi-container {
     flex-direction: column;
+  }
+  .main {
+    margin-left: 60px; /* Correspond à la sidebar réduite en mobile */
   }
 }

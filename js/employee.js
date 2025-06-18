@@ -30,24 +30,26 @@ document.addEventListener("DOMContentLoaded", () => {
 
     console.log("Données envoyées :", data);
 
-    fetch("../php/ajouteremployee.php", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(data)
-    })
-    .then(res => res.json())
-    .then(res => {
-      if (res.success) {
-        alert("Employé ajouté !");
-        location.reload();
-      } else {
-        alert("Erreur : " + res.message);
-      }
-    })
-    .catch(err => {
-      console.error("Erreur réseau :", err);
-      alert("Erreur réseau");
-    });
+  fetch("../php/ajouteremployee.php", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data)
+  })
+  .then(res => res.json())
+  .then(res => {
+    console.log("Réponse du serveur :", res); // 👈 AJOUTE CECI
+
+    if (res.success) {
+      alert("Employé ajouté !");
+      location.reload();
+    } else {
+      alert("Erreur : " + res.message);
+    }
+  })
+  .catch(err => {
+    console.error("Erreur réseau :", err); // 👈 ICI AUSSI
+    alert("Erreur réseau");
+  });
   });
 
   // ➕ Ligne cliquable vers la fiche employé
@@ -58,5 +60,4 @@ document.addEventListener("DOMContentLoaded", () => {
       window.location.href =  `../html/fiche-employe.php?id=${id} ` ;
     });
   });
-});
-     
+
