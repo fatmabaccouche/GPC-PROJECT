@@ -60,4 +60,4 @@ document.addEventListener("DOMContentLoaded", () => {
       window.location.href =  `../html/fiche-employe.php?id=${id} ` ;
     });
   });
-
+});
