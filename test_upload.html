@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Upload Document</title>
+</head>
+<body>
+    <h1>Test d'ajout de document</h1>
+    
+    <form id="testForm" enctype="multipart/form-data">
+        <div>
+            <label>Titre:</label>
+            <input type="text" name="titre" value="Document de test" required>
+        </div>
+        <div>
+            <label>Catégorie:</label>
+            <select name="categorie" required>
+                <option value="recrutement">Recrutement</option>
+                <option value="formation">Formation</option>
+                <option value="paie">Paie</option>
+                <option value="teletravail">Télétravail</option>
+                <option value="procedures">Procédures</option>
+                <option value="autre">Autre</option>
+            </select>
+        </div>
+        <div>
+            <label>Type:</label>
+            <select name="type" required>
+                <option value="pdf">PDF</option>
+                <option value="word">Word</option>
+                <option value="excel">Excel</option>
+                <option value="autre">Autre</option>
+            </select>
+        </div>
+        <div>
+            <label>Description:</label>
+            <textarea name="description">Ceci est un document de test</textarea>
+        </div>
+        <div>
+            <label>Fichier:</label>
+            <input type="file" name="fichier" required>
+        </div>
+        <button type="submit">Ajouter le document</button>
+    </form>
+    
+    <div id="result"></div>
+    
+    <script>
+        document.getElementById('testForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            formData.append('action', 'add');
+            
+            console.log('Envoi du formulaire...');
+            
+            fetch('php/documents_api.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(res => res.json())
+            .then(data => {
+                console.log('Réponse:', data);
+                document.getElementById('result').innerHTML = 
+                    '<h3>Résultat:</h3><pre>' + JSON.stringify(data, null, 2) + '</pre>';
+                
+                if (data.success) {
+                    // Test de récupération des documents
+                    fetch('php/documents_api.php?action=list&categorie=all&search=')
+                    .then(res => res.json())
+                    .then(listData => {
+                        console.log('Liste des documents:', listData);
+                        document.getElementById('result').innerHTML += 
+                            '<h3>Liste des documents:</h3><pre>' + JSON.stringify(listData, null, 2) + '</pre>';
+                    });
+                }
+            })
+            .catch(err => {
+                console.error('Erreur:', err);
+                document.getElementById('result').innerHTML = 
+                    '<h3>Erreur:</h3><pre>' + err.message + '</pre>';
+            });
+        });
+    </script>
+</body>
+</html>
+
+
+
