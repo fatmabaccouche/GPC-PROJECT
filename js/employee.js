@@ -26,38 +26,87 @@ document.addEventListener("DOMContentLoaded", () => {
       department: form.department.value.trim(),
       email: form.email.value.trim(),
       phone: form.phone.value.trim(),
+      employmentStatus: form.employmentStatus.value
     };
 
     console.log("Données envoyées :", data);
 
-  fetch("../php/ajouteremployee.php", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(data)
-  })
-  .then(res => res.json())
-  .then(res => {
-    console.log("Réponse du serveur :", res); // 👈 AJOUTE CECI
+    fetch("../php/ajouteremployee.php", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    })
+    .then(res => res.json())
+    .then(res => {
+      console.log("Réponse du serveur :", res);
 
-    if (res.success) {
-      alert("Employé ajouté !");
-      location.reload();
-    } else {
-      alert("Erreur : " + res.message);
-    }
-  })
-  .catch(err => {
-    console.error("Erreur réseau :", err); // 👈 ICI AUSSI
-    alert("Erreur réseau");
-  });
-  });
-
-  // ➕ Ligne cliquable vers la fiche employé
-  document.querySelectorAll(".employee-row").forEach(row => {
-    row.addEventListener("click", () => {
-      const id = row.dataset.id;
-
-      window.location.href =  `../html/fiche-employe.php?id=${id} ` ;
+      if (res.success) {
+        alert("Employé ajouté !");
+        location.reload();
+      } else {
+        alert("Erreur : " + res.message);
+      }
+    })
+    .catch(err => {
+      console.error("Erreur réseau :", err);
+      alert("Erreur réseau");
     });
+  });
+
+  // Gestion des clics sur les cellules de la ligne
+  document.querySelectorAll(".employee-row").forEach(cell => {
+    cell.addEventListener("click", function() {
+      const id = this.dataset.id;
+      window.location.href = `../html/fiche-employe.php?id=${id}`;
+    });
+  });
+
+  // Gestion du changement de statut
+  document.querySelectorAll('.status-select').forEach(select => {
+    select.addEventListener('change', function() {
+      const employeeId = this.dataset.id;
+      const newStatus = this.value;
+      const row = document.getElementById(`employee-row-${employeeId}`);
+      
+      console.log('Changement de statut:', employeeId, newStatus); // Log de débogage
+      
+      fetch('../php/update_status.php', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          id: employeeId,
+          status: newStatus
+        })
+      })
+      .then(response => {
+        console.log('Réponse brute:', response); // Log de débogage
+        return response.json();
+      })
+      .then(data => {
+        console.log('Données reçues:', data); // Log de débogage
+        
+        if (data.success) {
+          console.log('Statut mis à jour avec succès');
+          
+          // Mettre à jour l'apparence de la ligne
+          if (newStatus === 'A quitté') {
+            row.classList.add('employee-left');
+          } else {
+            row.classList.remove('employee-left');
+          }
+        } else {
+          alert('Erreur lors de la mise à jour du statut: ' + (data.message || 'Erreur inconnue'));
+          this.value = this.value === 'Actif' ? 'A quitté' : 'Actif';
+        }
+      })
+      .catch(error => {
+        console.error('Erreur:', error);
+        alert('Erreur réseau lors de la mise à jour');
+        this.value = this.value === 'Actif' ? 'A quitté' : 'Actif';
+      });
+    });
+  });
   });
 

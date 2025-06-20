@@ -21,42 +21,50 @@
     <div class="container">
       <h1>Gestion des candidatures - Recrutement RH</h1>
 
-<!-- Bouton -->
-<div style="display: flex; justify-content: flex-end; margin-bottom: 20px;">
-  <button id="openModalBtn" class="add-btn">Ajouter Candidat</button>
-</div>
+      <!-- Bouton -->
+      <div style="display: flex; justify-content: flex-end; margin-bottom: 20px;">
+        <button id="openModalBtn" class="add-btn">Ajouter Candidat</button>
+      </div>
 
-<!-- Modale -->
-<div id="addModal" class="modal">
-  <div class="modal-content">
-    <span class="close">&times;</span>
-    <h2>Ajouter un Candidat</h2>
-    <form id="addCandidateForm">
-      <input type="text" name="nom" placeholder="Nom complet" required />
-      <input type="text" name="poste" placeholder="Poste" required />
-      <input type="tel" name="telephone" placeholder="Téléphone" required />
-      <input type="url" name="cv" placeholder="URL du CV (PDF)" required />
-      <input type="hidden" name="statut" value="En attente" />
-      <input type="hidden" name="entretien" value="Non planifié" />
-      <button type="submit">Ajouter</button>
-    </form>
-  </div>
-</div>
+      <!-- Modale -->
+      <div id="addModal" class="modal">
+        <div class="modal-content">
+          <span class="close">&times;</span>
+          <h2>Ajouter un Candidat</h2>
+          <form id="addCandidateForm">
+            <input type="text" name="nom" placeholder="Nom complet" required />
+            <input type="text" name="poste" placeholder="Poste" required />
+            <input type="tel" name="telephone" placeholder="Téléphone" required />
+            <input type="url" name="cv" placeholder="URL du CV (PDF)" required />
 
+            <!-- Nouveaux champs -->
+            <label for="date_candidature">Date de Candidature :</label>
+            <input type="date" id="date_candidature" name="date_candidature" required />
+
+            <label for="date_entree">Date d'Entrée :</label>
+            <input type="date" id="date_entree" name="date_entree" required />
+
+            <input type="hidden" name="statut" value="En attente" />
+            <input type="hidden" name="entretien" value="Non planifié" />
+            <button type="submit">Ajouter</button>
+          </form>
+        </div>
+      </div>
 
       <!-- Recherche -->
       <input type="search" id="searchInput" placeholder="Rechercher un candidat..." />
 
       <!-- Tableau -->
-      <table>
+      <table class="candidates-table">
         <thead>
           <tr>
             <th>Nom</th>
             <th>Poste</th>
-            <th>Email</th>
             <th>Téléphone</th>
             <th>CV</th>
             <th>Statut</th>
+            <th>Date Candidature</th>
+            <th>Date Entrée</th>
             <th>Actions</th>
           </tr>
         </thead>

@@ -80,16 +80,13 @@ body {
 }
 
 .btn-primary {
-  background: #244e92;
+  background-color: #244e92;
   color: white;
   border: none;
-  padding: 11px 25px;
-  border-radius: 25px;
-  font-weight: 600;
-  font-size: 1rem;
+  padding: 6px 10px;
+  border-radius: 1px;
+  font-size: 9px;
   cursor: pointer;
-  box-shadow: 0 4px 8px rgba(59,130,246,0.3);
-  transition: background-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .btn-primary:hover {
@@ -315,5 +312,44 @@ body {
 
 .employee-row:hover {
   background-color: #f0f8ff; /* Couleur légère au survol */
+}
+
+.status-select {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1.5px solid #ccc;
+  cursor: pointer;
+  font-weight: 600;
+  color: #333;
+  transition: border-color 0.3s ease;
+}
+
+.status-select:focus {
+  outline: none;
+  border-color: #1b3b6f;
+  box-shadow: 0 0 6px rgba(27,59,111,0.4);
+}
+
+.status-select option[value="Actif"] {
+  background-color: #e6f7e6;
+  color: #2e7d32;
+}
+
+.status-select option[value="A quitté"] {
+  background-color: #ffebee;
+  color: #c62828;
+}
+
+/* Style pour les employés qui ont quitté */
+tr.employee-left {
+  background-color: rgba(255, 235, 238, 0.5); /* Rouge très pâle */
+}
+
+tr.employee-left:hover {
+  background-color: rgba(255, 205, 210, 0.7); /* Rouge pâle au survol */
+}
+
+tr.employee-left td {
+  color: #c62828; /* Texte rouge foncé */
 }
 

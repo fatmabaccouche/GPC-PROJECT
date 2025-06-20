@@ -59,12 +59,13 @@ try {
           <th>Département</th>
           <th>Email</th>
           <th>Téléphone</th>
+          <th>Statut</th>
         </tr>
       </thead>
       <tbody>
         <?php foreach ($employees as $emp): ?>
-          <tr class="employee-row" data-id="<?= $emp['id'] ?>">
-            <td>
+          <tr class="<?= ($emp['statut_emploi'] == 'A quitté') ? 'employee-left' : '' ?>" id="employee-row-<?= $emp['id'] ?>">
+            <td class="employee-row" data-id="<?= $emp['id'] ?>">
               <img 
                 class="avatar" 
                 src="<?= htmlspecialchars($emp['photo'] ?: '../img/default.jpg') ?>" 
@@ -72,12 +73,18 @@ try {
                 loading="lazy"
               >
             </td>
-            <td><?= $emp['id'] ?></td>
-            <td><?= htmlspecialchars($emp['nom']) ?></td>
-            <td><?= htmlspecialchars($emp['poste']) ?></td>
-            <td><?= htmlspecialchars($emp['departement']) ?></td>
-            <td><?= htmlspecialchars($emp['email']) ?></td>
-            <td><?= htmlspecialchars($emp['telephone']) ?></td>
+            <td class="employee-row" data-id="<?= $emp['id'] ?>"><?= $emp['id'] ?></td>
+            <td class="employee-row" data-id="<?= $emp['id'] ?>"><?= htmlspecialchars($emp['nom']) ?></td>
+            <td class="employee-row" data-id="<?= $emp['id'] ?>"><?= htmlspecialchars($emp['poste']) ?></td>
+            <td class="employee-row" data-id="<?= $emp['id'] ?>"><?= htmlspecialchars($emp['departement']) ?></td>
+            <td class="employee-row" data-id="<?= $emp['id'] ?>"><?= htmlspecialchars($emp['email']) ?></td>
+            <td class="employee-row" data-id="<?= $emp['id'] ?>"><?= htmlspecialchars($emp['telephone']) ?></td>
+            <td>
+              <select class="status-select" data-id="<?= $emp['id'] ?>">
+                <option value="Actif" <?= ($emp['statut_emploi'] == 'Actif' || $emp['statut_emploi'] == '') ? 'selected' : '' ?>>Actif</option>
+                <option value="A quitté" <?= $emp['statut_emploi'] == 'A quitté' ? 'selected' : '' ?>>A quitté</option>
+              </select>
+            </td>
           </tr>
         <?php endforeach; ?>
       </tbody> 
@@ -102,6 +109,11 @@ try {
       <input type="email" id="email" name="email" required />
       <label>Téléphone</label>
       <input type="tel" id="phone" name="phone" required />
+      <label>Statut</label>
+      <select id="employmentStatus" name="employmentStatus">
+        <option value="Actif" selected>Actif</option>
+        <option value="Inactif">A quitté</option>
+      </select>
       <div class="modal-actions">
         <button type="submit" class="btn-primary">Ajouter</button>
         <button type="button" id="cancelBtn" class="btn-secondary">Annuler</button>

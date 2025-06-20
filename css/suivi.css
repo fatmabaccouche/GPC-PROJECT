@@ -45,21 +45,38 @@ body {
 }
 
 .btn-primary {
-  background: #244e92;
+  background: linear-gradient(90deg, #244e92, #1a3d7a);
   color: white;
   border: none;
-  padding: 11px 25px;
-  border-radius: 25px;
+  padding: 10px 15px;
+  border-radius: 8px;
   font-weight: 600;
-  font-size: 1rem;
+  font-size: 0.9rem;
   cursor: pointer;
-  box-shadow: 0 4px 8px rgba(59,130,246,0.3);
-  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 12px rgba(36, 78, 146, 0.3);
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+  white-space: nowrap;
+  min-width: 100px;
 }
 
 .btn-primary:hover {
-  background: #173d8e;
-  box-shadow: 0 6px 15px rgba(37,99,235,0.4);
+  background: linear-gradient(90deg, #1a3d7a, #0e2659);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(36, 78, 146, 0.4);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(36, 78, 146, 0.3);
+}
+
+/* Suppression de l'icône pour économiser de l'espace */
+.btn-primary::before {
+  content: "";
+  margin-right: 0;
 }
 
 /* Table responsive */
