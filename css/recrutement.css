@@ -15,14 +15,15 @@ h1 {
   color: #1b3b6f;
 }
 .container {
-    position: relative;
-    left: 8%;
+  position: relative;
+  left: 8%;
   width: 80%;
   margin: 0 auto; /* Centre horizontalement */
   background: var(--white);
   padding: 30px;
   border-radius: 12px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  text-align: center;
 }
 form {
   display: grid;
@@ -68,63 +69,74 @@ form button:hover {
   border-color: #1b3b6f;
   box-shadow: 0 0 8px rgba(27,59,111,0.4);
 }
-table {
+/* Styles pour le tableau des candidats */
+.candidates-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.95rem;
-  min-width: 700px;
-  border-radius: 10px;
+  background-color: white;
+  border-radius: 8px;
   overflow: hidden;
-  box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  margin-top: 20px;
 }
-thead {
-  background: linear-gradient(90deg, #1b3b6f, #13306f);
-  color: white;
+
+.candidates-table th,
+.candidates-table td {
+  padding: 12px 16px;
+  text-align: center;
+  border-bottom: 1px solid #eee;
 }
-th, td {
-  padding: 14px 18px;
-  border-bottom: 1px solid #e0e0e0;
-  text-align: left;
-  vertical-align: middle;
+
+.candidates-table th {
+  background-color: #f0f2f5;
+  font-weight: 600;
+  color: #1b3b6f;
 }
-tbody tr:hover {
-  background-color: #f0f4ff;
+
+.candidates-table tr:hover {
+  background-color: #f9f9f9;
 }
-button.action-btn {
+
+
+/* Responsive pour le tableau */
+@media screen and (max-width: 768px) {
+  .candidates-table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+
+/* Style pour les boutons dans le tableau */
+.candidates-table .btn-primary,
+.candidates-table .delete-btn {
+  display: inline-block;
   padding: 6px 12px;
-  border-radius: 6px;
-  border: none;
+  border-radius: 4px;
+  text-align: center;
   cursor: pointer;
-  font-weight: 600;
-  color: white;
-  margin-right: 6px;
-  transition: background-color 0.3s ease;
+  width: 100%;
+  max-width: 120px;
 }
-button.view-cv {
-  background: #3b82f6;
+
+/* Style pour le select de statut */
+.candidates-table .status-select {
+  width: 100%;
+  padding: 6px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  background-color: #fff;
+  max-width: 120px;
 }
-button.view-cv:hover {
-  background: #2563eb;
+
+/* Style pour la colonne d'actions */
+.candidates-table .actions-column {
+  width: 120px;
 }
-button.delete-btn {
-  background: #ef4444;
-}
-button.delete-btn:hover {
-  background: #b91c1c;
-}
-select.status-select {
-  padding: 6px 10px;
-  border-radius: 6px;
-  border: 1.5px solid #ccc;
-  cursor: pointer;
-  font-weight: 600;
-  color: #333;
-  transition: border-color 0.3s ease;
-}
-select.status-select:focus {
-  outline: none;
-  border-color: #1b3b6f;
-  box-shadow: 0 0 6px rgba(27,59,111,0.4);
+
+/* Style pour la colonne de statut */
+.candidates-table .status-column {
+  width: 120px;
 }
 /* Modale */
 .modal {
@@ -199,4 +211,26 @@ select.status-select:focus {
     cursor: pointer;
     box-shadow: 0 4px 8px rgba(59, 130, 246, 0.3);
     transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+.candidates-table td a,
+.candidates-table td select,
+.candidates-table td button {
+  display: inline-block;
+  margin: auto;
+  text-align: center;
+}
+.view-cv {
+  padding: 8px 15px;
+  background-color: #1b3b6f;
+  color: white;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 500;
+  display: inline-block;
+  border: none;
+  transition: background-color 0.2s ease;
+}
+
+.view-cv:hover {
+  background-color: #244e92;
 }

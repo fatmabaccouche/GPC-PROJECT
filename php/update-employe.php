@@ -1,52 +1,82 @@
 <?php
-require '../php/db.php';
+require 'db.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $id = intval($_POST['id']);
-    $nom = $_POST['nom'];
-    $sexe = $_POST['sexe'];
-    $cin = $_POST['cin'];
-    $nationalite = $_POST['nationalite'];
-    $email = $_POST['email'];
-    $telephone = $_POST['telephone'];
-    $departement = $_POST['departement'];
-    $poste = $_POST['poste'];
-    $date_recrutement = $_POST['date_recrutement'];
-    $type_contrat = $_POST['type_contrat'];
-    $historique_postes = $_POST['historique_postes'];
+    $nom = $_POST['nom'] ?? '';
+    $poste = $_POST['poste'] ?? '';
+    $departement = $_POST['departement'] ?? '';
+    $date_recrutement = $_POST['date_recrutement'] ?? '';
+    $type_contrat = $_POST['type_contrat'] ?? '';
+    $historique_postes = $_POST['historique_postes'] ?? '';
+    $sexe = $_POST['sexe'] ?? '';
+    $cin = $_POST['cin'] ?? '';
+    $nationalite = $_POST['nationalite'] ?? '';
+    $telephone = $_POST['telephone'] ?? '';
+    $email = $_POST['email'] ?? '';
+    $statut_emploi = $_POST['statut_emploi'] ?? 'Actif';
 
-    // Traitement photo si uploadée
+    // Photo
     $photoPath = null;
-    if (isset($_FILES['photo']) && $_FILES['photo']['error'] === UPLOAD_ERR_OK) {
-        $ext = pathinfo($_FILES['photo']['name'], PATHINFO_EXTENSION);
-        $filename = 'photo_' . time() . '.' . $ext;
-        $destination = '../uploads/' . $filename;
-
-        if (!is_dir('../uploads')) {
-            mkdir('../uploads', 0755, true);
+    if (!empty($_FILES['photo']['name'])) {
+        $uploadDir = '../uploads/';
+        if (!is_dir($uploadDir)) {
+            mkdir($uploadDir, 0755, true);
         }
 
-        if (move_uploaded_file($_FILES['photo']['tmp_name'], $destination)) {
-            $photoPath = $destination;
+        $fileName = uniqid() . '_' . basename($_FILES['photo']['name']);
+        $targetPath = $uploadDir . $fileName;
+
+        if (move_uploaded_file($_FILES['photo']['tmp_name'], $targetPath)) {
+            $photoPath = $targetPath;
         }
     }
 
-    // Préparation requête SQL
-    if ($photoPath) {
-        $stmt = $pdo->prepare("UPDATE employees SET nom=?, sexe=?, cin=?, nationalite=?, email=?, telephone=?, departement=?, poste=?, date_recrutement=?, type_contrat=?, historique_postes=?, photo=? WHERE id=?");
-        $stmt->execute([
-            $nom, $sexe, $cin, $nationalite, $email, $telephone, $departement, $poste,
-            $date_recrutement, $type_contrat, $historique_postes, $photoPath, $id
-        ]);
-    } else {
-        $stmt = $pdo->prepare("UPDATE employees SET nom=?, sexe=?, cin=?, nationalite=?, email=?, telephone=?, departement=?, poste=?, date_recrutement=?, type_contrat=?, historique_postes=? WHERE id=?");
-        $stmt->execute([
-            $nom, $sexe, $cin, $nationalite, $email, $telephone, $departement, $poste,
-            $date_recrutement, $type_contrat, $historique_postes, $id
-        ]);
-    }
+    try {
+        $sql = "UPDATE employees SET 
+                    nom = :nom,
+                    poste = :poste,
+                    departement = :departement,
+                    date_recrutement = :date_recrutement,
+                    type_contrat = :type_contrat,
+                    historique_postes = :historique_postes,
+                    sexe = :sexe,
+                    cin = :cin,
+                    nationalite = :nationalite,
+                    telephone = :telephone,
+                    email = :email,
+                    statut_emploi = :statut_emploi";
 
-    header("Location: ../html/fiche-employe.php?id=" . $id);
-    exit;
+        if ($photoPath) {
+            $sql .= ", photo = :photo";
+        }
+
+        $sql .= " WHERE id = :id";
+
+        $stmt = $pdo->prepare($sql);
+        $stmt->bindParam(':nom', $nom);
+        $stmt->bindParam(':poste', $poste);
+        $stmt->bindParam(':departement', $departement);
+        $stmt->bindParam(':date_recrutement', $date_recrutement);
+        $stmt->bindParam(':type_contrat', $type_contrat);
+        $stmt->bindParam(':historique_postes', $historique_postes);
+        $stmt->bindParam(':sexe', $sexe);
+        $stmt->bindParam(':cin', $cin);
+        $stmt->bindParam(':nationalite', $nationalite);
+        $stmt->bindParam(':telephone', $telephone);
+        $stmt->bindParam(':email', $email);
+        $stmt->bindParam(':statut_emploi', $statut_emploi);
+        if ($photoPath) {
+            $stmt->bindParam(':photo', $photoPath);
+        }
+        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+
+        $stmt->execute();
+
+        header("Location: ../html/employés.php");
+        exit();
+    } catch (PDOException $e) {
+        die("Erreur de mise à jour : " . $e->getMessage());
+    }
 }
 ?>

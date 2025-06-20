@@ -98,9 +98,6 @@ try {
 
       <div class="card">
         <img src="https://cdn-icons-png.flaticon.com/128/5738/5738543.png" alt="">
-      <div class="card" id="ActiviteCard" style="cursor:pointer;">
-        <img src="https://cdn-icons-png.flaticon.com/128/6754/6754579.png" alt="">
-
         <h3>Activités Récentes</h3>
         <p>Récapitulatif des dernières actions RH et initiatives internes.</p>
       </div>
