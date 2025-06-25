@@ -1,0 +1,31 @@
+# Configuration CRON pour la mise à jour automatique des actualités RH
+# Copier ces lignes dans votre crontab (crontab -e)
+
+# Mise à jour quotidienne à 6h00 du matin
+0 6 * * * /usr/bin/php /path/to/rhgpc/cron/daily_update.php >> /path/to/rhgpc/cron/cron.log 2>&1
+
+# Alternative: Mise à jour deux fois par jour (6h et 18h)
+# 0 6,18 * * * /usr/bin/php /path/to/rhgpc/cron/daily_update.php >> /path/to/rhgpc/cron/cron.log 2>&1
+
+# Mise à jour uniquement des actualités internationales à 12h
+# 0 12 * * * /usr/bin/php /path/to/rhgpc/cron/fetch_hr_news.php >> /path/to/rhgpc/cron/international.log 2>&1
+
+# Mise à jour uniquement des actualités françaises à 14h
+# 0 14 * * * /usr/bin/php /path/to/rhgpc/cron/fetch_french_hr_news.php >> /path/to/rhgpc/cron/french.log 2>&1
+
+# Instructions d'installation:
+# 1. Remplacer "/path/to/rhgpc" par le chemin réel vers votre dossier rhgpc
+# 2. Vérifier que PHP est installé et accessible via /usr/bin/php
+# 3. Ouvrir le crontab: crontab -e
+# 4. Ajouter la ligne souhaitée
+# 5. Sauvegarder et quitter
+
+# Pour Windows (Tâches planifiées):
+# Créer une tâche planifiée qui exécute:
+# php.exe "C:\xampp\htdocs\rhgpc\cron\daily_update.php"
+
+# Test manuel:
+# php /path/to/rhgpc/cron/daily_update.php
+
+# Vérification des logs:
+# tail -f /path/to/rhgpc/cron/cron.log

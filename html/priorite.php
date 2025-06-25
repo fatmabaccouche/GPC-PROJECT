@@ -21,13 +21,16 @@
     <header id="headerContainer"></header>
     
     <!-- Container principal -->
-    <div class="app-container">
+    <main class="app-container">
       <!-- Header de l'application -->
-      <div class="app-header">
+      <header class="app-header">
         <h1>Priorité du jour</h1>
         <div class="actions">
           <button id="addTaskBtn" class="btn-primary">
             <img src="../assets/img/add.png" alt="Ajouter" class="btn-icon"> Ajouter une tâche
+          </button>
+          <button id="syncBtn" class="btn-secondary">
+            <img src="../assets/img/synch.png" alt="Synchroniser" class="btn-icon"> Synchroniser
           </button>
           <button id="markAllDoneBtn" class="btn-secondary">
             <img src="../assets/img/done.png" alt="Valider" class="btn-icon"> Tout marquer comme fait
@@ -36,7 +39,7 @@
             <img src="../assets/img/delete.png" alt="Supprimer" class="btn-icon"> Vider la liste
           </button>
         </div>
-      </div>
+      </header>
 
       <!-- Statistiques -->
       <div class="stats-container">
@@ -73,20 +76,24 @@
       <!-- Filtres -->
       <div class="filters-container">
         <div class="filter-group">
-          <label for="priority-filter">Priorité :</label>
-          <select id="priority-filter">
-            <option value="all">Toutes</option>
-            <option value="high">Haute</option>
-            <option value="medium">Moyenne</option>
-            <option value="low">Basse</option>
+          <label for="module-filter">Module :</label>
+          <select id="module-filter">
+            <option value="all">Tous les modules</option>
+            <option value="audit">Audit</option>
+            <option value="formation">Formation</option>
+            <option value="evenement">Événement</option>
+            <option value="documents">Documents</option>
+            <option value="stagiaires">Stagiaires</option>
+            <option value="recrutement">Recrutement</option>
+            <option value="manuel">Manuel</option>
           </select>
         </div>
         <div class="filter-group">
           <label for="status-filter">Statut :</label>
           <select id="status-filter">
             <option value="all">Tous</option>
-            <option value="pending">En attente</option>
-            <option value="completed">Terminées</option>
+            <option value="en attente">En attente</option>
+            <option value="terminee">Terminées</option>
           </select>
         </div>
       </div>
@@ -106,22 +113,23 @@
       <h2 id="modal-title">Ajouter une tâche</h2>
       <form id="taskForm">
         <input type="hidden" id="task-id">
-        
+
+        <label for="task-module">Module source</label>
+        <select id="task-module">
+          <option value="manuel">Ajout manuel</option>
+          <option value="audit">Audit</option>
+          <option value="formation">Formation</option>
+          <option value="evenement">Événement</option>
+          <option value="documents">Documents</option>
+          <option value="stagiaires">Stagiaires</option>
+          <option value="recrutement">Recrutement</option>
+        </select>
+
         <label for="task-title">Titre de la tâche *</label>
         <input type="text" id="task-title" required>
-        
+
         <label for="task-description">Description</label>
         <textarea id="task-description" rows="3"></textarea>
-        
-        <label for="task-priority">Priorité</label>
-        <select id="task-priority">
-          <option value="low">Basse</option>
-          <option value="medium" selected>Moyenne</option>
-          <option value="high">Haute</option>
-        </select>
-        
-        <label for="task-time">Heure prévue</label>
-        <input type="time" id="task-time">
         
         <div class="modal-actions">
           <button type="button" class="btn-secondary close-modal">Annuler</button>
@@ -130,6 +138,9 @@
       </form>
     </div>
   </div>
+
+    </main>
+  </main>
 
   <!-- Injections dynamiques -->
   <script>

@@ -21,6 +21,29 @@ try {
   <title>Suivi des stagiaires</title>
   <link rel="stylesheet" href="../css/employee.css" />
   <link rel="stylesheet" href="../css/sidebar.css" />
+
+  <!-- Style forcé pour les boutons -->
+  <style>
+    .btn-primary {
+      background: #244e92 !important;
+      color: white !important;
+      border: none !important;
+      padding: 11px 25px !important;
+      border-radius: 25px !important;
+      cursor: pointer !important;
+      font-weight: 600 !important;
+      font-size: 1rem !important;
+      box-shadow: 0 4px 8px rgba(59,130,246,0.3) !important;
+      transition: background-color 0.3s ease, box-shadow 0.3s ease !important;
+      text-decoration: none !important;
+      display: inline-block !important;
+    }
+
+    .btn-primary:hover {
+      background: #173d8e !important;
+      box-shadow: 0 6px 15px rgba(37,99,235,0.4) !important;
+    }
+  </style>
     
 </head>
 <body>
@@ -35,7 +58,7 @@ try {
       <header class="app-header">
         <h1>Stagiaires</h1>
         <div class="actions">
-          <button id="addStagiaireBtn" class="btn-primary">Ajouter un stagiaire</button>
+          <button id="addStagiaireBtn" class="btn-primary">+ Ajouter un stagiaire</button>
         </div>
       </header>
 

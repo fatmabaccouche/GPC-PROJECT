@@ -17,6 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  
   // Gestion des modals avec les nouvelles classes
   document.getElementById("addAuditBtn").onclick = () =>
     document.getElementById("addModal").classList.remove("hidden");
@@ -46,9 +47,20 @@ document.addEventListener("DOMContentLoaded", () => {
           document.getElementById("edit-description").value = data.description;
           document.getElementById("edit-statut").value = data.statut;
           document.getElementById("edit-details").value = data.details;
+
+          // Remplir les champs de date s'ils existent
+          if (data.date_audit) {
+            document.getElementById("edit-date-audit").value = data.date_audit;
+          }
+          if (data.date_echeance) {
+            document.getElementById("edit-date-echeance").value = data.date_echeance;
+          }
+
           document.getElementById("editModal").classList.remove("hidden");
         });
     });
+
+
 
   document.querySelectorAll(".delete-btn").forEach(btn =>
     btn.onclick = () => {

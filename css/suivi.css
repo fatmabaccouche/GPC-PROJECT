@@ -10,6 +10,40 @@ body {
   color: #333;
 }
 
+/* Style de tableau identique aux employés */
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.styled-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  min-width: 700px;
+}
+
+.styled-table thead tr {
+  background: linear-gradient(90deg, #1b3b6f, #0e2659);
+  color: white;
+  text-align: left;
+  font-weight: 700;
+}
+
+.styled-table th,
+.styled-table td {
+  padding: 12px 18px;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: middle;
+}
+
+.styled-table tbody tr {
+  transition: background-color 0.25s ease;
+}
+
+.styled-table tbody tr:hover {
+  background-color: #f0f4ff;
+}
+
 /* Container principal */
 .app-container {
   position: relative;

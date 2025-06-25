@@ -17,13 +17,16 @@
   </div>
 
   <!-- Contenu principal -->
-  <div class="main-content">
-    <div id="headerContainer"></div>
+  <main class="main">
+    <header id="headerContainer"></header>
 
-    <div class="header">
-      <h1>Indicateurs RH</h1>
-      <p>Suivez l'évolution des indicateurs clés RH</p>
-    </div>
+    <main class="app-container">
+      <header class="app-header">
+        <h1>Indicateurs RH</h1>
+        <div class="actions">
+          <p>Suivez l'évolution des indicateurs clés RH</p>
+        </div>
+      </header>
 
     <div class="charts-grid">
       <!-- Taux de Turnover -->
@@ -56,8 +59,9 @@
       </select>
 
       <button id="exportPdfBtn">Exporter en PDF</button>
-    </div>  
-  </div>
+    </div>
+    </main>
+  </main>
 
   <!-- Chargement dynamique de la sidebar et header -->
   <script>

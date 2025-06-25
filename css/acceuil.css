@@ -2,7 +2,7 @@
 body {
   width: 85%;
   margin: 0;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: 'Inter', sans-serif;
   display: flex;
   min-height: 100vh;
 }
@@ -12,7 +12,7 @@ body {
   position: relative;
   left: 18%;
   width: 40%;
-  margin: 0 auto; 
+  margin: 0 auto;
   flex: 1;
   padding: 20px;
   background-color: #f5f7fa;
@@ -33,17 +33,19 @@ body {
 .info-card {
   flex: 1;
   width: 30%;
-  background: linear-gradient(135deg, #0175f1, #00c6ff);
+  background: linear-gradient(135deg, #244e92, #173d8e);
   color: white;
   border-radius: 15px;
   padding: 20px;
   text-align: center;
-  box-shadow: 0 5px 15px rgba(0, 123, 255, 0.2);
+  box-shadow: 0 5px 15px rgba(36, 78, 146, 0.3);
   transition: transform 0.2s ease-in-out;
 }
 
 .info-card:hover {
   transform: scale(1.05);
+  background: linear-gradient(135deg, #173d8e, #244e92);
+  box-shadow: 0 8px 20px rgba(36, 78, 146, 0.4);
 }
 
 .info-card h2 {
@@ -73,10 +75,23 @@ body {
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
   text-align: center;
   transition: transform 0.2s ease;
+  cursor: pointer;
+  outline: none;
+  border: none;
 }
 
 .card:hover {
   transform: translateY(-5px);
+}
+
+.card:focus {
+  outline: none;
+  border: none;
+}
+
+.card:active {
+  outline: none;
+  border: none;
 }
 
 .card img {

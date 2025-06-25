@@ -297,17 +297,16 @@ body {
   border-top: 1px solid #e5e7eb;
 }
 
-.task-priority {
+.task-module {
   padding: 4px 8px;
   border-radius: 12px;
   font-size: 0.75rem;
   font-weight: 600;
-  text-transform: uppercase;
   background: #e0e7ff;
   color: #244e92;
 }
 
-.task-time {
+.task-date {
   font-size: 0.8rem;
   color: #666;
   display: flex;
@@ -573,4 +572,14 @@ body {
     gap: 10px;
     align-items: flex-start;
   }
+}
+
+/* === Animation pour l'icône de synchronisation === */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.btn-secondary:disabled .btn-icon {
+  animation: spin 1s linear infinite;
 }

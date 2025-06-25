@@ -5,6 +5,26 @@
   <title>Recrutement RH - Gestion des candidatures</title>
   <link rel="stylesheet" href="../css/recrutement.css">
   <link rel="stylesheet" href="../css/sidebar.css">
+
+  <!-- Style forcé pour les en-têtes de tableau - Couleur identique au bouton -->
+  <style>
+    .styled-table thead tr {
+      background: #244e92 !important;
+      color: white !important;
+    }
+
+    .styled-table thead th {
+      background: #244e92 !important;
+      color: white !important;
+      font-weight: 700 !important;
+      text-align: left !important;
+    }
+
+    .styled-table th {
+      background: #244e92 !important;
+      color: white !important;
+    }
+  </style>
 </head>
 <body>
 
@@ -14,12 +34,17 @@
   </div>
 
   <!-- Contenu principal -->
-  <div class="main">
+  <main class="main">
     <!-- Header -->
-    <div id="headerContainer"></div>
+    <header id="headerContainer"></header>
 
-    <div class="container">
-      <h1>Gestion des candidatures - Recrutement RH</h1>
+    <main class="app-container">
+      <header class="app-header">
+        <h1>Gestion des candidatures - Recrutement RH</h1>
+        <div class="actions">
+          <!-- Actions si nécessaire -->
+        </div>
+      </header>
 
       <!-- Bouton -->
       <div style="display: flex; justify-content: flex-end; margin-bottom: 20px;">
@@ -55,25 +80,27 @@
       <input type="search" id="searchInput" placeholder="Rechercher un candidat..." />
 
       <!-- Tableau -->
-      <table class="candidates-table">
-        <thead>
-          <tr>
-            <th>Nom</th>
-            <th>Poste</th>
-            <th>Téléphone</th>
-            <th>CV</th>
-            <th>Statut</th>
+      <div class="table-wrapper">
+        <table class="styled-table">
+          <thead>
+            <tr>
+              <th>Nom</th>
+              <th>Poste</th>
+              <th>Téléphone</th>
+              <th>CV</th>
+              <th>Statut</th>
             <th>Date Candidature</th>
-            <th>Date Entrée</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody id="candidatesTableBody">
-          <!-- Contenu dynamique -->
-        </tbody>
-      </table>
-    </div>
-  </div>
+              <th>Date Entrée</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="candidatesTableBody">
+            <!-- Contenu dynamique -->
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </main>
 
   <!-- Injections dynamiques -->
   <script>
