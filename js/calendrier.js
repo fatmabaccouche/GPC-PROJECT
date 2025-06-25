@@ -7,30 +7,64 @@ const deleteButton = document.getElementById("deleteEvent");
 const closeButton = document.querySelector(".close");
 
 const currentYear = new Date().getFullYear();
-const monthNames = ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"];
+const monthNames = [
+  "Janvier", "Février", "Mars", "Avril", "Mai", "Juin",
+  "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"
+];
 const weekdays = ["Dim", "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam"];
-const events = JSON.parse(localStorage.getItem("calendarEvents") || "{}");
+
+let events = {}; // indexé par date, chaque date = tableau d'événements
 let activeDate = "";
 
+// 🔁 Récupération des événements depuis le backend
+fetch('../php/get_events.php')
+  .then(res => res.json())
+  .then(data => {
+    if (data.success) {
+      // Transformation : tableau d’objets => objet indexé par date avec tableau d’événements
+      data.events.forEach(event => {
+        if (!events[event.date]) {
+          events[event.date] = [];
+        }
+        events[event.date].push(event);
+      });
+      console.log("Événements indexés par date :", events);
+      generateCalendar();
+    } else {
+      console.error("Erreur dans la réponse du serveur");
+    }
+  })
+  .catch(error => console.error("Erreur fetch :", error));
+
+// 💾 Sauvegarde des événements manuels (optionnel/localStorage)
 function saveEvents() {
   localStorage.setItem("calendarEvents", JSON.stringify(events));
 }
 
+// 🪟 Ouvre le modal de l’événement manuel
 function openModal(dateStr, dayDiv) {
   activeDate = dateStr;
   modalDate.textContent = `Événement pour le ${dateStr}`;
-  eventText.value = events[dateStr] || "";
+
+  // Si plusieurs événements, concatène les titres dans la zone texte
+  if (events[dateStr]) {
+    eventText.value = events[dateStr].map(e => e.title).join("\n");
+  } else {
+    eventText.value = "";
+  }
+
   modal.style.display = "block";
 
   saveButton.onclick = () => {
     const note = eventText.value.trim();
     if (note !== "") {
-      events[dateStr] = note;
-      dayDiv.classList.add("event-day");
+      // Remplace tous les événements du jour par un seul "autre"
+      events[dateStr] = [{ type: "other", title: note }];
+      dayDiv.classList.add("event-day", "event-other");
       dayDiv.title = note;
     } else {
       delete events[dateStr];
-      dayDiv.classList.remove("event-day");
+      dayDiv.classList.remove("event-day", "event-other");
       dayDiv.removeAttribute("title");
     }
     saveEvents();
@@ -39,23 +73,19 @@ function openModal(dateStr, dayDiv) {
 
   deleteButton.onclick = () => {
     delete events[dateStr];
-    dayDiv.classList.remove("event-day");
+    dayDiv.classList.remove("event-day", "event-other");
     dayDiv.removeAttribute("title");
     saveEvents();
     modal.style.display = "none";
   };
 }
 
-closeButton.onclick = () => {
-  modal.style.display = "none";
-};
-
+closeButton.onclick = () => { modal.style.display = "none"; };
 window.onclick = (e) => {
-  if (e.target === modal) {
-    modal.style.display = "none";
-  }
+  if (e.target === modal) modal.style.display = "none";
 };
 
+// 📅 Crée un mois entier
 function createMonth(year, month) {
   const date = new Date(year, month, 1);
   const daysInMonth = new Date(year, month + 1, 0).getDate();
@@ -80,6 +110,7 @@ function createMonth(year, month) {
   const daysDiv = document.createElement("div");
   daysDiv.className = "days";
 
+  // Espacement du premier jour
   for (let i = 0; i < firstDay; i++) {
     daysDiv.appendChild(document.createElement("div"));
   }
@@ -87,11 +118,16 @@ function createMonth(year, month) {
   for (let day = 1; day <= daysInMonth; day++) {
     const dayDiv = document.createElement("div");
     dayDiv.textContent = day;
+
     const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
 
     if (events[dateStr]) {
+      // Affiche la liste des titres concaténés dans le tooltip
+      const titles = events[dateStr].map(e => e.title).join(", ");
       dayDiv.classList.add("event-day");
-      dayDiv.title = events[dateStr];
+      // Si plusieurs types, on peut prendre le premier pour la classe CSS (à améliorer si besoin)
+      dayDiv.classList.add(`event-${events[dateStr][0].type}`);
+      dayDiv.title = titles;
     }
 
     dayDiv.addEventListener("click", () => openModal(dateStr, dayDiv));
@@ -102,8 +138,11 @@ function createMonth(year, month) {
   return monthDiv;
 }
 
-// Générer tous les mois
-for (let month = 0; month < 12; month++) {
-  const monthEl = createMonth(currentYear, month);
-  calendarContainer.appendChild(monthEl);
+// 📆 Génère les 12 mois de l’année
+function generateCalendar() {
+  calendarContainer.innerHTML = '';
+  for (let month = 0; month < 12; month++) {
+    const monthEl = createMonth(currentYear, month);
+    calendarContainer.appendChild(monthEl);
+  }
 }
