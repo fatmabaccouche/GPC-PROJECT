@@ -38,7 +38,7 @@
     <!-- Header -->
     <header id="headerContainer"></header>
 
-    <main class="app-container">
+    <div class="app-container">
       <header class="app-header">
         <h1>Gestion des candidatures - Recrutement RH</h1>
         <div class="actions">
@@ -99,7 +99,7 @@
           </tbody>
         </table>
       </div>
-    </main>
+    </div>
   </main>
 
   <!-- Injections dynamiques -->

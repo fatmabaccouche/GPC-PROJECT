@@ -17,10 +17,10 @@
   </div>
 
   <!-- Contenu principal -->
-  <main class="main">
+  <main class="main-content">
     <header id="headerContainer"></header>
 
-    <main class="app-container">
+    <div class="app-container">
       <header class="app-header">
         <h1>Indicateurs RH</h1>
         <div class="actions">
@@ -60,7 +60,7 @@
 
       <button id="exportPdfBtn">Exporter en PDF</button>
     </div>
-    </main>
+    </div>
   </main>
 
   <!-- Chargement dynamique de la sidebar et header -->

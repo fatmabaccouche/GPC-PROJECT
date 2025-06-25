@@ -58,16 +58,19 @@ try {
     <div id="sidebarContainer"></div>
   </aside>
 
-  
+
   <main class="main">
     <!-- Header -->
     <header id="headerContainer"></header>
 
-<main class="app-container">
-  <header class="app-header">
-    <h1>Gestion des employés</h1>
-
-    </div>
+    <div class="app-container">
+      <header class="app-header">
+        <h1>Gestion des employés</h1>
+        <div class="actions">
+          <input type="text" id="filterInput" placeholder="Rechercher un employé...">
+          <button id="addEmployeeBtn" class="btn-primary">+ Ajouter un employé</button>
+        </div>
+      </header>
   </header>
 
   <div class="info-message">
@@ -213,8 +216,8 @@ try {
       });
   </script>
 
-
-
+    </div>
+  </main>
 
 <script src="../js/sidebar.js"></script>
 <script src="../js/employee.js"></script>
