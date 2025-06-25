@@ -12,14 +12,17 @@ body {
   background-color: #f5f7fa;
   color: #333;
   line-height: 1.6;
+  display: flex;
+  min-height: 100vh;
+  margin: 0;
 }
 
-/* Layout principal */
+/* Layout principal - Aligné comme les autres pages */
 .main {
-  position: relative;
-  left: 18%;
-  width: 75%;
+  flex: 1;
+  margin-left: 250px;
   padding: 20px;
+  background: #f5f7fa;
 }
 
 #headerContainer {

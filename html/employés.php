@@ -58,23 +58,19 @@ try {
     <div id="sidebarContainer"></div>
   </aside>
 
-  
+
   <main class="main">
     <!-- Header -->
     <header id="headerContainer"></header>
 
-<main class="app-container">
-  <header class="app-header">
-    <h1>Gestion des employés</h1>
-    <div class="actions">
-<<<<<<< HEAD
-      <button id="addEmployeeBtn" class="btn-primary">+ Ajouter un employé</button>
-=======
-      <input type="text" id="filterInput" placeholder="Rechercher un employé...">
-      <button id="addEmployeeBtn" class="btn-primary">Ajouter un employé</button>
->>>>>>> 794efb29914f7b8ce458a4839d4b21c71b943693
-    </div>
-  </header>
+    <div class="app-container">
+      <header class="app-header">
+        <h1>Gestion des employés</h1>
+        <div class="actions">
+          <input type="text" id="filterInput" placeholder="Rechercher un employé...">
+          <button id="addEmployeeBtn" class="btn-primary">+ Ajouter un employé</button>
+        </div>
+      </header>
 
   <div class="info-message">
     <p><i class="fas fa-info-circle"></i> Le tableau ci-dessous présente les informations essentielles. Cliquez sur un employé pour voir toutes ses informations détaillées.</p>
@@ -219,8 +215,8 @@ try {
       });
   </script>
 
-
-
+    </div>
+  </main>
 
 <script src="../js/sidebar.js"></script>
 <script src="../js/employee.js"></script>

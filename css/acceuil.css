@@ -1,20 +1,18 @@
 /* Conteneur principal */
 body {
-  width: 85%;
   margin: 0;
   font-family: 'Inter', sans-serif;
   display: flex;
   min-height: 100vh;
+  background: #f7f9fc;
 }
 
-/* Main content */
+/* Main content - Aligné comme les autres pages */
 .main {
-  position: relative;
-  left: 18%;
-  width: 40%;
-  margin: 0 auto;
   flex: 1;
+  margin-left: 250px;
   padding: 20px;
+  background: #f7f9fc;
 }
 
 /* Info panel */
