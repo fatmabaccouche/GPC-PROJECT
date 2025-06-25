@@ -24,10 +24,13 @@ try {
 
 
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Accueil RH - GPC</title>
+<<<<<<< HEAD
   <link rel="stylesheet" href="../css/acceuil.css?v=<?= time() ?>" />
   <link rel="stylesheet" href="../css/sidebar.css" />
   <style>
@@ -41,6 +44,14 @@ try {
       box-shadow: 0 8px 20px rgba(36, 78, 146, 0.4) !important;
     }
   </style>
+=======
+  <link rel="stylesheet" href="../css/responsive-base.css" />
+  <link rel="stylesheet" href="../css/acceuil.css" />
+  <link rel="stylesheet" href="../css/sidebar.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+>>>>>>> 794efb29914f7b8ce458a4839d4b21c71b943693
 </head>
 <body>
 

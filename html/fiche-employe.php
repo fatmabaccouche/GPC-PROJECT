@@ -71,6 +71,7 @@ function afficher($champ, $defaut = "Non renseigné") {
             <?php
               $fields = [
                 'sexe' => 'Sexe',
+                'date_naissance' => 'Date de naissance',
                 'cin' => 'CIN',
                 'nationalite' => 'Nationalité',
                 'telephone' => 'Téléphone',

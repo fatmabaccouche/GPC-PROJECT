@@ -22,6 +22,11 @@ try {
     // Calcul du taux de turnover
     $turnover = ($total > 0) ? round(($quitte / $total) * 100, 2) : 0;
 
+    // Ajouter des logs pour le débogage
+    error_log("Total employés: $total");
+    error_log("Employés ayant quitté: $quitte");
+    error_log("Taux de turnover calculé: $turnover");
+
     echo json_encode([
         'success' => true,
         'total' => $total,
@@ -29,8 +34,10 @@ try {
         'turnover' => $turnover
     ]);
 } catch (PDOException $e) {
+    error_log("Erreur PDO: " . $e->getMessage());
     echo json_encode([
         'success' => false,
         'message' => 'Erreur BDD : ' . $e->getMessage()
     ]);
 }
+?>

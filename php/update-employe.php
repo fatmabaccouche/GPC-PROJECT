@@ -10,6 +10,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $type_contrat = $_POST['type_contrat'] ?? '';
     $historique_postes = $_POST['historique_postes'] ?? '';
     $sexe = $_POST['sexe'] ?? '';
+    $date_naissance = $_POST['date_naissance'] ?? '';
     $cin = $_POST['cin'] ?? '';
     $nationalite = $_POST['nationalite'] ?? '';
     $telephone = $_POST['telephone'] ?? '';
@@ -41,6 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     type_contrat = :type_contrat,
                     historique_postes = :historique_postes,
                     sexe = :sexe,
+                    date_naissance = :date_naissance,
                     cin = :cin,
                     nationalite = :nationalite,
                     telephone = :telephone,
@@ -61,6 +63,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt->bindParam(':type_contrat', $type_contrat);
         $stmt->bindParam(':historique_postes', $historique_postes);
         $stmt->bindParam(':sexe', $sexe);
+        $stmt->bindParam(':date_naissance', $date_naissance);
         $stmt->bindParam(':cin', $cin);
         $stmt->bindParam(':nationalite', $nationalite);
         $stmt->bindParam(':telephone', $telephone);
