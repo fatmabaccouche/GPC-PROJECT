@@ -9,10 +9,117 @@ body {
   padding: 20px;
   color: #333;
 }
+
+/* Style de tableau identique aux employés */
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.styled-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  min-width: 700px;
+}
+
+.styled-table thead tr {
+  background: #244e92 !important;
+  color: white !important;
+  text-align: left !important;
+  font-weight: 700 !important;
+}
+
+.styled-table th {
+  background: #244e92 !important;
+  color: white !important;
+  font-weight: 700 !important;
+}
+
+.styled-table th,
+.styled-table td {
+  padding: 12px 18px !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  vertical-align: middle !important;
+}
+
+/* Style spécifique pour les en-têtes - Couleur identique au bouton */
+.styled-table thead th {
+  background: #244e92 !important;
+  color: white !important;
+  font-weight: 700 !important;
+  text-align: left !important;
+}
+
+.styled-table tbody tr {
+  transition: background-color 0.25s ease;
+}
+
+.styled-table tbody tr:hover {
+  background-color: #f0f4ff;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.15);
+  transition: transform 0.2s ease;
+}
+
+.avatar:hover {
+  transform: scale(1.1);
+}
+
+/* Responsive design pour tableau */
+@media (max-width: 768px) {
+  .styled-table {
+    font-size: 0.85rem;
+    min-width: unset;
+  }
+
+  .styled-table thead {
+    display: none;
+  }
+
+  .styled-table,
+  .styled-table tbody,
+  .styled-table tr,
+  .styled-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .styled-table tr {
+    margin-bottom: 20px;
+    border-bottom: 2px solid #e2e8f0;
+  }
+
+  .styled-table td {
+    text-align: right;
+    padding-left: 50%;
+    position: relative;
+  }
+
+  .styled-table td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 15px;
+    width: 45%;
+    text-align: left;
+    font-weight: bold;
+    color: #555;
+  }
+
+  .avatar {
+    width: 35px;
+    height: 35px;
+  }
+}
 h1 {
   text-align: center;
   margin-bottom: 25px;
-  color: #1b3b6f;
+  color: #244e92;
 }
 .container {
   position: relative;
@@ -40,20 +147,24 @@ form input, form select, form button {
 }
 form input:focus, form select:focus {
   outline: none;
-  border-color: #1b3b6f;
-  box-shadow: 0 0 8px rgba(27,59,111,0.4);
+  border-color: #244e92;
+  box-shadow: 0 0 8px rgba(36,78,146,0.4);
 }
 form button {
-  background: #1b3b6f;
+  background: #244e92;
   color: white;
   border: none;
   cursor: pointer;
   font-weight: 600;
   grid-column: span 1;
   transition: background-color 0.3s ease;
+  border-radius: 25px;
+  padding: 11px 25px;
+  box-shadow: 0 4px 8px rgba(59,130,246,0.3);
 }
 form button:hover {
-  background: #16325a;
+  background: #173d8e;
+  box-shadow: 0 6px 15px rgba(37,99,235,0.4);
 }
 #searchInput {
   width: 100%;
@@ -66,50 +177,15 @@ form button:hover {
 }
 #searchInput:focus {
   outline: none;
-  border-color: #1b3b6f;
-  box-shadow: 0 0 8px rgba(27,59,111,0.4);
-}
-/* Styles pour le tableau des candidats */
-.candidates-table {
-  width: 100%;
-  border-collapse: collapse;
-  background-color: white;
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-  margin-top: 20px;
+  border-color: #244e92;
+  box-shadow: 0 0 8px rgba(36,78,146,0.4);
 }
 
-.candidates-table th,
-.candidates-table td {
-  padding: 12px 16px;
-  text-align: center;
-  border-bottom: 1px solid #eee;
-}
-
-.candidates-table th {
-  background-color: #f0f2f5;
-  font-weight: 600;
-  color: #1b3b6f;
-}
-
-.candidates-table tr:hover {
-  background-color: #f9f9f9;
-}
-
-
-/* Responsive pour le tableau */
-@media screen and (max-width: 768px) {
-  .candidates-table {
-    display: block;
-    overflow-x: auto;
-    white-space: nowrap;
-  }
 }
 
 /* Style pour les boutons dans le tableau */
-.candidates-table .btn-primary,
-.candidates-table .delete-btn {
+.styled-table .btn-primary,
+.styled-table .delete-btn {
   display: inline-block;
   padding: 6px 12px;
   border-radius: 4px;
@@ -120,7 +196,7 @@ form button:hover {
 }
 
 /* Style pour le select de statut */
-.candidates-table .status-select {
+.styled-table .status-select {
   width: 100%;
   padding: 6px;
   border-radius: 4px;
@@ -130,13 +206,50 @@ form button:hover {
 }
 
 /* Style pour la colonne d'actions */
-.candidates-table .actions-column {
+.styled-table .actions-column {
   width: 120px;
 }
 
 /* Style pour la colonne de statut */
-.candidates-table .status-column {
+.styled-table .status-column {
   width: 120px;
+}
+
+/* Boutons harmonisés - Style identique aux autres pages */
+.btn-primary {
+  background: #244e92 !important;
+  color: white !important;
+  border: none !important;
+  padding: 11px 25px !important;
+  border-radius: 25px !important;
+  cursor: pointer !important;
+  font-weight: 600 !important;
+  font-size: 1rem !important;
+  box-shadow: 0 4px 8px rgba(59,130,246,0.3) !important;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease !important;
+  text-decoration: none !important;
+  display: inline-block !important;
+}
+
+.btn-primary:hover {
+  background: #173d8e !important;
+  box-shadow: 0 6px 15px rgba(37,99,235,0.4) !important;
+}
+
+.btn-secondary {
+  background: #e0e7ff !important;
+  color: #000 !important;
+  border: none !important;
+  padding: 10px 22px !important;
+  border-radius: 25px !important;
+  cursor: pointer !important;
+  font-weight: 600 !important;
+  font-size: 1rem !important;
+  transition: background-color 0.2s ease !important;
+}
+
+.btn-secondary:hover {
+  background: #c7d2fe !important;
 }
 /* Modale */
 .modal {

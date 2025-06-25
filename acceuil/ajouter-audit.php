@@ -5,12 +5,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
         $titre = $_POST['titre'] ?? '';
         $description = $_POST['description'] ?? '';
-        $statut = $_POST['statut'] ?? 'conforme';
+        $date_audit = $_POST['date_audit'] ?? '';
+        $date_echeance = $_POST['date_echeance'] ?? '';
+        $statut = $_POST['statut'] ?? 'Planifié';
         $details = $_POST['details'] ?? '';
 
         // Validation des données
         if (empty($titre)) {
             throw new Exception("Le titre est requis");
+        }
+
+        if (empty($date_audit)) {
+            throw new Exception("La date de l'audit est requise");
+        }
+
+        if (empty($date_echeance)) {
+            throw new Exception("La date d'échéance est requise");
         }
 
         // Si les détails sont vides, on met un JSON vide par défaut
@@ -26,8 +36,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         // Insertion dans la base de données
-        $stmt = $pdo->prepare("INSERT INTO audits (titre, description, statut, details) VALUES (?, ?, ?, ?)");
-        $stmt->execute([$titre, $description, $statut, $details]);
+        $stmt = $pdo->prepare("INSERT INTO audits (titre, description, date_audit, date_echeance, statut, details) VALUES (?, ?, ?, ?, ?, ?)");
+        $stmt->execute([$titre, $description, $date_audit, $date_echeance, $statut, $details]);
 
         // Redirection vers la page audit
         header("Location: audit.php");

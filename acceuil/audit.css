@@ -273,8 +273,11 @@ ul {
   border-radius: 12px;
   padding: 30px;
   width: 90%;
-  max-width: 500px;
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  margin: 20px;
 }
 
 .modal-content h2 {
@@ -297,11 +300,13 @@ ul {
 .modal-content textarea,
 .modal-content select {
   width: 100%;
-  padding: 10px;
+  padding: 12px;
   margin-bottom: 15px;
   border: 1px solid #d1d5db;
   border-radius: 6px;
   font-size: 14px;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease;
 }
 
 .modal-content input:focus,
@@ -312,11 +317,89 @@ ul {
   box-shadow: 0 0 5px rgba(59,130,246,0.5);
 }
 
+/* Disposition en grille pour les champs de date */
+.date-fields-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.date-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.date-field label {
+  margin-bottom: 5px;
+}
+
+.date-field input {
+  margin-bottom: 0;
+}
+
+/* Disposition en 2 colonnes pour le formulaire complet */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.form-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-full-width {
+  grid-column: 1 / -1;
+}
+
+.form-grid .modal-content label {
+  margin-bottom: 5px;
+  margin-top: 0;
+}
+
+.form-grid .modal-content input,
+.form-grid .modal-content textarea,
+.form-grid .modal-content select {
+  margin-bottom: 15px;
+}
+
+/* Disposition en 2 colonnes pour le formulaire complet */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.form-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-full-width {
+  grid-column: 1 / -1;
+}
+
+.form-grid .modal-content label {
+  margin-bottom: 5px;
+  margin-top: 0;
+}
+
+.form-grid .modal-content input,
+.form-grid .modal-content textarea,
+.form-grid .modal-content select {
+  margin-bottom: 15px;
+}
+
 .modal-actions {
   display: flex;
   gap: 10px;
   justify-content: flex-end;
   margin-top: 20px;
+  flex-wrap: wrap;
 }
 
 /* Actions des cartes */
@@ -425,7 +508,170 @@ ul {
   .modal-content {
     width: 95%;
     padding: 20px;
+    margin: 10px;
+    max-height: 95vh;
   }
+
+  .modal-content h2 {
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+  }
+
+  .form-grid {
+    display: block;
+  }
+
+  .date-fields-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .modal-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .modal-actions button {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+  }
+}
+
+/* === Responsive pour tablettes === */
+@media (max-width: 899px) and (min-width: 769px) {
+  .modal-content {
+    width: 85%;
+    max-width: 650px;
+  }
+
+  .form-grid {
+    display: block;
+  }
+
+  .date-fields-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+  }
+
+  .modal-content input,
+  .modal-content textarea,
+  .modal-content select {
+    padding: 14px;
+    font-size: 15px;
+  }
+}
+
+/* === Responsive pour très petits écrans === */
+@media (max-width: 480px) {
+  .modal-overlay {
+    padding: 5px;
+  }
+
+  .modal-content {
+    width: 98%;
+    padding: 15px;
+    margin: 5px;
+    border-radius: 8px;
+  }
+
+  .modal-content h2 {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+  }
+
+  .form-grid {
+    display: block;
+  }
+
+  .modal-content input,
+  .modal-content textarea,
+  .modal-content select {
+    padding: 14px;
+    font-size: 16px; /* Évite le zoom sur iOS */
+    margin-bottom: 12px;
+  }
+
+  .modal-content label {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .modal-content small {
+    font-size: 12px;
+  }
+
+  .modal-actions button {
+    padding: 14px;
+    font-size: 16px;
+    border-radius: 8px;
+  }
+}
+
+/* === Responsive pour grands écrans === */
+@media (min-width: 1200px) {
+  .modal-content {
+    max-width: 900px;
+    padding: 40px;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+
+  .date-fields-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .modal-content input,
+  .modal-content textarea,
+  .modal-content select {
+    padding: 14px;
+    font-size: 15px;
+  }
+
+  .modal-content h2 {
+    font-size: 1.6rem;
+    margin-bottom: 25px;
+  }
+}
+
+/* === Responsive pour écrans moyens-larges === */
+@media (min-width: 900px) and (max-width: 1199px) {
+  .modal-content {
+    max-width: 800px;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+  }
+
+  .date-fields-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+}
+
+/* === Amélioration de l'accessibilité === */
+.modal-content input:focus,
+.modal-content textarea:focus,
+.modal-content select:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.modal-content input:invalid {
+  border-color: #ef4444;
+}
+
+.modal-content input:invalid:focus {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
 }
 
 /* === Classes pour écran et impression === */

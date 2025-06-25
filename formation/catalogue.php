@@ -46,6 +46,27 @@ $formations = $pdo->query("SELECT * FROM formations ORDER BY date_debut DESC")->
       border-radius: 8px;
       border: 1px solid #ccc;
     }
+
+    /* Style forcé pour les boutons */
+    .btn-primary {
+      background: #244e92 !important;
+      color: white !important;
+      border: none !important;
+      padding: 11px 25px !important;
+      border-radius: 25px !important;
+      cursor: pointer !important;
+      font-weight: 600 !important;
+      font-size: 1rem !important;
+      box-shadow: 0 4px 8px rgba(59,130,246,0.3) !important;
+      transition: background-color 0.3s ease, box-shadow 0.3s ease !important;
+      text-decoration: none !important;
+      display: inline-block !important;
+    }
+
+    .btn-primary:hover {
+      background: #173d8e !important;
+      box-shadow: 0 6px 15px rgba(37,99,235,0.4) !important;
+    }
     .form-container button {
       padding: 10px 20px;
       background-color: #183b6b;
@@ -66,22 +87,38 @@ $formations = $pdo->query("SELECT * FROM formations ORDER BY date_debut DESC")->
       border-radius: 8px;
       border: 1px solid #ccc;
     }
+    /* Style de tableau identique aux employés */
+    .table-wrapper {
+      overflow-x: auto;
+    }
+
     table {
       width: 100%;
       border-collapse: collapse;
-      background-color: white;
-      border-radius: 10px;
-      overflow: hidden;
+      font-size: 0.95rem;
+      min-width: 700px;
     }
-    th, td {
-      padding: 1rem;
-      border-bottom: 1px solid #ddd;
+
+    table thead tr {
+      background: linear-gradient(90deg, #1b3b6f, #0e2659);
+      color: white;
       text-align: left;
+      font-weight: 700;
+    }
+
+    table th,
+    table td {
+      padding: 12px 18px;
+      border-bottom: 1px solid #e2e8f0;
       vertical-align: middle;
     }
-    th {
-      background-color: #183b6b;
-      color: white;
+
+    table tbody tr {
+      transition: background-color 0.25s ease;
+    }
+
+    table tbody tr:hover {
+      background-color: #f0f4ff;
     }
     select {
       padding: 6px 10px;
@@ -103,7 +140,7 @@ $formations = $pdo->query("SELECT * FROM formations ORDER BY date_debut DESC")->
 
   <h1>Catalogue des Formations</h1>
 
-<button id="btnAjouterFormation" style="margin-bottom: 1rem; padding: 10px 20px; background-color: #183b6b; color: white; border: none; border-radius: 8px; cursor: pointer; float: right;">
+<button id="btnAjouterFormation" class="btn-primary" style="margin-bottom: 1rem; float: right;">
   + Ajouter une formation
 </button>
 
@@ -112,6 +149,7 @@ $formations = $pdo->query("SELECT * FROM formations ORDER BY date_debut DESC")->
     <input type="text" id="recherche" placeholder="Rechercher une formation..." oninput="rechercherFormation()" />
   </div>
 
+  <div class="table-wrapper">
   <table>
     <thead>
       <tr>
@@ -145,6 +183,7 @@ $formations = $pdo->query("SELECT * FROM formations ORDER BY date_debut DESC")->
     <?php endforeach; ?>
   </tbody>
   </table>
+  </div>
   <script src="../js/catalogue.js"></script>
   <script src="../js/sidebar.js"></script>
 

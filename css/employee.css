@@ -79,19 +79,47 @@ body {
   box-shadow: 0 0 5px rgba(59,130,246,0.5);
 }
 
+/* Boutons modernes - Style identique à audit */
 .btn-primary {
-  background-color: #244e92;
+  background: #244e92;
   color: white;
   border: none;
-  padding: 6px 10px;
-  border-radius: 1px;
-  font-size: 9px;
+  padding: 11px 25px;
+  border-radius: 25px;
   cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  box-shadow: 0 4px 8px rgba(59,130,246,0.3);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .btn-primary:hover {
   background: #173d8e;
   box-shadow: 0 6px 15px rgba(37,99,235,0.4);
+}
+
+.btn-secondary {
+  background: #e0e7ff;
+  color: #000;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: background-color 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background: #c7d2fe;
+}
+
+/* Icônes dans les boutons */
+.btn-icon {
+  width: 20px;
+  height: 20px;
+  margin-right: 8px;
+  vertical-align: middle;
 }
 
 .table-wrapper {

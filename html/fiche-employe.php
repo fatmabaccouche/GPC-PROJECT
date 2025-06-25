@@ -41,6 +41,13 @@ function afficher($champ, $defaut = "Non renseigné") {
     <header id="headerContainer"></header>
 
     <main class="app-container">
+      <header class="app-header">
+        <h1>Fiche Employé</h1>
+        <div class="actions">
+          <!-- Actions si nécessaire -->
+        </div>
+      </header>
+
       <form method="POST" action="../php/update-employe.php" enctype="multipart/form-data" id="editForm">
         <div class="employee-card">
           <div class="left-section">

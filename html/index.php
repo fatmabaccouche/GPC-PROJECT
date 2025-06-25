@@ -30,12 +30,28 @@ try {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Accueil RH - GPC</title>
+
+  <link rel="stylesheet" href="../css/acceuil.css?v=<?= time() ?>" />
+  <link rel="stylesheet" href="../css/sidebar.css" />
+  <style>
+    /* Force la nouvelle couleur des cartes info */
+    .info-card {
+      background: linear-gradient(135deg, #244e92, #173d8e) !important;
+      box-shadow: 0 5px 15px rgba(36, 78, 146, 0.3) !important;
+    }
+    .info-card:hover {
+      background: linear-gradient(135deg, #173d8e, #244e92) !important;
+      box-shadow: 0 8px 20px rgba(36, 78, 146, 0.4) !important;
+    }
+  </style>
+
   <link rel="stylesheet" href="../css/responsive-base.css" />
   <link rel="stylesheet" href="../css/acceuil.css" />
   <link rel="stylesheet" href="../css/sidebar.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
 </head>
 <body>
 
@@ -44,13 +60,13 @@ try {
     <div id="sidebarContainer"></div>
   </aside>
 
-  
+
   <main class="main">
     <!-- Header -->
     <header id="headerContainer"></header>
 
     <!-- Informations RH -->
-   
+
     <section class="info-panel">
     <div class="info-card">
       <h2>+<?php echo $totalEmployes; ?></h2>
@@ -69,46 +85,41 @@ try {
 
     <!-- Cartes RH -->
     <section class="cards">
-      <div class="card">
-        <img src="https://cdn-icons-png.flaticon.com/128/5427/5427105.png" alt="Dashboard" />
+      <div class="card" id="auditCard" style="cursor:pointer;" onclick="window.location.href='../acceuil/audit.php';">
+        <img src="https://cdn-icons-png.flaticon.com/128/4308/4308079.png" alt="Audit & Conformité" />
         <h3>Audit & Conformité RH</h3>
         <p>Suivi des documents, normes internes et obligations légales.</p>
       </div>
-      <div class="card">
-        <img src="https://cdn-icons-png.flaticon.com/128/5788/5788570.png" alt="Chiffres RH" />
+      <div class="card" id="documentsCard" style="cursor:pointer;" onclick="window.location.href='../acceuil/documents.php'">
+        <img src="https://cdn-icons-png.flaticon.com/128/5442/5442020.png" alt="Documents & Procédures RH" />
         <h3>Documents & Procédures RH</h3>
-        <p>Accès rapide aux documents et procédures internes RH</p>
+        <p>Accès rapide aux documents et procédures internes.</p>
       </div>
 
-      <div class="card" id="prioritesCard" style="cursor:pointer;">
-
-        <img src="https://cdn-icons-png.flaticon.com/128/13132/13132480.png" alt="Priorités RH" />
+      <div class="card" id="prioritesCard" style="cursor:pointer;" onclick="window.location.href='priorite.php';">
+        <img src="https://cdn-icons-png.flaticon.com/128/4014/4014663.png" alt="Priorités RH" />
         <h3>Priorités du jour</h3>
         <p>Tâches urgentes et suivi quotidien</p>
       </div>
-      <div class="card">
-        <img src="https://cdn-icons-png.flaticon.com/128/566/566958.png" alt="">
+      <div class="card" id="objectifCard" style="cursor:pointer;">
+        <img src="https://cdn-icons-png.flaticon.com/128/3135/3135715.png" alt="Culture et valeurs">
 
-        <h3>Objectifs de la Semaine</h3>
-        <p>Suivi stratégique des priorités hebdomadaires</p>
+        <h3>Culture et Valeurs</h3>
+        <p>Valeurs d'entreprise et culture organisationnelle</p>
       </div>
 
 
-  <!-- Événements à Venir & Activités Récentes -->
+  <!-- Tendances RH -->
 
-      <div class="card">
-        <img src="https://cdn-icons-png.flaticon.com/128/8772/8772221.png" alt="">
-        <h3>Événements à Venir</h3>
-        <p>Agenda prévisionnel des événements RH à ne pas manquer</p>
+      <div class="card" id="tendancesCard" style="cursor: pointer;">
+        <img src="https://cdn-icons-png.flaticon.com/128/7966/7966941.png" alt="">
+        <h3>Tendance RH</h3>
+        <p>Dernières tendances et innovations dans le domaine des ressources humaines</p>
       </div>
 
-      <div class="card">
-        <img src="https://cdn-icons-png.flaticon.com/128/5738/5738543.png" alt="">
-        <h3>Activités Récentes</h3>
-        <p>Récapitulatif des dernières actions RH et initiatives internes.</p>
-      </div>
+
     </section>
-
+    </div>
   </main>
 
 
@@ -141,5 +152,37 @@ try {
 
   <script src="../js/acceuil.js"></script>
   <script src="../js/sidebar.js"></script>
+  <script>
+    // Gestion de la sidebar mobile
+    const menuBtn = document.getElementById('menuBtn');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+
+    if (menuBtn && sidebar && overlay) {
+      menuBtn.addEventListener('click', () => {
+        sidebar.classList.toggle('open');
+        overlay.classList.toggle('active');
+      });
+
+      overlay.addEventListener('click', () => {
+        sidebar.classList.remove('open');
+        overlay.classList.remove('active');
+      });
+    }
+  </script>
+  <script>
+    // Test de connectivité pour priorite.php
+    fetch('priorite.php', { method: 'HEAD' })
+      .then(response => {
+        if (response.ok) {
+          console.log('✅ priorite.php est accessible');
+        } else {
+          console.warn('⚠️ priorite.php retourne une erreur:', response.status);
+        }
+      })
+      .catch(error => {
+        console.error('❌ Erreur d\'accès à priorite.php:', error);
+      });
+  </script>
 </body>
 </html>
