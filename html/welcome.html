@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bienvenue - GPC RH</title>
+    <style>
+        /* Ton CSS reste identique */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1f39a8 0%, #2579cc 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        .welcome-container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 60px 40px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            width: 700px;
+            position: relative;
+            animation: slideIn 0.8s ease-out;
+        }
+        .login-form {
+            margin-top: 30px;
+        }
+        .input-group {
+            margin-bottom: 20px;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e0e6ed;
+            border-radius: 25px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.8);
+            outline: none;
+        }
+        .input-group input:focus {
+            border-color: #1933a8;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+            background: rgba(255, 255, 255, 1);
+        }
+        .input-group input::placeholder {
+            color: #9ca3af;
+        }
+        .signup-link {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e6ed;
+        }
+        .signup-link p {
+            color: #6b7280;
+            font-size: 14px;
+            margin: 0;
+        }
+        .signup-link a {
+            color: #3e5ce1;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .signup-link a:hover {
+            color: #5197c8;
+            text-decoration: underline;
+        }
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .logo-container {
+            margin-bottom: 30px;
+            animation: logoFloat 3s ease-in-out infinite;
+        }
+        @keyframes logoFloat {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        .logo {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(74, 144, 226, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        .logo::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: shine 2s infinite;
+        }
+        @keyframes shine {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+        .logo-text {
+            font-size: 32px;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            z-index: 1;
+            position: relative;
+        }
+        .welcome-title {
+            font-size: 28px;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        .welcome-subtitle {
+            font-size: 16px;
+            color: #7f8c8d;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+        .access-button {
+            background: linear-gradient(45deg, #374a9e, #1e41bf);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .access-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(102, 126, 234, 0.4);
+            background: linear-gradient(45deg, #1231ad, #387bc3);
+        }
+        .decorative-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: float 6s ease-in-out infinite;
+        }
+        .circle:nth-child(1) {
+            width: 60px;
+            height: 60px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        .circle:nth-child(2) {
+            width: 40px;
+            height: 40px;
+            top: 20%;
+            right: 15%;
+            animation-delay: 2s;
+        }
+        .circle:nth-child(3) {
+            width: 80px;
+            height: 80px;
+            bottom: 15%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+                opacity: 0.7;
+            }
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+                opacity: 0.3;
+            }
+        }
+        @media (max-width: 768px) {
+            .welcome-container {
+                padding: 40px 30px;
+                margin: 20px;
+            }
+            .logo {
+                width: 100px;
+                height: 100px;
+            }
+            .logo-text {
+                font-size: 28px;
+            }
+            .welcome-title {
+                font-size: 24px;
+            }
+            .access-button {
+                padding: 12px 30px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="decorative-elements">
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+    </div>
+
+    <div class="welcome-container">
+        <div class="logo-container">
+            <div class="logo">
+                <img src="../assets/img/gpc.png" alt="Logo GPC" />
+            </div>
+        </div>
+
+        <h1 class="welcome-title">Bienvenue dans votre espace RH</h1>
+        <p class="welcome-subtitle">
+            Gérez efficacement vos ressources humaines avec notre plateforme intégrée.<br />
+            Accédez à tous vos outils de gestion du personnel en un seul endroit.
+        </p>
+
+        <form class="login-form" onsubmit="accessPortal(event)">
+            <div class="input-group">
+                <input type="email" id="email" placeholder="Adresse e-mail" required />
+            </div>
+            <div class="input-group">
+                <input type="password" id="password" placeholder="Mot de passe" required />
+            </div>
+            <button type="submit" class="access-button">Accéder au portail</button>
+        </form>
+
+        <div class="signup-link">
+            <p>Vous n'avez pas de compte ? <a href="#" onclick="createAccount()">Créer un compte</a></p>
+        </div>
+    </div>
+
+<script>
+    async function accessPortal(event) {
+        event.preventDefault();
+
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value;
+
+        if (!email || !password) {
+            alert('Veuillez remplir tous les champs.');
+            return;
+        }
+
+        try {
+            const response = await fetch('../php/check_login.php', {  // <-- CHEMIN CORRIGÉ ICI
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ email, password })
+            });
+
+            if (!response.ok) {
+                throw new Error('Erreur HTTP ' + response.status);
+            }
+
+            const result = await response.json();
+
+            if (result.success) {
+                const container = document.querySelector('.welcome-container');
+                container.style.transform = 'scale(0.95)';
+                container.style.opacity = '0.8';
+
+                setTimeout(() => {
+                    window.location.href = '../html/index.php'; // Remplace par ta vraie page d'accueil
+                }, 300);
+            } else {
+                alert(result.message);
+            }
+        } catch (error) {
+            console.error(error);
+            alert('Erreur lors de la tentative de connexion.');
+        }
+    }
+
+    function createAccount() {
+        window.location.href = '../html/login.html'; // Chemin vers ta page de création de compte
+    }
+
+    window.addEventListener('load', () => {
+        const elements = document.querySelectorAll('.welcome-container > *');
+        elements.forEach((element, index) => {
+            element.style.opacity = '0';
+            element.style.transform = 'translateY(20px)';
+            setTimeout(() => {
+                element.style.transition = 'all 0.6s ease';
+                element.style.opacity = '1';
+                element.style.transform = 'translateY(0)';
+            }, index * 200 + 800);
+        });
+    });
+</script>
+</body>
+</html>

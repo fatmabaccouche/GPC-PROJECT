@@ -1,0 +1,822 @@
+/* Reset & base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: #f7f9fc;
+  color: #333;
+  line-height: 1.5;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+h1, h3 {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+/* Layout - Compatible avec la structure moderne */
+.app-container {
+  padding: 20px;
+  background: #f7f9fc;
+  min-height: calc(100vh - 80px);
+}
+
+/* Header moderne */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  padding: 20px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.app-header h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #222;
+  margin: 0;
+}
+
+/* Alertes */
+.alert {
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.alert-error {
+  background-color: #fee2e2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+
+/* Actions et filtres */
+.actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.filters-group {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.export-group {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* Responsive pour les actions - 2 lignes, 3 colonnes */
+@media (max-width: 1024px) {
+  .actions {
+    flex-direction: column;
+    gap: 15px;
+    align-items: stretch;
+  }
+
+  .filters-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .filters-group button {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .export-group {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+  }
+}
+
+.filter-btn {
+  background: #e0e7ff;
+  color: #000;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background: #244e92;
+  color: white;
+}
+
+/* Boutons modernes */
+.btn-primary {
+  background: #244e92;
+  color: white;
+  border: none;
+  padding: 11px 25px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  box-shadow: 0 4px 8px rgba(59,130,246,0.3);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-primary:hover {
+  background: #173d8e;
+  box-shadow: 0 6px 15px rgba(37,99,235,0.4);
+}
+
+.btn-secondary {
+  background: #e0e7ff;
+  color: #000;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: background-color 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background: #c7d2fe;
+}
+
+/* Icônes dans les boutons */
+.btn-icon {
+  width: 20px;
+  height: 20px;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+/* Cards grid */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+  padding-bottom: 2rem;
+}
+
+/* Card style */
+.card {
+  background-color: white;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+  padding: 1.5rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(37,99,235,0.4);
+  background-color: #f0f8ff;
+}
+
+.card h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #122f6d;
+  margin-bottom: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-content p {
+  font-size: 0.95rem;
+  margin-bottom: 0.75rem;
+  color: #000;
+}
+
+.card ul li {
+  margin-bottom: 0.5rem;
+  padding-left: 1.5rem;
+  position: relative;
+  font-size: 0.9rem;
+  color: #000;
+}
+
+.card ul li .icon {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-weight: bold;
+}
+
+/* Icon colors */
+.icon.success {
+  color: #16a34a;
+}
+
+.icon.error {
+  color: #dc2626;
+}
+
+.icon.warning {
+  color: #ca8a04;
+}
+
+.icon.info {
+  color: #2563eb;
+}
+
+/* Modals modernes */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-overlay.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 12px;
+  padding: 30px;
+  width: 90%;
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  margin: 20px;
+}
+
+.modal-content h2 {
+  margin: 0 0 20px 0;
+  color: #122f6d;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.modal-content label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 600;
+  color: #333;
+  font-size: 0.9rem;
+}
+
+.modal-content input,
+.modal-content textarea,
+.modal-content select {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 14px;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease;
+}
+
+.modal-content input:focus,
+.modal-content textarea:focus,
+.modal-content select:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 5px rgba(59,130,246,0.5);
+}
+
+/* Disposition en grille pour les champs de date */
+.date-fields-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.date-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.date-field label {
+  margin-bottom: 5px;
+}
+
+.date-field input {
+  margin-bottom: 0;
+}
+
+/* Disposition en 2 colonnes pour le formulaire complet */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.form-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-full-width {
+  grid-column: 1 / -1;
+}
+
+.form-grid .modal-content label {
+  margin-bottom: 5px;
+  margin-top: 0;
+}
+
+.form-grid .modal-content input,
+.form-grid .modal-content textarea,
+.form-grid .modal-content select {
+  margin-bottom: 15px;
+}
+
+/* Disposition en 2 colonnes pour le formulaire complet */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.form-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-full-width {
+  grid-column: 1 / -1;
+}
+
+.form-grid .modal-content label {
+  margin-bottom: 5px;
+  margin-top: 0;
+}
+
+.form-grid .modal-content input,
+.form-grid .modal-content textarea,
+.form-grid .modal-content select {
+  margin-bottom: 15px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+/* Actions des cartes */
+.card-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.edit-btn,
+.delete-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.edit-btn .btn-icon,
+.delete-btn .btn-icon {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+}
+
+.edit-btn:hover {
+  background-color: #f0f8ff;
+}
+
+.delete-btn:hover {
+  background-color: #fee2e2;
+}
+
+/* Responsive pour tablettes */
+@media (max-width: 900px) {
+  .app-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .filters-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .export-group {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+/* Responsive pour mobiles */
+@media (max-width: 768px) {
+  .app-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .filters-group {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .filters-group button {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+    padding: 12px 16px;
+  }
+
+  .export-group {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .export-group button {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+    padding: 12px 16px;
+  }
+
+  .cards-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .modal-content {
+    width: 95%;
+    padding: 20px;
+    margin: 10px;
+    max-height: 95vh;
+  }
+
+  .modal-content h2 {
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+  }
+
+  .form-grid {
+    display: block;
+  }
+
+  .date-fields-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .modal-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .modal-actions button {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+  }
+}
+
+/* === Responsive pour tablettes === */
+@media (max-width: 899px) and (min-width: 769px) {
+  .modal-content {
+    width: 85%;
+    max-width: 650px;
+  }
+
+  .form-grid {
+    display: block;
+  }
+
+  .date-fields-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+  }
+
+  .modal-content input,
+  .modal-content textarea,
+  .modal-content select {
+    padding: 14px;
+    font-size: 15px;
+  }
+}
+
+/* === Responsive pour très petits écrans === */
+@media (max-width: 480px) {
+  .modal-overlay {
+    padding: 5px;
+  }
+
+  .modal-content {
+    width: 98%;
+    padding: 15px;
+    margin: 5px;
+    border-radius: 8px;
+  }
+
+  .modal-content h2 {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+  }
+
+  .form-grid {
+    display: block;
+  }
+
+  .modal-content input,
+  .modal-content textarea,
+  .modal-content select {
+    padding: 14px;
+    font-size: 16px; /* Évite le zoom sur iOS */
+    margin-bottom: 12px;
+  }
+
+  .modal-content label {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .modal-content small {
+    font-size: 12px;
+  }
+
+  .modal-actions button {
+    padding: 14px;
+    font-size: 16px;
+    border-radius: 8px;
+  }
+}
+
+/* === Responsive pour grands écrans === */
+@media (min-width: 1200px) {
+  .modal-content {
+    max-width: 900px;
+    padding: 40px;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+
+  .date-fields-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .modal-content input,
+  .modal-content textarea,
+  .modal-content select {
+    padding: 14px;
+    font-size: 15px;
+  }
+
+  .modal-content h2 {
+    font-size: 1.6rem;
+    margin-bottom: 25px;
+  }
+}
+
+/* === Responsive pour écrans moyens-larges === */
+@media (min-width: 900px) and (max-width: 1199px) {
+  .modal-content {
+    max-width: 800px;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+  }
+
+  .date-fields-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+}
+
+/* === Amélioration de l'accessibilité === */
+.modal-content input:focus,
+.modal-content textarea:focus,
+.modal-content select:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.modal-content input:invalid {
+  border-color: #ef4444;
+}
+
+.modal-content input:invalid:focus {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+/* === Classes pour écran et impression === */
+.print-only {
+  display: none;
+}
+
+.screen-only {
+  display: block;
+}
+
+/* === Styles d'impression === */
+@media print {
+  /* Masquer ABSOLUMENT TOUT sauf les cartes */
+  * {
+    visibility: hidden !important;
+  }
+
+  /* Afficher SEULEMENT le conteneur et les cartes */
+  .app-container,
+  .cards-grid,
+  .card,
+  .card *,
+  .main {
+    visibility: visible !important;
+  }
+
+  /* Masquer spécifiquement les éléments indésirables */
+  .sidebar,
+  #headerContainer,
+  .actions,
+  .card-actions,
+  .modal-overlay,
+  .screen-only,
+  .app-header,
+  .alert,
+  header,
+  nav,
+  .filters-group,
+  .export-group,
+  .btn-primary,
+  .btn-secondary,
+  .filter-btn,
+  button {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  /* Réinitialiser complètement pour l'impression */
+  * {
+    background: white !important;
+    color: black !important;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+    font-size: 12pt;
+    line-height: 1.4;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .main {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+  }
+
+  .app-container {
+    padding: 15pt !important;
+    background: white !important;
+    min-height: auto !important;
+    margin: 0 !important;
+  }
+
+  /* Afficher SEULEMENT les cartes */
+  .cards-grid {
+    display: block !important;
+    background: white !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Styles épurés des cartes */
+  .card {
+    background: white !important;
+    border: 1pt solid #000 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    margin: 0 0 10pt 0 !important;
+    padding: 10pt !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    width: 100% !important;
+  }
+
+  .card h3 {
+    font-size: 12pt !important;
+    color: black !important;
+    margin: 0 0 5pt 0 !important;
+    font-weight: bold !important;
+    background: white !important;
+  }
+
+  .card-content {
+    background: white !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .card-content p {
+    font-size: 10pt !important;
+    color: black !important;
+    margin: 0 0 5pt 0 !important;
+    background: white !important;
+  }
+
+  .card ul {
+    margin: 5pt 0 0 0 !important;
+    padding: 0 !important;
+    background: white !important;
+  }
+
+  .card ul li {
+    font-size: 9pt !important;
+    color: black !important;
+    margin: 0 0 2pt 0 !important;
+    padding-left: 10pt !important;
+    background: white !important;
+    list-style: none !important;
+  }
+
+  /* Icônes simples pour l'impression */
+  .icon.success::before { content: "✓ "; color: black !important; }
+  .icon.error::before { content: "✗ "; color: black !important; }
+  .icon.warning::before { content: "⚠ "; color: black !important; }
+  .icon.info::before { content: "ℹ "; color: black !important; }
+
+  /* Supprimer tous les éléments après */
+  .card-actions,
+  .modal-overlay,
+  script,
+  .app-container::after {
+    display: none !important;
+    visibility: hidden !important;
+  }
+}

@@ -1,0 +1,157 @@
+/* Reset global pour supprimer toutes les bordures */
+* {
+  outline: none !important;
+}
+
+*:focus {
+  outline: none !important;
+  border: none !important;
+}
+
+/* Le body utilise flex pour aligner sidebar + contenu */
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  min-height: 100vh;
+  display: flex;
+}
+
+/* Contenu principal à droite de la sidebar avec un espace */
+.main-content {
+  margin-left: 250px; /* espace pour sidebar */
+  padding: 20px 40px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Header avec icônes alignées à droite */
+
+
+/* Style des icônes header, alignement à droite */
+.header-icons {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+/* Texte header centré sous le header-icons */
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+  padding: 0 20px;
+}
+
+.header h1 {
+  color:  #2d79f3;
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.header p {
+  color: #000000;
+  font-size: 1.1rem;
+}
+
+/* Cards RH - Style exactement identique à l'accueil */
+.cards {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* Section de bienvenue en bas */
+.welcome-section {
+  text-align: center;
+  margin: 60px auto 40px;
+  max-width: 800px;
+  padding: 40px 20px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.welcome-section h2 {
+  color: #244e92;
+  font-size: 2rem;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.welcome-section p {
+  color: #666;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Card - Style exactement identique à l'accueil */
+.card {
+  flex: 1;
+  min-width: 300px;
+  background: white;
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  transition: transform 0.2s ease;
+  cursor: pointer;
+  outline: none;
+  border: none;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card:focus {
+  outline: none;
+  border: none;
+}
+
+.card:active {
+  outline: none;
+  border: none;
+}
+
+.card img {
+  width: 45px;
+  margin-bottom: 15px;
+}
+
+.card h3 {
+  margin: 0;
+  font-size: 18px;
+  color: #333;
+}
+
+.card p {
+  font-size: 14px;
+  color: #666;
+}
+
+
+
+
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .main-content {
+    margin-left: 0;
+    padding: 20px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
