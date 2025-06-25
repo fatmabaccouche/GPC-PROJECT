@@ -20,35 +20,27 @@
     <!-- Header -->
     <div id="headerContainer"></div>
 
-    <div class="header">
-        <h1>Bienvenue sur l'espace Formation</h1>
+    <!-- Cartes Formation -->
+    <section class="cards">
+      <div class="card" style="cursor:pointer;" onclick="window.location.href='../formation/catalogue.php'">
+        <img src="https://cdn-icons-png.flaticon.com/128/9453/9453469.png" alt="Catalogue" />
+        <h3>Catalogue</h3>
+        <p>Découvrez les thématiques disponibles</p>
+      </div>
+
+      <div class="card" style="cursor:pointer;" onclick="window.location.href='../formation/suivi.php'">
+        <img src="https://cdn-icons-png.flaticon.com/128/5916/5916428.png" alt="Suivi" />
+        <h3>Suivi des Stagiaires</h3>
+        <p>Suivi des participants par session</p>
+      </div>
+    </section>
+
+    <!-- Section de bienvenue déplacée en bas -->
+    <div class="welcome-section">
+        <h2>Bienvenue sur l'espace Formation</h2>
         <p>Gérez, consultez et suivez les formations de vos collaborateurs</p>
     </div>
-
-    <div class="container">
-        <div class="grid">
-            
-            <div class="card" onclick="window.location.href='../formation/catalogue.php'">
-                <div class="card-icon"><img src="https://cdn-icons-png.flaticon.com/128/9453/9453469.png" alt="Catalogue" /></div>
-                <h3>Catalogue</h3>
-                <div class="card-description">Découvrez les thématiques disponibles</div>
-            </div>
-
-            <div class="card" onclick="window.location.href='../formation/suivi.php'">
-                <div class="card-icon"><img src="https://cdn-icons-png.flaticon.com/128/5916/5916428.png" alt="Suivi" /></div>
-                <h3>Suivi des Stagiaires</h3>
-                <div class="card-description">Suivi des participants par session</div>
-            </div>
-
-            
-
-            <div class="card" onclick="window.location.href='../formation/tableau.html'">
-                <div class="card-icon"><img src="https://cdn-icons-png.flaticon.com/128/3309/3309960.png" alt="Statistiques" /></div>
-                <h3>Statistiques & Tableau de Bord</h3>
-                <div class="card-description">Analysez les indicateurs RH</div>
-            </div>
-        </div>
-    </div>
+  </div>
 
   <!-- Injections dynamiques -->
   <script>
