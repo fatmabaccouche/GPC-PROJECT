@@ -16,10 +16,23 @@ $email = $data['email'];
 $phone = $data['phone'];
 $employmentStatus = $data['employmentStatus'] ?? 'Actif';
 
+// Nouveaux champs
+$sexe = $data['sexe'] ?? '';
+$dateNaissance = $data['dateNaissance'] ?? null;
+$cin = $data['cin'] ?? '';
+$nationalite = $data['nationalite'] ?? '';
+$dateRecrutement = $data['dateRecrutement'] ?? null;
+$typeContrat = $data['typeContrat'] ?? '';
+$historiquePostes = $data['historiquePostes'] ?? '';
+
 try {
     // Insertion dans la base de données
-    $stmt = $pdo->prepare("INSERT INTO employees (nom, poste, departement, email, telephone, photo, statut_emploi) VALUES (?, ?, ?, ?, ?, ?, ?)");
-    $result = $stmt->execute([$name, $position, $department, $email, $phone, $photo, $employmentStatus]);
+    $stmt = $pdo->prepare("INSERT INTO employees (nom, poste, departement, email, telephone, photo, statut_emploi, sexe, date_naissance, cin, nationalite, date_recrutement, type_contrat, historique_postes) 
+                          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+    $result = $stmt->execute([
+        $name, $position, $department, $email, $phone, $photo, $employmentStatus,
+        $sexe, $dateNaissance, $cin, $nationalite, $dateRecrutement, $typeContrat, $historiquePostes
+    ]);
     
     if ($result) {
         echo json_encode(['success' => true, 'message' => 'Employé ajouté avec succès']);

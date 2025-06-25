@@ -125,7 +125,7 @@ try {
         <label>Département</label>
         <input type="text" name="departement" id="departement" required />
         <label>Encadrant</label>
-        <input type="text" name="encadrant" id="encadrant" required />
+        <input type="text" name="encadrant" id="encadrant" />
         <label>Date début</label>
         <input type="date" name="date_debut" id="date_debut" required />
         <label>Date fin</label>

@@ -1,3 +1,24 @@
+// Fonction pour afficher/masquer le menu d'actions
+function toggleActionMenu(button) {
+  const menu = button.parentElement;
+  menu.classList.toggle('show');
+  
+  // Fermer les autres menus ouverts
+  document.querySelectorAll('.action-menu.show').forEach(openMenu => {
+    if (openMenu !== menu) {
+      openMenu.classList.remove('show');
+    }
+  });
+  
+  // Fermer le menu si on clique ailleurs
+  document.addEventListener('click', function closeMenu(e) {
+    if (!menu.contains(e.target)) {
+      menu.classList.remove('show');
+      document.removeEventListener('click', closeMenu);
+    }
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   console.log("JS chargé");
 
@@ -26,7 +47,15 @@ document.addEventListener("DOMContentLoaded", () => {
       department: form.department.value.trim(),
       email: form.email.value.trim(),
       phone: form.phone.value.trim(),
-      employmentStatus: form.employmentStatus.value
+      employmentStatus: form.employmentStatus.value,
+      // Nouveaux champs
+      sexe: form.sexe.value,
+      dateNaissance: form.dateNaissance.value,
+      cin: form.cin.value.trim(),
+      nationalite: form.nationalite.value.trim(),
+      dateRecrutement: form.dateRecrutement.value,
+      typeContrat: form.typeContrat.value,
+      historiquePostes: form.historiquePostes.value.trim()
     };
 
     console.log("Données envoyées :", data);
@@ -106,6 +135,47 @@ document.addEventListener("DOMContentLoaded", () => {
         alert('Erreur réseau lors de la mise à jour');
         this.value = this.value === 'Actif' ? 'A quitté' : 'Actif';
       });
+    });
+  });
+
+  // Gestion des actions de modification
+  document.querySelectorAll('.edit-action').forEach(link => {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      const id = this.getAttribute('data-id');
+      window.location.href = `../html/fiche-employe.php?id=${id}`;
+    });
+  });
+
+  // Gestion des actions de suppression
+  document.querySelectorAll('.delete-action').forEach(link => {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      const id = this.getAttribute('data-id');
+      
+      if (confirm('Êtes-vous sûr de vouloir supprimer cet employé ?')) {
+        fetch('../php/supprimer-employe.php', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+          },
+          body: `id=${id}`
+        })
+        .then(response => response.json())
+        .then(data => {
+          if (data.success) {
+            alert('Employé supprimé avec succès');
+            // Supprimer la ligne du tableau
+            document.getElementById(`employee-row-${id}`).remove();
+          } else {
+            alert('Erreur lors de la suppression : ' + data.message);
+          }
+        })
+        .catch(error => {
+          console.error('Erreur:', error);
+          alert('Une erreur est survenue lors de la suppression');
+        });
+      }
     });
   });
   });
