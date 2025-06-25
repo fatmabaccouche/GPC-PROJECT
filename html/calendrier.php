@@ -9,7 +9,8 @@
   <title>Calendrier - RH GPC</title>
   <link rel="stylesheet" href="../css/sidebar.css">
   <link rel="stylesheet" href="../css/calendrier.css">
-  <script src="https://kit.fontawesome.com/yourkit.js" crossorigin="anonymous"></script> 
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+ 
 </head>
 
 <body>

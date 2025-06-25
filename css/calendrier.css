@@ -101,6 +101,9 @@ h1 i {
 
 /* Case individuelle de jour */
 .days div {
+  align-items: center;
+  margin-left: 8px;
+  width: 16px;
   flex: 1 1 0%;
   min-width: 0;
   overflow: hidden;
@@ -276,6 +279,7 @@ h1 i {
   .month h2 {
     font-size: 10px;
   }
+
 }
 
 /* === Responsive Design pour Sidebar === */
@@ -328,4 +332,7 @@ h1 i {
   .calendar-container h1 {
     font-size: 1.2rem;
   }
+}
+
+  
 }
