@@ -138,22 +138,22 @@ h1 i {
 
 /* Styles pour différents types d'événements */
 .event-meeting {
-  background: #205c9c !important; /* Bleu pour les réunions */
+  background: #2e649d !important; /* Bleu pour les réunions */
   color: white !important;
 }
 
 .event-deadline {
-  background: #dc5360 !important; /* Rouge pour les échéances */
+  background: #db4655 !important; /* Rouge pour les échéances */
   color: white !important;
 }
 
 .event-holiday {
-  background: #40c25e !important; /* Vert pour les congés */
+  background: #3bb859 !important; /* Vert pour les congés */
   color: white !important;
 }
 
 .event-training {
-  background: #e5ef57 !important; /* Jaune pour les formations */
+  background: #e5ef5797 !important; /* Jaune pour les formations */
   color: #000 !important;
 }
 
