@@ -71,6 +71,7 @@ try {
           <button id="addEmployeeBtn" class="btn-primary">+ Ajouter un employé</button>
         </div>
       </header>
+  </header>
 
   <div class="info-message">
     <p><i class="fas fa-info-circle"></i> Le tableau ci-dessous présente les informations essentielles. Cliquez sur un employé pour voir toutes ses informations détaillées.</p>
