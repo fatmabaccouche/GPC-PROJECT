@@ -100,6 +100,9 @@ h1 i {
 
 /* Case individuelle de jour */
 .days div {
+  align-items: center;
+  margin-left: 8px;
+  width: 16px;
   flex: 1 1 0%;
   min-width: 0;
   overflow: hidden;
