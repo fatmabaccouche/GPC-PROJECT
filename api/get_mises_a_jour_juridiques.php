@@ -1,42 +1,39 @@
 <?php
 header('Content-Type: application/json');
 
-// Mises à jour juridiques RH récentes
+// Mises à jour juridiques spécifiques aux responsables RH
 $misesAJour = [
   [
-    'titre' => 'Réforme des retraites : impact RH',
+    'titre' => 'Obligations RH : nouveau cadre légal du télétravail',
     'date_maj' => date('F Y'),
-    'description' => 'Nouvelles modalités de départ à la retraite et impact sur la gestion des carrières en entreprise.',
-    'urgence' => false,
-    'source' => 'Légifrance'
+    'description' => 'Nouvelles obligations pour les responsables RH concernant la mise en place et le suivi du télétravail : accords d\'entreprise, évaluation des risques et droit à la déconnexion.',
+    'urgence' => true,
+    'source' => 'Code du travail',
+    'url_info' => 'https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006072050/LEGISCTA000035640828/'
   ],
   [
-    'titre' => 'Droit à la déconnexion renforcé',
+    'titre' => 'Index égalité professionnelle : responsabilités RH renforcées',
     'date_maj' => date('F Y'),
-    'description' => 'Nouvelles obligations pour les entreprises concernant le respect des temps de repos et la déconnexion numérique.',
+    'description' => 'Nouvelles obligations pour les DRH : calcul, publication et plan d\'action en cas d\'index insuffisant. Sanctions financières en cas de non-respect.',
     'urgence' => false,
-    'source' => 'Code du travail'
+    'source' => 'Code du travail',
+    'url_info' => 'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000037388328'
   ],
   [
-    'titre' => 'Évolution du SMIC et des minima conventionnels',
+    'titre' => 'Formation professionnelle : nouvelles responsabilités employeur',
     'date_maj' => date('F Y'),
-    'description' => 'Revalorisation du SMIC et impact sur les grilles salariales des conventions collectives.',
+    'description' => 'Évolution des obligations RH en matière de formation : entretien professionnel, bilan à 6 ans et sanctions en cas de manquement.',
     'urgence' => false,
-    'source' => 'Ministère du Travail'
+    'source' => 'Code du travail',
+    'url_info' => 'https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006072050/LEGISCTA000006177843/'
   ],
   [
-    'titre' => 'Nouvelles règles sur le harcèlement au travail',
+    'titre' => 'Prévention harcèlement : obligations renforcées pour les RH',
     'date_maj' => date('F Y'),
-    'description' => 'Renforcement des obligations de prévention et de traitement du harcèlement moral et sexuel.',
-    'urgence' => false,
-    'source' => 'Code pénal'
-  ],
-  [
-    'titre' => 'Index égalité professionnelle : nouvelles modalités',
-    'date_maj' => date('F Y'),
-    'description' => 'Évolution du calcul et des obligations de publication de l\'index égalité femmes-hommes.',
-    'urgence' => false,
-    'source' => 'Ministère du Travail'
+    'description' => 'Nouvelles exigences pour les responsables RH : procédures de signalement, formation des managers et responsabilité de l\'employeur.',
+    'urgence' => true,
+    'source' => 'Code pénal',
+    'url_info' => 'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006417978'
   ],
   [
     'titre' => 'Télétravail : cadre juridique actualisé',

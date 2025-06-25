@@ -1,3 +1,13 @@
+/* Reset global pour supprimer toutes les bordures */
+* {
+  outline: none !important;
+}
+
+*:focus {
+  outline: none !important;
+  border: none !important;
+}
+
 /* Le body utilise flex pour aligner sidebar + contenu */
 body {
   margin: 0;
@@ -35,7 +45,7 @@ body {
 }
 
 .header h1 {
-  color: #090e87;
+  color:  #2d79f3;
   font-size: 2.5rem;
   margin-bottom: 10px;
   text-shadow: 0 2px 4px rgba(0,0,0,0.1);
@@ -46,23 +56,39 @@ body {
   font-size: 1.1rem;
 }
 
-/* Container centré et limité */
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-/* Grille des cartes - Style identique à l'accueil */
-.grid {
+/* Cards RH - Style exactement identique à l'accueil */
+.cards {
   display: flex;
   gap: 20px;
   flex-wrap: wrap;
-  max-width: 1000px;
-  margin: 0 auto 30px;
-  justify-content: center;
 }
 
-/* Carte style - Identique à l'accueil */
+/* Section de bienvenue en bas */
+.welcome-section {
+  text-align: center;
+  margin: 60px auto 40px;
+  max-width: 800px;
+  padding: 40px 20px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.welcome-section h2 {
+  color: #244e92;
+  font-size: 2rem;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.welcome-section p {
+  color: #666;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Card - Style exactement identique à l'accueil */
 .card {
   flex: 1;
   min-width: 300px;
@@ -73,51 +99,43 @@ body {
   text-align: center;
   transition: transform 0.2s ease;
   cursor: pointer;
+  outline: none;
+  border: none;
 }
 
 .card:hover {
   transform: translateY(-5px);
 }
 
-/* Images des cartes - Style identique à l'accueil */
+.card:focus {
+  outline: none;
+  border: none;
+}
+
+.card:active {
+  outline: none;
+  border: none;
+}
+
 .card img {
   width: 45px;
   margin-bottom: 15px;
 }
 
-.card-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 15px;
-}
-
-.card-icon img {
-  width: 45px;
-  height: 45px;
-}
-
-/* Titres des cartes - Style identique à l'accueil */
 .card h3 {
   margin: 0;
   font-size: 18px;
   color: #333;
-  margin-bottom: 10px;
 }
 
-/* Description des cartes - Style identique à l'accueil */
-.card-description {
-  font-size: 14px;
-  color: #666;
-  margin: 0;
-}
-
-/* Alias pour compatibilité */
 .card p {
   font-size: 14px;
   color: #666;
-  margin: 0;
 }
+
+
+
+
 
 /* Responsive */
 @media (max-width: 1024px) {

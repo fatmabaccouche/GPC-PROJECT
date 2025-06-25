@@ -1,23 +1,47 @@
 <?php
 header('Content-Type: application/json');
 
+// Mots-clés spécifiques pour responsables RH
+$hr_manager_keywords = [
+  'responsable rh', 'hr manager', 'directeur rh', 'hr director', 'drh',
+  'stratégie rh', 'hr strategy', 'politique rh', 'hr policy', 'transformation rh',
+  'gestion des talents', 'talent management', 'planification rh', 'hr planning',
+  'budget rh', 'hr budget', 'indicateurs rh', 'hr metrics', 'kpi rh',
+  'leadership rh', 'hr leadership', 'équipe rh', 'hr team', 'organisation rh',
+  'processus rh', 'hr process', 'digitalisation rh', 'hr digitalization',
+  'innovation rh', 'hr innovation', 'changement organisationnel', 'organizational change',
+  'culture d\'entreprise', 'company culture', 'engagement employé', 'employee engagement',
+  'rétention des talents', 'talent retention', 'marque employeur', 'employer branding'
+];
+
 $feeds = [
   [
     'url' => 'https://rss.hrdive.com/',
     'name' => 'HR Dive',
-    'limit' => 4
+    'limit' => 2
   ],
   [
     'url' => 'https://www.hrbartender.com/feed/',
     'name' => 'HR Bartender',
-    'limit' => 3
+    'limit' => 2
   ],
   [
     'url' => 'https://feeds.feedburner.com/HumanResourcesToday',
     'name' => 'Human Resources Today',
-    'limit' => 3
+    'limit' => 1
   ]
 ];
+
+// Fonction pour vérifier si un article est pertinent pour les responsables RH
+function isHRManagerRelevant($title, $description, $keywords) {
+  $text = strtolower($title . ' ' . $description);
+  foreach ($keywords as $keyword) {
+    if (strpos($text, strtolower($keyword)) !== false) {
+      return true;
+    }
+  }
+  return false;
+}
 
 $articles = [];
 
@@ -28,14 +52,20 @@ foreach ($feeds as $feed) {
     foreach ($rss->channel->item as $item) {
       if ($count >= $feed['limit']) break;
 
-      $articles[] = [
-        'title' => (string) $item->title,
-        'link' => (string) $item->link,
-        'date' => (string) $item->pubDate,
-        'description' => strip_tags((string) $item->description),
-        'source' => $feed['name']
-      ];
-      $count++;
+      $title = (string) $item->title;
+      $description = strip_tags((string) $item->description);
+
+      // Filtrer seulement les articles pertinents pour les responsables RH
+      if (isHRManagerRelevant($title, $description, $hr_manager_keywords)) {
+        $articles[] = [
+          'title' => $title,
+          'link' => (string) $item->link,
+          'date' => (string) $item->pubDate,
+          'description' => $description,
+          'source' => $feed['name']
+        ];
+        $count++;
+      }
     }
   }
 }
@@ -44,38 +74,36 @@ foreach ($feeds as $feed) {
 if (count($articles) < 6) {
   $fallbackArticles = [
     [
-      'title' => 'L\'IA transforme le recrutement en 2024',
-      'link' => 'https://www.hrbartender.com/recruiting/artificial-intelligence-recruiting/',
+      'title' => 'Stratégie RH 2024 : priorités des directeurs RH',
+      'link' => 'https://www.hrbartender.com/',
       'date' => date('r'),
-      'description' => 'Comment l\'intelligence artificielle révolutionne les processus de recrutement et améliore la sélection des candidats.',
-      'source' => 'HR Tech News'
+      'description' => 'Les responsables RH redéfinissent leurs priorités : transformation digitale, gestion des talents et culture d\'entreprise.',
+      'source' => 'HR Leadership'
     ],
     [
-      'title' => 'Télétravail : nouvelles tendances post-COVID',
-      'link' => 'https://www.hrdive.com/news/remote-work-trends-2024/123456/',
+      'title' => 'Budget RH : optimisation et ROI pour les DRH',
+      'link' => 'https://www.hrdive.com/',
       'date' => date('r', strtotime('-1 day')),
-      'description' => 'Analyse des nouvelles pratiques de télétravail et leur impact sur la productivité des équipes.',
-      'source' => 'Workplace Trends'
+      'description' => 'Comment les directeurs RH maximisent l\'impact de leur budget avec des indicateurs de performance clés.',
+      'source' => 'HR Finance'
     ],
     [
-      'title' => 'Bien-être au travail : priorité des entreprises',
-      'link' => 'https://www.shrm.org/topics-tools/news/employee-relations/employee-wellbeing-workplace',
+      'title' => 'Leadership RH : compétences essentielles du responsable moderne',
+      'link' => 'https://www.shrm.org/',
       'date' => date('r', strtotime('-2 days')),
-      'description' => 'Les initiatives de bien-être au travail deviennent essentielles pour retenir les talents.',
-      'source' => 'Employee Wellness'
-    ],
-    [
-      'title' => 'Formation continue : enjeu stratégique RH',
-      'link' => 'https://www.td.org/insights/continuous-learning-strategic-hr',
-      'date' => date('r', strtotime('-3 days')),
-      'description' => 'L\'importance de la formation continue pour maintenir la compétitivité des équipes.',
-      'source' => 'Learning & Development'
+      'description' => 'Les compétences indispensables pour les responsables RH : vision stratégique, agilité et intelligence émotionnelle.',
+      'source' => 'HR Management'
     ]
   ];
 
-  // Ajouter les articles de fallback pour compléter
-  $needed = 6 - count($articles);
-  $articles = array_merge($articles, array_slice($fallbackArticles, 0, $needed));
+  // Ajouter les articles de fallback pour compléter (maximum 3 articles)
+  $needed = 3 - count($articles);
+  if ($needed > 0) {
+    $articles = array_merge($articles, array_slice($fallbackArticles, 0, $needed));
+  }
+
+  // Limiter à 3 articles maximum
+  $articles = array_slice($articles, 0, 3);
 }
 
 usort($articles, function($a, $b) {

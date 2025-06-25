@@ -166,6 +166,205 @@
     .legal-item.urgent .legal-content h3 {
       color: #dc3545;
     }
+
+    /* Styles pour les actions juridiques */
+    .legal-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 15px;
+    }
+
+    .btn-details-legal {
+      background: #244e92;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-details-legal:hover {
+      background: #173d8e;
+      transform: translateY(-1px);
+    }
+
+    .legal-source {
+      color: #666;
+      font-size: 12px;
+      font-style: italic;
+    }
+
+    /* Responsive pour les actions juridiques */
+    @media (max-width: 768px) {
+      .legal-actions {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+      }
+    }
+
+    /* Styles pour les articles compacts */
+    .article-item-compact {
+      background: white;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 8px;
+      border-left: 3px solid #244e92;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      transition: all 0.2s ease;
+    }
+
+    .article-item-compact:hover {
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+      transform: translateY(-1px);
+    }
+
+    .article-compact-content {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .article-meta-compact {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 3px;
+    }
+
+    .article-source-compact {
+      background: #244e92;
+      color: white;
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .article-date-compact {
+      color: #666;
+      font-size: 12px;
+    }
+
+    .article-title-compact {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: #333;
+      line-height: 1.3;
+    }
+
+    .article-description-compact {
+      margin: 0;
+      color: #555;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .article-actions-compact {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 5px;
+    }
+
+    .btn-read-compact {
+      background: #244e92;
+      color: white;
+      padding: 6px 12px;
+      border-radius: 15px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .btn-read-compact:hover {
+      background: #173d8e;
+      transform: translateY(-1px);
+    }
+
+    .btn-disabled-compact {
+      color: #999;
+      font-size: 13px;
+      font-style: italic;
+    }
+
+    .articles-toggle {
+      text-align: center;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #eee;
+    }
+
+    .btn-toggle-articles {
+      background: #f8f9fa;
+      color: #244e92;
+      border: 2px solid #244e92;
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-toggle-articles:hover {
+      background: #244e92;
+      color: white;
+    }
+
+    /* Responsive pour articles compacts */
+    @media (max-width: 768px) {
+      .article-item-compact {
+        padding: 12px;
+        margin-bottom: 10px;
+      }
+
+      .article-meta-compact {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+      }
+
+      .article-title-compact {
+        font-size: 15px;
+      }
+
+      .article-description-compact {
+        font-size: 13px;
+      }
+    }
+
+    /* Optimisation de la hauteur de la carte articles */
+    #articlesContainer {
+      min-height: auto !important;
+    }
+
+    .content-section.articles-section {
+      min-height: auto !important;
+    }
+
+    .content-section.articles-section .card {
+      min-height: auto !important;
+      height: auto !important;
+    }
+
+    /* Réduire l'espace dans les cartes */
+    .card {
+      padding: 20px !important;
+    }
+
+    .section-header {
+      margin-bottom: 15px !important;
+    }
+
+    .section-header h2 {
+      margin-bottom: 5px !important;
+    }
   </style>
 </head>
 <body>
