@@ -42,11 +42,16 @@ try {
 
 <main class="app-container">
   <header class="app-header">
-    <h1>Employés</h1>
+    <h1>Gestion des employés</h1>
     <div class="actions">
+      <input type="text" id="filterInput" placeholder="Rechercher un employé...">
       <button id="addEmployeeBtn" class="btn-primary">Ajouter un employé</button>
     </div>
   </header>
+
+  <div class="info-message">
+    <p><i class="fas fa-info-circle"></i> Le tableau ci-dessous présente les informations essentielles. Cliquez sur un employé pour voir toutes ses informations détaillées.</p>
+  </div>
 
   <section class="table-wrapper">
     <table id="employeesTable" class="styled-table">
@@ -60,6 +65,7 @@ try {
           <th>Email</th>
           <th>Téléphone</th>
           <th>Statut</th>
+          <th>Actions</th>
         </tr>
       </thead>
       <tbody>
@@ -82,12 +88,21 @@ try {
             <td>
               <select class="status-select" data-id="<?= $emp['id'] ?>">
                 <option value="Actif" <?= ($emp['statut_emploi'] == 'Actif' || $emp['statut_emploi'] == '') ? 'selected' : '' ?>>Actif</option>
-                <option value="A quitté" <?= $emp['statut_emploi'] == 'A quitté' ? 'selected' : '' ?>>A quitté</option>
+                <option value="A quitté" <?= ($emp['statut_emploi'] == 'A quitté') ? 'selected' : '' ?>>A quitté</option>
               </select>
+            </td>
+            <td>
+              <div class="action-menu">
+                <button class="action-btn" onclick="toggleActionMenu(this)">⋮</button>
+                <div class="action-menu-content">
+                  <a href="#" class="edit-action" data-id="<?= $emp['id'] ?>">Modifier</a>
+                  <a href="#" class="delete-action" data-id="<?= $emp['id'] ?>">Supprimer</a>
+                </div>
+              </div>
             </td>
           </tr>
         <?php endforeach; ?>
-      </tbody> 
+      </tbody>
     </table>
   </section>
 </main>
@@ -109,10 +124,41 @@ try {
       <input type="email" id="email" name="email" required />
       <label>Téléphone</label>
       <input type="tel" id="phone" name="phone" required />
+      
+      <!-- Nouveaux champs -->
+      <label>Sexe</label>
+      <select id="sexe" name="sexe">
+        <option value="Homme">Homme</option>
+        <option value="Femme">Femme</option>
+      </select>
+      
+      <label>Date de naissance</label>
+      <input type="date" id="dateNaissance" name="dateNaissance" />
+      
+      <label>CIN</label>
+      <input type="text" id="cin" name="cin" />
+      
+      <label>Nationalité</label>
+      <input type="text" id="nationalite" name="nationalite" />
+      
+      <label>Date de recrutement</label>
+      <input type="date" id="dateRecrutement" name="dateRecrutement" />
+      
+      <label>Type de contrat</label>
+      <select id="typeContrat" name="typeContrat">
+        <option value="CDI">CDI</option>
+        <option value="CDD">CDD</option>
+        <option value="Stage">Stage</option>
+        <option value="Intérim">Intérim</option>
+      </select>
+      
+      <label>Historique des postes</label>
+      <textarea id="historiquePostes" name="historiquePostes" rows="3"></textarea>
+      
       <label>Statut</label>
       <select id="employmentStatus" name="employmentStatus">
         <option value="Actif" selected>Actif</option>
-        <option value="Inactif">A quitté</option>
+        <option value="A quitté">A quitté</option>
       </select>
       <div class="modal-actions">
         <button type="submit" class="btn-primary">Ajouter</button>

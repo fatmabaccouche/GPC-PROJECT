@@ -101,30 +101,54 @@ body {
 .styled-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.95rem;
-  min-width: 700px;
+  margin: 20px 0;
+  font-size: 0.9em;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  overflow: hidden;
 }
 
 .styled-table thead tr {
-  background: linear-gradient(90deg, #1b3b6f, #0e2659);
-  color: white;
+  background-color: #1b3b6f;
+  color: #ffffff;
   text-align: left;
-  font-weight: 700;
 }
 
 .styled-table th,
 .styled-table td {
-  padding: 12px 18px;
-  border-bottom: 1px solid #e2e8f0;
-  vertical-align: middle;
+  padding: 12px 15px;
 }
 
 .styled-table tbody tr {
-  transition: background-color 0.25s ease;
+  border-bottom: 1px solid #dddddd;
+}
+
+.styled-table tbody tr:nth-of-type(even) {
+  background-color: #f3f3f3;
+}
+
+.styled-table tbody tr:last-of-type {
+  border-bottom: 2px solid #1b3b6f;
 }
 
 .styled-table tbody tr:hover {
-  background-color: #f0f4ff;
+  background-color: #f1f7ff;
+}
+
+/* Responsive pour le tableau */
+@media (max-width: 1200px) {
+  .styled-table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  
+  .app-container {
+    width: 95%;
+    left: 0;
+    margin: 0 auto;
+    padding: 20px;
+  }
 }
 
 .avatar {
@@ -162,11 +186,14 @@ body {
 .modal-content {
   background: white;
   border-radius: 10px;
-  width: 100%;
-  max-width: 400px;
-  padding: 25px 30px;
+  width: 90%;
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 25px;
   box-shadow: 0 8px 30px rgba(0,0,0,0.15);
   animation: slideIn 0.3s ease forwards;
+  border-radius: 12px;
 }
 
 @keyframes slideIn {
@@ -223,85 +250,54 @@ body {
   font-weight: 600;
   font-size: 1rem;
 }
-@media (max-width: 768px) {
-  .main {
+
+/* Amélioration de la responsivité du formulaire */
+#employeeForm {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
+}
+
+#employeeForm label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+
+#employeeForm input,
+#employeeForm select,
+#employeeForm textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+#employeeForm textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.modal-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+/* Optimisation pour les très petits écrans */
+@media (max-width: 480px) {
+  .modal-content {
     padding: 15px;
   }
-
-  .app-container {
-    width: 100%;
-    left: 0;
-    padding: 20px 15px;
-  }
-
-  .app-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-  }
-
-  .app-header h1 {
-    font-size: 1.4rem;
-  }
-
-  .actions {
-    flex-direction: column;
-    width: 100%;
-    gap: 10px;
-  }
-
-  #filterInput {
-    width: 100%;
-  }
-
-  .btn-primary {
-    width: 100%;
-    text-align: center;
-  }
-
-  .styled-table {
+  
+  .styled-table th,
+  .styled-table td {
+    padding: 8px 10px;
     font-size: 0.85rem;
-    min-width: unset;
   }
-
-  .styled-table thead {
-    display: none;
-  }
-
-  .styled-table, 
-  .styled-table tbody, 
-  .styled-table tr, 
-  .styled-table td {
-    display: block;
-    width: 100%;
-  }
-
-  .styled-table tr {
-    margin-bottom: 20px;
-    border-bottom: 2px solid #e2e8f0;
-  }
-
-  .styled-table td {
-    text-align: right;
-    padding-left: 50%;
-    position: relative;
-  }
-
-  .styled-table td::before {
-    content: attr(data-label);
-    position: absolute;
-    left: 15px;
-    width: 45%;
-    text-align: left;
-    font-weight: bold;
-    color: #555;
-  }
-
-  .avatar {
-    width: 35px;
-    height: 35px;
-  }
-
 }
 
 /* Hover effect pour les lignes */
@@ -351,5 +347,193 @@ tr.employee-left:hover {
 
 tr.employee-left td {
   color: #c62828; /* Texte rouge foncé */
+}
+
+@media (max-width: 768px) {
+  .main {
+    padding: 15px;
+  }
+
+  .app-container {
+    width: 100%;
+    left: 0;
+    padding: 15px;
+  }
+
+  .app-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .app-header h1 {
+    font-size: 1.4rem;
+  }
+
+  .actions {
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+  }
+
+  #filterInput {
+    width: 100%;
+  }
+
+  .btn-primary {
+    width: 100%;
+    text-align: center;
+  }
+  
+  /* Formulaire en colonne unique sur mobile */
+  #employeeForm {
+    grid-template-columns: 1fr;
+  }
+  
+  .modal-actions {
+    flex-direction: column;
+  }
+  
+  .modal-actions button {
+    width: 100%;
+  }
+}
+
+/* Optimisation pour les très petits écrans */
+@media (max-width: 480px) {
+  .modal-content {
+    padding: 15px;
+  }
+  
+  .styled-table th,
+  .styled-table td {
+    padding: 8px 10px;
+    font-size: 0.85rem;
+  }
+}
+
+/* Hover effect pour les lignes */
+.employee-row {
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.employee-row:hover {
+  background-color: #f0f8ff; /* Couleur légère au survol */
+}
+
+.status-select {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1.5px solid #ccc;
+  cursor: pointer;
+  font-weight: 600;
+  color: #333;
+  transition: border-color 0.3s ease;
+}
+
+.status-select:focus {
+  outline: none;
+  border-color: #1b3b6f;
+  box-shadow: 0 0 6px rgba(27,59,111,0.4);
+}
+
+.status-select option[value="Actif"] {
+  background-color: #e6f7e6;
+  color: #2e7d32;
+}
+
+.status-select option[value="A quitté"] {
+  background-color: #ffebee;
+  color: #c62828;
+}
+
+/* Style pour les employés qui ont quitté */
+tr.employee-left {
+  background-color: rgba(255, 235, 238, 0.5); /* Rouge très pâle */
+}
+
+tr.employee-left:hover {
+  background-color: rgba(255, 205, 210, 0.7); /* Rouge pâle au survol */
+}
+
+tr.employee-left td {
+  color: #c62828; /* Texte rouge foncé */
+}
+
+.info-message {
+  background-color: #e7f3ff;
+  border-left: 4px solid #1b3b6f;
+  padding: 12px 15px;
+  margin: 15px 0;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+.info-message p {
+  margin: 0;
+  color: #333;
+}
+
+.info-message i {
+  color: #1b3b6f;
+  margin-right: 5px;
+}
+
+/* Style pour le menu d'actions */
+.action-menu {
+  position: relative;
+  display: inline-block;
+}
+
+.action-btn {
+  background-color: #f0f0f0;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.2s;
+}
+
+.action-btn:hover {
+  background-color: #e0e0e0;
+}
+
+.action-menu-content {
+  display: none;
+  position: absolute;
+  right: 0;
+  background-color: white;
+  min-width: 120px;
+  box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+  z-index: 1;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.action-menu-content a {
+  color: black;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+  transition: background-color 0.2s;
+}
+
+.action-menu-content a:hover {
+  background-color: #f1f1f1;
+}
+
+.action-menu-content .edit-action:hover {
+  background-color: #e7f3ff;
+}
+
+.action-menu-content .delete-action:hover {
+  background-color: #ffebee;
+  color: #d32f2f;
+}
+
+.action-menu.show .action-menu-content {
+  display: block;
 }
 

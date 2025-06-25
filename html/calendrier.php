@@ -1,33 +1,37 @@
+<?php
+// calendrier.php
+?>
+
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
+  <meta charset="UTF-8" />
   <title>Calendrier - RH GPC</title>
   <link rel="stylesheet" href="../css/sidebar.css">
   <link rel="stylesheet" href="../css/calendrier.css">
+  <script src="https://kit.fontawesome.com/yourkit.js" crossorigin="anonymous"></script> 
 </head>
 
 <body>
-  <!-- Conteneur FLEX principal -->
   <div class="layout">
-    
     <!-- Sidebar -->
     <div class="sidebar">
       <div id="sidebarContainer"></div>
     </div>
 
-    <!-- Header -->
+    <!-- Main -->
     <div class="main">
       <div id="headerContainer"></div>
 
-    <!-- Calendrier -->
-     <div class="calendar-container">
+      <!-- Calendrier -->
+      <div class="calendar-container">
         <h1><i class="fa fa-calendar"></i> Calendrier RH</h1>
         <div id="calendar"></div>
       </div>
     </div>
   </div>
 
-  <!-- Modal pour événements -->
+  <!-- Modal événement -->
   <div id="eventModal" class="modal">
     <div class="modal-content">
       <span class="close">&times;</span>
@@ -40,22 +44,16 @@
     </div>
   </div>
 
-  <!-- Injections dynamiques -->
+  <!-- Chargement header + sidebar -->
   <script>
-    // Header
     fetch("../component/header-icons.html")
       .then(res => res.text())
-      .then(html => {
-        document.getElementById("headerContainer").innerHTML = html;
-      });
+      .then(html => { document.getElementById("headerContainer").innerHTML = html; });
 
-    // Sidebar
     fetch("../component/sidebar-button.html")
       .then(res => res.text())
       .then(html => {
         document.getElementById("sidebarContainer").innerHTML = html;
-
-    // Activation du bouton actif
         const buttons = document.querySelectorAll('.sidebar button');
         buttons.forEach(btn => {
           btn.addEventListener('click', () => {
@@ -68,8 +66,6 @@
 
   <!-- Script calendrier -->
   <script src="../js/calendrier.js"></script>
-   <script src="../js/sidebar.js"></script>
-
-
+  <script src="../js/sidebar.js"></script>
 </body>
 </html>
