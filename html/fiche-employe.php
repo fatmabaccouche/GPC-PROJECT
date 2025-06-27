@@ -42,7 +42,6 @@ function afficher($champ, $defaut = "Non renseigné") {
 
     <main class="app-container">
       <header class="app-header">
-        <h1>Fiche Employé</h1>
         <div class="actions">
           <!-- Actions si nécessaire -->
         </div>

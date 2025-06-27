@@ -86,13 +86,14 @@
       <button type="submit" class="submit-btn">S'inscrire</button>
     </form>
     <div class="link">
-      <p>Déjà un compte ? <a href="../html/welcome.html">Se connecter</a></p>
+      <p>Déjà un compte ? <a href="../html/index.php">Se connecter</a></p>
     </div>
   </div>
 
   <script>
     async function registerUser(event) {
       event.preventDefault();
+
 
       const nom = document.getElementById('nom').value.trim();
       const email = document.getElementById('email').value.trim();
@@ -104,7 +105,8 @@
       }
 
       try {
-        const response = await fetch('php/register.php', {
+        const response = await fetch('../php/register.php', {
+
           method: 'POST',
           headers: {
             'Content-Type': 'application/json'
@@ -116,7 +118,7 @@
 
         if (result.success) {
           alert('Compte créé avec succès ! Vous pouvez maintenant vous connecter.');
-          window.location.href = 'welcome.html';
+          window.location.href = '../html/welcome.html';
         } else {
           alert(result.message);
         }

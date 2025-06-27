@@ -85,16 +85,16 @@ function displayArticles() {
     container.appendChild(articleDiv);
   });
 
-  // Ajouter le bouton "Voir plus" si il y a plus de 1 article
-  if (allArticles.length > 1) {
+
+  if (allArticles.length > 3) {
     const toggleDiv = document.createElement('div');
     toggleDiv.className = 'articles-toggle';
-    toggleDiv.innerHTML = `
-      <button class="btn-toggle-articles" onclick="toggleArticles()">
-        ${showingAll ? 'Voir moins' : `Voir plus (${allArticles.length - 1} autres)`}
+   toggleDiv.innerHTML = `
+      <button class="btn-modern-toggle" onclick="toggleArticles()">
+        ${showingAll ? '▲ Voir moins' : `▼ Voir plus (${allArticles.length - 3} autres)`}
       </button>
     `;
-    container.appendChild(toggleDiv);
+    ainer.appendChild(toggleDiv);
   }
 
   console.log('✅ Articles affichés (mode compact)');

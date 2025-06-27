@@ -1,45 +1,35 @@
 <?php
-ini_set('display_errors', 1);
-error_reporting(E_ALL);
-
 header('Content-Type: application/json');
-require_once 'db_connect.php';  // attention au chemin !
+require_once('db_connect.php');
 
-// Récupération des données JSON reçues
 $data = json_decode(file_get_contents('php://input'), true);
 
 $nom = trim($data['nom'] ?? '');
 $email = trim($data['email'] ?? '');
 $password = $data['password'] ?? '';
 
-// Validation
 if (empty($nom) || empty($email) || empty($password)) {
-    echo json_encode(['success' => false, 'message' => 'Tous les champs sont requis.']);
+    echo json_encode(['success' => false, 'message' => 'Tous les champs sont obligatoires.']);
     exit;
 }
 
 try {
-    // Vérifier si email existe déjà
-    $stmt = $pdo->prepare("SELECT COUNT(*) FROM users WHERE email = :email");
-    $stmt->execute(['email' => $email]);
-    if ($stmt->fetchColumn() > 0) {
+    // Vérifie si l'utilisateur existe déjà
+    $stmt = $pdo->prepare("SELECT id FROM utilisateurs WHERE email = ?");
+    $stmt->execute([$email]);
+    if ($stmt->fetch()) {
         echo json_encode(['success' => false, 'message' => 'Cet email est déjà utilisé.']);
         exit;
     }
 
-    // Hasher le mot de passe
-    $password_hash = password_hash($password, PASSWORD_DEFAULT);
+    // Hash du mot de passe
+    $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
 
-    // Insérer en BDD
-    $stmt = $pdo->prepare("INSERT INTO users (nom, email, password_hash) VALUES (:nom, :email, :password_hash)");
-    $stmt->execute([
-        'nom' => $nom,
-        'email' => $email,
-        'password_hash' => $password_hash
-    ]);
+    // Insertion
+    $stmt = $pdo->prepare("INSERT INTO utilisateurs (nom, email, mot_de_passe) VALUES (?, ?, ?)");
+    $stmt->execute([$nom, $email, $hashedPassword]);
 
-    echo json_encode(['success' => true, 'message' => 'Compte créé avec succès']);
-} catch (Exception $e) {
-    // En prod, ne pas renvoyer l'erreur détaillée mais ici c’est utile pour debug
-    echo json_encode(['success' => false, 'message' => 'Erreur serveur: ' . $e->getMessage()]);
+    echo json_encode(['success' => true]);
+} catch (PDOException $e) {
+    echo json_encode(['success' => false, 'message' => 'Erreur serveur : ' . $e->getMessage()]);
 }
