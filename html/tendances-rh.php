@@ -8,6 +8,9 @@
     <link rel="stylesheet" href="../css/sidebar.css">
 
   <!-- Styles pour la modal des articles -->
+<<<<<<< HEAD
+  
+=======
   <style>
     .article-modal {
       position: fixed;
@@ -366,6 +369,7 @@
       margin-bottom: 5px !important;
     }
   </style>
+>>>>>>> 5bbec6afeab02056a599012d0ae35984559d017a
 </head>
 <body>
 
@@ -458,12 +462,7 @@
 
     <!-- Injections dynamiques -->
     <script>
-        // Injecte le header
-        fetch("../component/header-icons.html")
-            .then(res => res.text())
-            .then(html => {
-                document.getElementById("headerContainer").innerHTML = html;
-            });
+    
 
         // Injecte la sidebar
         fetch("../component/sidebar-button.html")
@@ -504,3 +503,4 @@
     </script>
 </body>
 </html>
+po

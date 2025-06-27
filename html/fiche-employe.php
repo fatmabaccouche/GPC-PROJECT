@@ -1,4 +1,4 @@
-<?php 
+<?php
 require '../php/db.php';
 
 if (!isset($_GET['id'])) {
@@ -70,10 +70,6 @@ function afficher($champ, $defaut = "Non renseigné") {
             <div class="section-title">Informations personnelles :</div>
             <?php
               $fields = [
-                'sexe' => 'Sexe',
-                'date_naissance' => 'Date de naissance',
-                'cin' => 'CIN',
-                'nationalite' => 'Nationalité',
                 'telephone' => 'Téléphone',
                 'email' => 'Email'
               ];
@@ -91,10 +87,7 @@ function afficher($champ, $defaut = "Non renseigné") {
             <?php
               $fieldsPro = [
                 'departement' => 'Département',
-                'poste' => 'Poste',
-                'date_recrutement' => 'Date de recrutement',
-                'type_contrat' => 'Type de contrat',
-                'historique_postes' => 'Historique des postes'
+                'poste' => 'Poste'
               ];
               foreach ($fieldsPro as $name => $label): ?>
               <div class="info-item">
@@ -130,11 +123,7 @@ function afficher($champ, $defaut = "Non renseigné") {
 
   <!-- Injections dynamiques -->
   <script>
-    fetch("../component/header-icons.html")
-      .then(res => res.text())
-      .then(html => {
-        document.getElementById("headerContainer").innerHTML = html;
-      });
+    
 
     fetch("../component/sidebar-button.html")
       .then(res => res.text())

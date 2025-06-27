@@ -6,7 +6,8 @@ const saveButton = document.getElementById("saveEvent");
 const deleteButton = document.getElementById("deleteEvent");
 const closeButton = document.querySelector(".close");
 
-const currentYear = new Date().getFullYear();
+let currentYear = new Date().getFullYear();
+let currentMonth = new Date().getMonth();
 const monthNames = [
   "Janvier", "Février", "Mars", "Avril", "Mai", "Juin",
   "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"
@@ -16,10 +17,17 @@ const weekdays = ["Dim", "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam"];
 let events = {}; // indexé par date, chaque date = tableau d'événements
 let activeDate = "";
 
+console.log('🗓️ Calendrier initialisé pour l\'année:', currentYear);
+
 // 🔁 Récupération des événements depuis le backend
+console.log('📡 Chargement des événements...');
 fetch('../php/get_events.php')
-  .then(res => res.json())
+  .then(res => {
+    console.log('📡 Réponse reçue, status:', res.status);
+    return res.json();
+  })
   .then(data => {
+    console.log('📡 Données reçues:', data);
     if (data.success) {
       // Transformation : tableau d’objets => objet indexé par date avec tableau d’événements
       data.events.forEach(event => {
@@ -28,13 +36,18 @@ fetch('../php/get_events.php')
         }
         events[event.date].push(event);
       });
-      console.log("Événements indexés par date :", events);
+      console.log("✅ Événements indexés par date :", events);
+      console.log(`📊 Total événements: ${data.events.length}`);
       generateCalendar();
     } else {
-      console.error("Erreur dans la réponse du serveur");
+      console.error("❌ Erreur dans la réponse du serveur:", data);
     }
   })
-  .catch(error => console.error("Erreur fetch :", error));
+  .catch(error => {
+    console.error("❌ Erreur fetch :", error);
+    // Générer le calendrier même sans événements
+    generateCalendar();
+  });
 
 // 💾 Sauvegarde des événements manuels (optionnel/localStorage)
 function saveEvents() {
@@ -140,9 +153,14 @@ function createMonth(year, month) {
 
 // 📆 Génère les 12 mois de l’année
 function generateCalendar() {
+  console.log('🗓️ Génération du calendrier pour l\'année:', currentYear);
   calendarContainer.innerHTML = '';
+
   for (let month = 0; month < 12; month++) {
+    console.log(`📅 Création du mois: ${monthNames[month]} ${currentYear}`);
     const monthEl = createMonth(currentYear, month);
     calendarContainer.appendChild(monthEl);
   }
+
+  console.log('✅ Calendrier généré avec succès');
 }

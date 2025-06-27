@@ -28,9 +28,6 @@ body {
 }
 
 /* Header avec icônes alignées à droite */
-
-
-/* Style des icônes header, alignement à droite */
 .header-icons {
   display: flex;
   gap: 20px;
@@ -56,11 +53,49 @@ body {
   font-size: 1.1rem;
 }
 
+<<<<<<< HEAD
+/* Section Bienvenue - Titre noir */
+.welcome-section {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.welcome-section h2 {
+  color: #000000;   /* Noir */
+  font-size: 2rem;
+  margin-bottom: 10px;
+  text-shadow: none;
+}
+
+.welcome-section p {
+  font-size: 1.1rem;
+  color: #000000;   /* Noir */
+}
+
+/* Container centré et limité */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* === Cartes Formation - Même style que l'accueil RH === */
+=======
 /* Cards RH - Style exactement identique à l'accueil */
+>>>>>>> 5bbec6afeab02056a599012d0ae35984559d017a
 .cards {
   display: flex;
   gap: 20px;
   flex-wrap: wrap;
+<<<<<<< HEAD
+  justify-content: center;
+  align-items: flex-start;
+  margin: 40px auto;
+  max-width: 1000px;
+  padding: 0 20px;
+}
+
+.cards .card {
+=======
 }
 
 /* Section de bienvenue en bas */
@@ -90,6 +125,7 @@ body {
 
 /* Card - Style exactement identique à l'accueil */
 .card {
+>>>>>>> 5bbec6afeab02056a599012d0ae35984559d017a
   flex: 1;
   min-width: 300px;
   background: white;
@@ -103,10 +139,13 @@ body {
   border: none;
 }
 
-.card:hover {
+.cards .card:hover {
   transform: translateY(-5px);
 }
 
+<<<<<<< HEAD
+.cards .card img {
+=======
 .card:focus {
   outline: none;
   border: none;
@@ -118,40 +157,82 @@ body {
 }
 
 .card img {
+>>>>>>> 5bbec6afeab02056a599012d0ae35984559d017a
   width: 45px;
   margin-bottom: 15px;
 }
 
+<<<<<<< HEAD
+.cards .card h3 {
+=======
 .card h3 {
+>>>>>>> 5bbec6afeab02056a599012d0ae35984559d017a
   margin: 0;
   font-size: 18px;
   color: #333;
 }
 
+<<<<<<< HEAD
+.cards .card p {
+=======
 .card p {
+>>>>>>> 5bbec6afeab02056a599012d0ae35984559d017a
   font-size: 14px;
   color: #666;
 }
 
+<<<<<<< HEAD
+/* Responsive Tablette */
+=======
 
 
 
 
 /* Responsive */
+>>>>>>> 5bbec6afeab02056a599012d0ae35984559d017a
 @media (max-width: 1024px) {
   .main-content {
     margin-left: 0;
     padding: 20px;
   }
 
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
-    max-width: 100%;
+  .cards {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .cards .card {
+    width: 80% !important;
+    max-width: 400px !important;
+  }
+
+  .welcome-section h2 {
+    font-size: 1.8rem;
+  }
+
+  .welcome-section p {
+    font-size: 1rem;
   }
 }
 
+/* Responsive Mobile */
 @media (max-width: 768px) {
-  .grid {
-    grid-template-columns: 1fr;
+  .cards {
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .cards .card {
+    width: 90% !important;
+    max-width: 100% !important;
+  }
+
+  .welcome-section h2 {
+    font-size: 1.5rem;
+  }
+
+  .welcome-section p {
+    font-size: 0.95rem;
   }
 }

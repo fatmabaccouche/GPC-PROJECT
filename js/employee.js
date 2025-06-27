@@ -83,9 +83,16 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // Gestion des clics sur les cellules de la ligne
-  document.querySelectorAll(".employee-row").forEach(cell => {
+  console.log("🔍 Recherche des éléments .employee-row");
+  const employeeRows = document.querySelectorAll(".employee-row");
+  console.log("📊 Nombre d'éléments trouvés:", employeeRows.length);
+
+  employeeRows.forEach((cell, index) => {
+    console.log(`📋 Ajout d'événement sur la cellule ${index + 1}, ID:`, cell.dataset.id);
     cell.addEventListener("click", function() {
       const id = this.dataset.id;
+      console.log("🖱️ Clic sur l'employé ID:", id);
+      console.log("🔗 Redirection vers:", `../html/fiche-employe.php?id=${id}`);
       window.location.href = `../html/fiche-employe.php?id=${id}`;
     });
   });

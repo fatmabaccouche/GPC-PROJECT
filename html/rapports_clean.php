@@ -44,7 +44,7 @@
   <script>
     // Charger les composants
     Promise.all([
-      fetch("../component/header-icons.html").then(res => res.text()),
+     
       fetch("../component/sidebar-button.html").then(res => res.text())
     ]).then(([headerHtml, sidebarHtml]) => {
       document.getElementById("headerContainer").innerHTML = headerHtml;

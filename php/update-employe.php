@@ -6,13 +6,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $nom = $_POST['nom'] ?? '';
     $poste = $_POST['poste'] ?? '';
     $departement = $_POST['departement'] ?? '';
-    $date_recrutement = $_POST['date_recrutement'] ?? '';
-    $type_contrat = $_POST['type_contrat'] ?? '';
-    $historique_postes = $_POST['historique_postes'] ?? '';
-    $sexe = $_POST['sexe'] ?? '';
-    $date_naissance = $_POST['date_naissance'] ?? '';
-    $cin = $_POST['cin'] ?? '';
-    $nationalite = $_POST['nationalite'] ?? '';
     $telephone = $_POST['telephone'] ?? '';
     $email = $_POST['email'] ?? '';
     $statut_emploi = $_POST['statut_emploi'] ?? 'Actif';
@@ -34,17 +27,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     try {
-        $sql = "UPDATE employees SET 
+        $sql = "UPDATE employees SET
                     nom = :nom,
                     poste = :poste,
                     departement = :departement,
-                    date_recrutement = :date_recrutement,
-                    type_contrat = :type_contrat,
-                    historique_postes = :historique_postes,
-                    sexe = :sexe,
-                    date_naissance = :date_naissance,
-                    cin = :cin,
-                    nationalite = :nationalite,
                     telephone = :telephone,
                     email = :email,
                     statut_emploi = :statut_emploi";
@@ -59,13 +45,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt->bindParam(':nom', $nom);
         $stmt->bindParam(':poste', $poste);
         $stmt->bindParam(':departement', $departement);
-        $stmt->bindParam(':date_recrutement', $date_recrutement);
-        $stmt->bindParam(':type_contrat', $type_contrat);
-        $stmt->bindParam(':historique_postes', $historique_postes);
-        $stmt->bindParam(':sexe', $sexe);
-        $stmt->bindParam(':date_naissance', $date_naissance);
-        $stmt->bindParam(':cin', $cin);
-        $stmt->bindParam(':nationalite', $nationalite);
         $stmt->bindParam(':telephone', $telephone);
         $stmt->bindParam(':email', $email);
         $stmt->bindParam(':statut_emploi', $statut_emploi);
