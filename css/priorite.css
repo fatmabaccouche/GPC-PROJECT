@@ -14,9 +14,11 @@ body {
 }
 
 /* Layout principal */
-.main {
-  flex: 1;
-  padding: 20px;
+.main{
+    flex: 1;
+    margin-left:0.5%;
+    padding: 20px;
+    background: #f7f9fc;
 }
 
 /* Container principal */

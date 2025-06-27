@@ -8,165 +8,7 @@
     <link rel="stylesheet" href="../css/sidebar.css">
 
   <!-- Styles pour la modal des articles -->
-  <style>
-    .article-modal {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 1000;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.3s ease, visibility 0.3s ease;
-    }
-
-    .article-modal.show {
-      opacity: 1;
-      visibility: visible;
-    }
-
-    .modal-overlay {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0, 0, 0, 0.5);
-      cursor: pointer;
-    }
-
-    .modal-content {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      background: white;
-      border-radius: 15px;
-      max-width: 600px;
-      width: 90%;
-      max-height: 80vh;
-      overflow-y: auto;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
-    }
-
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 20px 25px 15px;
-      border-bottom: 1px solid #eee;
-    }
-
-    .modal-source {
-      background: #244e92;
-      color: white;
-      padding: 5px 12px;
-      border-radius: 15px;
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    .modal-close {
-      background: none;
-      border: none;
-      font-size: 24px;
-      cursor: pointer;
-      color: #666;
-      padding: 5px;
-      border-radius: 50%;
-      width: 35px;
-      height: 35px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .modal-close:hover {
-      background: #f5f5f5;
-      color: #333;
-    }
-
-    .modal-body {
-      padding: 20px 25px 25px;
-    }
-
-    .modal-body h2 {
-      margin: 0 0 15px 0;
-      color: #333;
-      font-size: 22px;
-      line-height: 1.3;
-    }
-
-    .modal-meta {
-      margin-bottom: 20px;
-    }
-
-    .modal-date {
-      color: #666;
-      font-size: 14px;
-    }
-
-    .modal-description {
-      color: #555;
-      line-height: 1.6;
-      margin-bottom: 25px;
-    }
-
-    .modal-actions {
-      text-align: center;
-    }
-
-    .btn-details, .btn-read {
-      padding: 8px 16px;
-      border-radius: 20px;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      border: none;
-      margin: 0 5px;
-      transition: all 0.2s ease;
-    }
-
-    .btn-details {
-      background: #e0e7ff;
-      color: #244e92;
-    }
-
-    .btn-details:hover {
-      background: #c7d2fe;
-    }
-
-    .btn-read {
-      background: #244e92;
-      color: white;
-    }
-
-    .btn-read:hover {
-      background: #173d8e;
-    }
-
-    .btn-read.disabled {
-      background: #ccc !important;
-      color: #666 !important;
-      cursor: not-allowed !important;
-    }
-
-    .btn-read.disabled:hover {
-      background: #ccc !important;
-    }
-
-    /* Styles pour les mises à jour juridiques urgentes */
-    .legal-item.urgent {
-      border-left: 4px solid #dc3545;
-      background: #fff5f5;
-    }
-
-    .legal-item.urgent .legal-content h3 {
-      color: #dc3545;
-    }
-  </style>
+  
 </head>
 <body>
 
@@ -259,12 +101,7 @@
 
     <!-- Injections dynamiques -->
     <script>
-        // Injecte le header
-        fetch("../component/header-icons.html")
-            .then(res => res.text())
-            .then(html => {
-                document.getElementById("headerContainer").innerHTML = html;
-            });
+    
 
         // Injecte la sidebar
         fetch("../component/sidebar-button.html")
@@ -305,3 +142,4 @@
     </script>
 </body>
 </html>
+po

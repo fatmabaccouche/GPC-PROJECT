@@ -193,12 +193,7 @@ try {
 </div>
 <!-- Injections dynamiques -->
   <script>
-    // Injecte le header
-    fetch("../component/header-icons.html")
-      .then(res => res.text())
-      .then(html => {
-        document.getElementById("headerContainer").innerHTML = html;
-      });
+   
 
     // Injecte la sidebar
     fetch("../component/sidebar-button.html")

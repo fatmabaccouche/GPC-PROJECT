@@ -46,10 +46,7 @@
 
   <!-- Chargement header + sidebar -->
   <script>
-    fetch("../component/header-icons.html")
-      .then(res => res.text())
-      .then(html => { document.getElementById("headerContainer").innerHTML = html; });
-
+   
     fetch("../component/sidebar-button.html")
       .then(res => res.text())
       .then(html => {

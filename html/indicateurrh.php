@@ -69,9 +69,7 @@
       .then(res => res.text())
       .then(html => document.getElementById("sidebarContainer").innerHTML = html);
 
-    fetch("../component/header-icons.html")
-      .then(res => res.text())
-      .then(html => document.getElementById("headerContainer").innerHTML = html);
+   
   </script>
   
   <script src="../js/sidebar.js"></script>

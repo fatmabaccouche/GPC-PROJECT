@@ -18,9 +18,6 @@ body {
 }
 
 /* Header avec icônes alignées à droite */
-
-
-/* Style des icônes header, alignement à droite */
 .header-icons {
   display: flex;
   gap: 20px;
@@ -46,24 +43,43 @@ body {
   font-size: 1.1rem;
 }
 
+/* Section Bienvenue - Titre noir */
+.welcome-section {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.welcome-section h2 {
+  color: #000000;   /* Noir */
+  font-size: 2rem;
+  margin-bottom: 10px;
+  text-shadow: none;
+}
+
+.welcome-section p {
+  font-size: 1.1rem;
+  color: #000000;   /* Noir */
+}
+
 /* Container centré et limité */
 .container {
   max-width: 1200px;
   margin: 0 auto;
 }
 
-/* Grille des cartes - Style identique à l'accueil */
-.grid {
+/* === Cartes Formation - Même style que l'accueil RH === */
+.cards {
   display: flex;
   gap: 20px;
   flex-wrap: wrap;
-  max-width: 1000px;
-  margin: 0 auto 30px;
   justify-content: center;
+  align-items: flex-start;
+  margin: 40px auto;
+  max-width: 1000px;
+  padding: 0 20px;
 }
 
-/* Carte style - Identique à l'accueil */
-.card {
+.cards .card {
   flex: 1;
   min-width: 300px;
   background: white;
@@ -73,67 +89,74 @@ body {
   text-align: center;
   transition: transform 0.2s ease;
   cursor: pointer;
+  outline: none;
+  border: none;
 }
 
-.card:hover {
+.cards .card:hover {
   transform: translateY(-5px);
 }
 
-/* Images des cartes - Style identique à l'accueil */
-.card img {
+.cards .card img {
   width: 45px;
   margin-bottom: 15px;
 }
 
-.card-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 15px;
-}
-
-.card-icon img {
-  width: 45px;
-  height: 45px;
-}
-
-/* Titres des cartes - Style identique à l'accueil */
-.card h3 {
+.cards .card h3 {
   margin: 0;
   font-size: 18px;
   color: #333;
-  margin-bottom: 10px;
 }
 
-/* Description des cartes - Style identique à l'accueil */
-.card-description {
+.cards .card p {
   font-size: 14px;
   color: #666;
-  margin: 0;
 }
 
-/* Alias pour compatibilité */
-.card p {
-  font-size: 14px;
-  color: #666;
-  margin: 0;
-}
-
-/* Responsive */
+/* Responsive Tablette */
 @media (max-width: 1024px) {
   .main-content {
     margin-left: 0;
     padding: 20px;
   }
 
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
-    max-width: 100%;
+  .cards {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .cards .card {
+    width: 80% !important;
+    max-width: 400px !important;
+  }
+
+  .welcome-section h2 {
+    font-size: 1.8rem;
+  }
+
+  .welcome-section p {
+    font-size: 1rem;
   }
 }
 
+/* Responsive Mobile */
 @media (max-width: 768px) {
-  .grid {
-    grid-template-columns: 1fr;
+  .cards {
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .cards .card {
+    width: 90% !important;
+    max-width: 100% !important;
+  }
+
+  .welcome-section h2 {
+    font-size: 1.5rem;
+  }
+
+  .welcome-section p {
+    font-size: 0.95rem;
   }
 }

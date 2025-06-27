@@ -29,9 +29,6 @@
           <button id="addTaskBtn" class="btn-primary">
             <img src="../assets/img/add.png" alt="Ajouter" class="btn-icon"> Ajouter une tâche
           </button>
-          <button id="syncBtn" class="btn-secondary">
-            <img src="../assets/img/synch.png" alt="Synchroniser" class="btn-icon"> Synchroniser
-          </button>
           <button id="markAllDoneBtn" class="btn-secondary">
             <img src="../assets/img/done.png" alt="Valider" class="btn-icon"> Tout marquer comme fait
           </button>
@@ -116,7 +113,7 @@
 
         <label for="task-module">Module source</label>
         <select id="task-module">
-          <option value="manuel">Ajout manuel</option>
+          
           <option value="audit">Audit</option>
           <option value="formation">Formation</option>
           <option value="evenement">Événement</option>
@@ -144,19 +141,12 @@
 
   <!-- Injections dynamiques -->
   <script>
-    // Injecte le header
-    fetch("../component/header-icons.html")
-      .then(res => res.text())
-      .then(html => {
-        document.getElementById("headerContainer").innerHTML = html;
-      });
-
+    
     // Injecte la sidebar
     fetch("../component/sidebar-button.html")
       .then(res => res.text())
       .then(html => {
         document.getElementById("sidebarContainer").innerHTML = html;
-
         const buttons = document.querySelectorAll('.sidebar button');
         buttons.forEach(btn => {
           btn.addEventListener('click', () => {
@@ -164,8 +154,32 @@
           });
         });
       });
-  </script>
 
+    // Ouvre le modal d'ajout de tâche
+    document.getElementById('addTaskBtn').addEventListener('click', function() {
+      document.getElementById('taskForm').reset();
+      document.getElementById('taskModal').classList.remove('hidden');
+      document.getElementById('modal-title').textContent = 'Ajouter une tâche';
+    });
+    // Ferme le modal
+    document.querySelectorAll('.close-modal').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.getElementById('taskModal').classList.add('hidden');
+      });
+    });
+    // Fermer modal avec Échap
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.getElementById('taskModal').classList.add('hidden');
+      }
+    });
+    // Fermer modal si clic sur overlay
+    document.getElementById('taskModal').addEventListener('click', function(e) {
+      if (e.target.classList.contains('modal-overlay')) {
+        document.getElementById('taskModal').classList.add('hidden');
+      }
+    });
+  </script>
   <script src="../js/sidebar.js"></script>
   <script src="../js/priorite.js"></script>
 </body>

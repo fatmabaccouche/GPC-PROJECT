@@ -1,16 +1,16 @@
 <?php
 require_once '../php/db.php'; // ajuste le chemin selon l'emplacement réel
-
+// Nombre total employés, Nombre total stagiaires,Nombre nouveaux recrutements 
 try {
-    // Nombre total employés
+    
     $stmtEmp = $pdo->query("SELECT COUNT(*) FROM employees");
     $totalEmployes = $stmtEmp->fetchColumn();
 
-    // Nombre total stagiaires
+   
     $stmtStag = $pdo->query("SELECT COUNT(*) FROM stagiaires");
     $totalStagiaires = $stmtStag->fetchColumn();
 
-    // Nombre nouveaux recrutements (exemple : recrutement cette année)
+    
     $stmtRec = $pdo->query("SELECT COUNT(*) FROM candidatures");
     $totalRecrutements = $stmtRec->fetchColumn();
 
@@ -58,7 +58,7 @@ try {
 
 
   <main class="main">
-    <!-- Header -->
+    
     <header id="headerContainer"></header>
 
     <!-- Informations RH -->
@@ -93,9 +93,9 @@ try {
       </div>
 
       <div class="card" id="prioritesCard" style="cursor:pointer;" onclick="window.location.href='priorite.php';">
-        <img src="https://cdn-icons-png.flaticon.com/128/4014/4014663.png" alt="Priorités RH" />
-        <h3>Priorités du jour</h3>
-        <p>Tâches urgentes et suivi quotidien</p>
+        <img src="https://cdn-icons-png.flaticon.com/128/4978/4978346.png" alt="Priorités RH" />
+        <h3>To-Do Liste </h3>
+        <p>Planification et suivi des tâches RH </p>
       </div>
       <div class="card" id="objectifCard" style="cursor:pointer;">
         <img src="https://cdn-icons-png.flaticon.com/128/3135/3135715.png" alt="Culture et valeurs">
@@ -121,13 +121,6 @@ try {
 
   <!-- Injections dynamiques -->
   <script>
-    // Injecte le header
-    fetch("../component/header-icons.html")
-      .then(res => res.text())
-      .then(html => {
-        document.getElementById("headerContainer").innerHTML = html;
-      });
-
     // Injecte la sidebar
     fetch("../component/sidebar-button.html")
       .then(res => res.text())
