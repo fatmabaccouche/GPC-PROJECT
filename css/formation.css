@@ -1,3 +1,13 @@
+/* Reset global pour supprimer toutes les bordures */
+* {
+  outline: none !important;
+}
+
+*:focus {
+  outline: none !important;
+  border: none !important;
+}
+
 /* Le body utilise flex pour aligner sidebar + contenu */
 body {
   margin: 0;
@@ -32,7 +42,7 @@ body {
 }
 
 .header h1 {
-  color: #090e87;
+  color:  #2d79f3;
   font-size: 2.5rem;
   margin-bottom: 10px;
   text-shadow: 0 2px 4px rgba(0,0,0,0.1);
@@ -43,6 +53,7 @@ body {
   font-size: 1.1rem;
 }
 
+<<<<<<< HEAD
 /* Section Bienvenue - Titre noir */
 .welcome-section {
   text-align: center;
@@ -68,10 +79,14 @@ body {
 }
 
 /* === Cartes Formation - Même style que l'accueil RH === */
+=======
+/* Cards RH - Style exactement identique à l'accueil */
+>>>>>>> 5bbec6afeab02056a599012d0ae35984559d017a
 .cards {
   display: flex;
   gap: 20px;
   flex-wrap: wrap;
+<<<<<<< HEAD
   justify-content: center;
   align-items: flex-start;
   margin: 40px auto;
@@ -80,6 +95,37 @@ body {
 }
 
 .cards .card {
+=======
+}
+
+/* Section de bienvenue en bas */
+.welcome-section {
+  text-align: center;
+  margin: 60px auto 40px;
+  max-width: 800px;
+  padding: 40px 20px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.welcome-section h2 {
+  color: #244e92;
+  font-size: 2rem;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.welcome-section p {
+  color: #666;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Card - Style exactement identique à l'accueil */
+.card {
+>>>>>>> 5bbec6afeab02056a599012d0ae35984559d017a
   flex: 1;
   min-width: 300px;
   background: white;
@@ -97,23 +143,53 @@ body {
   transform: translateY(-5px);
 }
 
+<<<<<<< HEAD
 .cards .card img {
+=======
+.card:focus {
+  outline: none;
+  border: none;
+}
+
+.card:active {
+  outline: none;
+  border: none;
+}
+
+.card img {
+>>>>>>> 5bbec6afeab02056a599012d0ae35984559d017a
   width: 45px;
   margin-bottom: 15px;
 }
 
+<<<<<<< HEAD
 .cards .card h3 {
+=======
+.card h3 {
+>>>>>>> 5bbec6afeab02056a599012d0ae35984559d017a
   margin: 0;
   font-size: 18px;
   color: #333;
 }
 
+<<<<<<< HEAD
 .cards .card p {
+=======
+.card p {
+>>>>>>> 5bbec6afeab02056a599012d0ae35984559d017a
   font-size: 14px;
   color: #666;
 }
 
+<<<<<<< HEAD
 /* Responsive Tablette */
+=======
+
+
+
+
+/* Responsive */
+>>>>>>> 5bbec6afeab02056a599012d0ae35984559d017a
 @media (max-width: 1024px) {
   .main-content {
     margin-left: 0;

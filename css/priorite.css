@@ -24,7 +24,7 @@ body {
 /* Container principal */
 .app-container {
   position: relative;
-  left: 8%;
+  margin-left: 8%;
   width: 80%;
   margin: 0 auto;
   background: white;

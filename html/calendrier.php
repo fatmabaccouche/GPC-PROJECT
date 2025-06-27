@@ -9,27 +9,26 @@
   <title>Calendrier - RH GPC</title>
   <link rel="stylesheet" href="../css/sidebar.css">
   <link rel="stylesheet" href="../css/calendrier.css">
-  <script src="https://kit.fontawesome.com/yourkit.js" crossorigin="anonymous"></script> 
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+ 
 </head>
 
 <body>
-  <div class="layout">
-    <!-- Sidebar -->
-    <div class="sidebar">
-      <div id="sidebarContainer"></div>
-    </div>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div id="sidebarContainer"></div>
+  </aside>
 
-    <!-- Main -->
-    <div class="main">
-      <div id="headerContainer"></div>
+  <!-- Main -->
+  <main class="main">
+    <header id="headerContainer"></header>
 
-      <!-- Calendrier -->
-      <div class="calendar-container">
-        <h1><i class="fa fa-calendar"></i> Calendrier RH</h1>
-        <div id="calendar"></div>
-      </div>
+    <!-- Calendrier -->
+    <div class="calendar-container">
+      <h1><i class="fa fa-calendar"></i> Calendrier RH</h1>
+      <div id="calendar"></div>
     </div>
-  </div>
+  </main>
 
   <!-- Modal événement -->
   <div id="eventModal" class="modal">
